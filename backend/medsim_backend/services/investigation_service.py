@@ -9,6 +9,7 @@ from fastapi import HTTPException, Request
 
 from ..attempt_store import AttemptStore
 from ..schemas import InvestigationOrderRequest
+from ..investigation_validation import valid_result
 
 
 class InvestigationService:
@@ -26,9 +27,16 @@ class InvestigationService:
             "orderId": order["orderId"], "investigationId": order["investigationId"],
             "orderedAt": order["orderedAt"], "availableAt": order["availableAt"], "status": order["status"],
             "indication": order["indication"], "statusDetail": order.get("statusDetail"),
+            "statusReason": "pending" if order["status"] == "pending" else order.get("statusReason") if order["status"] == "unavailable" else None,
         }
         if include_result and order["status"] == "available":
+            snapshot = order.get("resultSnapshot")
+            if not isinstance(snapshot, dict) or not valid_result(snapshot.get("structuredResult")):
+                result.update(status="error", statusReason="technical-failure",
+                              statusDetail="Report data is invalid or incomplete. Retry loading; your encounter is preserved.")
+                return result
             result["resultSnapshot"] = copy.deepcopy(order["resultSnapshot"])
+            result["statusReason"] = None
         return result
 
     def order(self, attempt_id: str, payload: InvestigationOrderRequest, request: Request) -> dict[str, Any]:
@@ -47,6 +55,12 @@ class InvestigationService:
             orderable = investigation["availability"] in {"available-if-ordered", "result-available"} or (
                 investigation["availability"] == "conditional" and bool(payload.indication.strip()) and investigation.get("structuredResult") is not None
             )
+            if orderable and not valid_result(investigation.get("structuredResult")):
+                raise HTTPException(503, "Investigation report data is invalid or incomplete. No result was generated.")
+            reason = (None if orderable else 'indication-required'
+                      if investigation['availability'] == 'conditional' and not payload.indication.strip()
+                      else 'not-indicated' if investigation['availability'] == 'not-indicated'
+                      else 'not-modeled')
             order = {
                 "orderId": secrets.token_urlsafe(24), "investigationId": payload.investigationId, "indication": payload.indication[:500],
                 "orderedAt": now,
@@ -59,11 +73,12 @@ class InvestigationService:
                     "scoreable": investigation.get("scoreable", False),
                 }) if orderable else None,
                 "releasedAt": None,
-                "statusDetail": None if orderable else (
-                    "A documented indication is required before this conditional investigation can return a result."
-                    if investigation["availability"] == "conditional"
-                    else "This investigation is not indicated or is not modeled for this case version; no result was generated."
-                ),
+                "statusReason": "pending" if orderable else reason,
+                "statusDetail": {
+                    'indication-required': 'A documented indication is required for this conditional investigation.',
+                    'not-indicated': 'This investigation is not indicated within the defined scenario; no result was generated.',
+                    'not-modeled': 'No result is modeled in this case version. This is a content limitation, not a clinical judgment.',
+                }.get(reason),
             }
             attempt["orders"][order["orderId"]] = order
             attempt["orderByInvestigation"][payload.investigationId] = order["orderId"]

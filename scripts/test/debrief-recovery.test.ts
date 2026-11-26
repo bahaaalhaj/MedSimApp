@@ -134,6 +134,15 @@ test('debrief drains earlier order/result work and background completion before 
   const calls: string[] = [];
   const api = runtime(async (url) => {
     calls.push(String(url).split('/').at(-1)!);
+    if (String(url).endsWith('/orders') || String(url).endsWith('/result-order')) return Response.json({
+      orderId: 'result-order', investigationId: 'test-investigation', orderedAt: 1, availableAt: 1,
+      status: String(url).endsWith('/orders') ? 'pending' : 'available', indication: '',
+      ...(String(url).endsWith('/result-order') ? { resultSnapshot: {
+        investigationId: 'test-investigation', name: 'Fixture report', category: 'laboratory',
+        structuredResult: { kind: 'report', report: 'Authored fixture report.', abnormality: 'indeterminate' },
+        resultText: 'Authored fixture report.', abnormal: null, verificationStatus: 'unresolved', scoreable: false,
+      } } : {}),
+    });
     return Response.json(String(url).endsWith('/recovery') ? { evaluationResult: null, evaluationActive: false }
       : url === '/api/local-ai/evaluate' ? result : {});
   });

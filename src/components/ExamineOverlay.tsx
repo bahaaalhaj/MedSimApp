@@ -6,6 +6,7 @@ import { HistoryTab as HistoryTabFeature } from './examine/HistoryTab';
 import { ChatTab as ChatTabFeature } from './examine/ChatTab';
 import { InvestigationsTab } from './examine/InvestigationsTab';
 import { ResultsTab } from './examine/ResultsTab';
+import { ResultsBoundary } from './examine/ResultsBoundary';
 import { DiagnosisTab } from './examine/DiagnosisTab';
 import { PrescriptionTab } from './examine/PrescriptionTab';
 
@@ -80,7 +81,7 @@ export function ExamineOverlay({ onClose, onFinish, finishError = '' }: Props) {
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          maxHeight: 'calc(100vh - 60px)',
+          maxHeight: '100%',
         }}
       >
         {/* Header strip */}
@@ -229,7 +230,7 @@ export function ExamineOverlay({ onClose, onFinish, finishError = '' }: Props) {
               onOrderPanel={(testIds) => testIds.forEach((id) => void store.orderPolyclinicTest(id))}
             />
           )}
-          {tab === 'results' && <ResultsTab patient={patient} />}
+          {tab === 'results' && <ResultsBoundary><ResultsTab patient={patient} onRetry={(testId) => store.retryInvestigationResult(testId)} /></ResultsBoundary>}
           {tab === 'diagnose' && (
             <DiagnosisTab
               caseId={c.id}

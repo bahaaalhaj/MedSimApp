@@ -455,6 +455,46 @@ console.log('real frontend + real Redis: prepared once, evaluated once, cached r
         self.assertEqual(self.client_a.get(result_path).json(), result.json())
         self.assertEqual(self.client_a.get(prefix + '/investigations').status_code, 200)
 
+    def test_result_states_and_invalid_historical_snapshot_survive_cross_instance_recovery(self):
+        case = LOCAL_AI_CASES['gi-004']
+        payload = {**self.payload, 'caseId': case['caseId'], 'caseVersion': case['caseVersion'],
+                   'clientAttemptId': secrets.token_hex(16)}
+        created = self.client_a.post('/api/attempts', json=payload)
+        self.assertEqual(created.status_code, 201, created.text)
+        attempt_id = created.json()['attemptId']
+        prefix = '/api/attempts/' + attempt_id
+        initial_transcript = self.client_b.get(prefix + '/recovery').json()['transcript']
+        definitions = self.a.attempts.investigation_cases['gi-004']['investigations']
+        for availability, reason in [('not-modeled', 'not-modeled'), ('not-indicated', 'not-indicated'),
+                                     ('conditional', 'indication-required')]:
+            definition = next(item for item in definitions if item['availability'] == availability)
+            ordered = self.client_a.post(prefix + '/investigations/orders', json={'investigationId': definition['testId']})
+            self.assertEqual(ordered.status_code, 201, ordered.text)
+            result = self.client_b.get(prefix + '/investigations/' + ordered.json()['orderId'])
+            self.assertEqual(result.json()['statusReason'], reason)
+            self.assertNotIn('resultSnapshot', result.json())
+        definition = next(item for item in definitions if item['testId'] == 'cbc')
+        ordered = self.client_a.post(prefix + '/investigations/orders', json={'investigationId': definition['testId']}).json()
+        self.assertEqual(ordered['statusReason'], 'pending')
+        with self.a.attempt_store.transaction(self.request(), attempt_id) as attempt:
+            attempt['orders'][ordered['orderId']]['availableAt'] = 0
+        path = prefix + '/investigations/' + ordered['orderId']
+        released = self.client_b.get(path).json()
+        self.assertEqual(released['resultSnapshot']['structuredResult']['kind'], 'report')
+        self.assertIn('Hgb 10.8.', released['resultSnapshot']['resultText'])
+        with self.a.attempt_store.transaction(self.request(), attempt_id) as attempt:
+            attempt['orders'][ordered['orderId']]['resultSnapshot']['structuredResult'] = {'kind': 'panel', 'components': None}
+        failed = self.client_b.get(path)
+        self.assertEqual(failed.status_code, 200, failed.text)
+        self.assertEqual(failed.json()['statusReason'], 'technical-failure')
+        recovered = self.client_a.get(prefix + '/recovery')
+        self.assertEqual(recovered.status_code, 200, recovered.text)
+        self.assertEqual(len(recovered.json()['orders']), 4)
+        self.assertEqual(recovered.json()['transcript'], initial_transcript)
+        with self.b.attempt_store.transaction(self.request(), attempt_id) as attempt:
+            snapshot = attempt['orders'][ordered['orderId']]['resultSnapshot']['structuredResult']
+            self.assertEqual(snapshot, {'kind': 'panel', 'components': None}, 'historical evidence must not be rewritten')
+
     def test_cancelled_evaluation_is_invocation_owned_and_recoverable(self):
         req = self.request()
         payload = EvaluationRequest(attemptId=self.attempt_id, caseId=self.case['caseId'],

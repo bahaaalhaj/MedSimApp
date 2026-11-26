@@ -14,7 +14,7 @@ export function InvestigationsTab({ patient, currentClinic, onOrderTest, onOrder
   const ordered = new Set(patient.orderedTestIds);
   const groups = useMemo(() => {
     const out = new Map<string, typeof patient.investigationCatalogue>();
-    for (const item of patient.investigationCatalogue.filter((candidate) => `${candidate.name} ${candidate.category} ${candidate.role}`.toLowerCase().includes(testQuery.trim().toLowerCase()))) {
+    for (const item of patient.investigationCatalogue.filter((candidate) => `${candidate.name} ${candidate.category}`.toLowerCase().includes(testQuery.trim().toLowerCase()))) {
       const category = item.testId.startsWith('urine') || item.testId === 'beta-hcg-q' ? 'Urine tests'
         : item.category === 'laboratory' || item.category === 'pathology' ? 'Blood tests'
           : item.category === 'microbiology' ? 'Microbiology'
@@ -174,7 +174,7 @@ export function InvestigationsTab({ patient, currentClinic, onOrderTest, onOrder
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {orderStatus ?? (isOrdered ? 'pending' : definition?.role ?? patient.investigationAttemptStatus)}
+                        {orderStatus ?? (isOrdered ? 'pending' : 'Order')}
                       </span>
                     </div>
                   </button>

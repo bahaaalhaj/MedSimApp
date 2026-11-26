@@ -645,6 +645,29 @@ class Store {
     }
   };
 
+  /** Manual recovery reuses the known order, or the server's idempotent ID map
+   * when an interrupted POST never delivered its order ID to this browser. */
+  retryInvestigationResult = async (testId: string) => {
+    const patient = this.state.polyclinic.patient;
+    if (!patient?.investigationAttemptId) return;
+    const previous = patient.investigationOrders.find((item) => item.investigationId === testId);
+    if (!previous) return;
+    const attemptId = patient.investigationAttemptId;
+    try {
+      await trackAttemptWork(attemptId, async () => {
+        const order = previous.orderId.startsWith('error-')
+          ? await orderInvestigation(attemptId, testId, previous.indication) : previous;
+        const wait = Math.max(0, order.availableAt * 1000 - Date.now()) + 40;
+        await new Promise((resolve) => setTimeout(resolve, wait));
+        const result = await getInvestigationResult(attemptId, order.orderId);
+        this.updatePolyclinicPatient((current) => isSameEncounter(current, patient) ? replaceInvestigationOrder(current, testId, result) : current);
+      });
+    } catch {
+      this.updatePolyclinicPatient((current) => isSameEncounter(current, patient)
+        ? appendInvestigationError(current, testId, previous.indication, previous.orderedAt * 1000) : current);
+    }
+  };
+
   /** Diagnose tab: lock in a diagnosis. Once submitted, options become
    *  disabled and the prescription tab unlocks. */
   submitPolyclinicDiagnosis = (dxId: string) => {

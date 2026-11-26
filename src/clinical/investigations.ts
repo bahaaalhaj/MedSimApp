@@ -1,4 +1,5 @@
 import { TESTS, testById } from '../data/tests.ts';
+import { validInvestigationResult } from './investigationResultValidation.ts';
 import type { DifferentialDiagnosis, CaseInvestigation, InvestigationCategory, InvestigationResult } from './types.ts';
 
 const MICROBIOLOGY = new Set(['urine-cx', 'blood-cx', 'stool-cx', 'strep-radt', 'flu-swab', 'covid-swab', 'h-pylori', 'hiv', 'hep-b', 'hep-c', 'rpr']);
@@ -20,53 +21,57 @@ export function investigationCategory(testId: string): InvestigationCategory {
 }
 
 function abnormality(abnormal: boolean, result: string): 'normal' | 'abnormal' | 'positive' | 'negative' | 'indeterminate' {
-  if (/\b(positive|detected|reactive)\b/i.test(result)) return 'positive';
   if (/\b(negative|not detected|non-reactive)\b/i.test(result)) return 'negative';
+  if (/\b(positive|detected|reactive)\b/i.test(result)) return 'positive';
   if (/\b(indeterminate|equivocal)\b/i.test(result)) return 'indeterminate';
   return abnormal ? 'abnormal' : 'normal';
 }
 
-function component(label: string, value: number, unit: string, abnormal: boolean) {
-  return { analyteId: label.toLowerCase().replace(/[^a-z0-9]+/g, '-'), label, value: Math.round(value * 10) / 10, unit, abnormality: abnormal ? 'abnormal' as const : 'normal' as const };
+// Decimal/grouped values with a single optional sentence terminator. Never
+// accept a malformed numeric token by parsing only its valid prefix.
+export function parseAuthoredNumber(token: string): number | undefined {
+  const value = token.replace(/\.$/, '');
+  if (!/^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(value)) return undefined;
+  const numeric = Number(value.replace(/,/g, ''));
+  return Number.isFinite(numeric) ? numeric : undefined;
 }
 
-function matchNumber(text: string, pattern: RegExp): number | undefined {
-  const value = text.match(pattern)?.[1];
-  return value === undefined ? undefined : Number(value.replace(',', ''));
-}
-
-function asStructuredResult(testId: string, result: string, abnormal: boolean): InvestigationResult {
-  const components = [];
-  if (testId === 'cbc') {
-    const hb = matchNumber(result, /\b(?:Hgb|Hb|haemoglobin)\s*([\d.]+)/i); if (hb !== undefined) components.push(component('Haemoglobin', hb < 30 ? hb * 10 : hb, 'g/L', abnormal));
-    const wbc = matchNumber(result, /\bWBC\s*([\d.]+)/i); if (wbc !== undefined) components.push(component('White-cell count', wbc, '×10⁹/L', abnormal));
-    const plt = matchNumber(result, /\b(?:Plt|platelets?)\s*([\d,.]+)/i); if (plt !== undefined) components.push(component('Platelets', plt > 1000 ? plt / 1000 : plt, '×10⁹/L', abnormal));
-    const mcv = matchNumber(result, /\bMCV\s*([\d.]+)/i); if (mcv !== undefined) components.push(component('MCV', mcv, 'fL', abnormal));
-    const neutrophils = matchNumber(result, /\bneutrophils?\s*([\d.]+)%/i); if (neutrophils !== undefined) components.push(component('Neutrophils', neutrophils, '%', abnormal));
-    const eos = matchNumber(result, /\beosinophils?\s*(?:elevated|[(:]*)\s*([\d.]+)%/i); if (eos !== undefined) components.push(component('Eosinophils', eos, '%', abnormal));
+export function asStructuredResult(testId: string, report: string, abnormal: boolean): InvestigationResult {
+  const components: import('./types.ts').InvestigationPanelComponent[] = [];
+  // A unit must be explicit in the same source measurement. Legacy unqualified
+  // Hb/Cr/glucose values remain narrative, pending clinical/unit review.
+  const specs: Array<[string, string, string, string, number]> = [
+    ['cbc', 'Haemoglobin', '(?:Hgb|Hb|haemoglobin)', 'g/L', 1],
+    ['cbc', 'Haemoglobin', '(?:Hgb|Hb|haemoglobin)', 'g/dL', 10],
+    ['cbc', 'MCV', 'MCV', 'fL', 1],
+    ['cbc', 'Neutrophils', 'neutrophils?', '%', 1],
+    ['cbc', 'Eosinophils', 'eosinophils?', '%', 1],
+    ['bmp', 'Sodium', '(?:Na|sodium)', 'mmol/L', 1],
+    ['bmp', 'Potassium', '(?:K|potassium)', 'mmol/L', 1],
+    ['bmp', 'Creatinine', '(?:Cr|creatinine)', '(?:µ|μ|u)mol/L', 1],
+    ['bmp', 'Creatinine', '(?:Cr|creatinine)', 'mg/dL', 88.4],
+    ['bmp', 'Glucose', 'glucose', 'mmol/L', 1],
+    ['bmp', 'Glucose', 'glucose', 'mg/dL', 1 / 18],
+    ['abg', 'Arterial pCO2', 'pCO2', 'mmHg', 0.133322],
+    ['abg', 'Arterial pO2', 'pO2', 'mmHg', 0.133322],
+    ['abg', 'Arterial pCO2', 'pCO2', 'kPa', 1],
+    ['abg', 'Arterial pO2', 'pO2', 'kPa', 1],
+    ['glucose', 'Glucose', '(?:glucose)?', 'mmol/L', 1],
+    ['glucose', 'Glucose', '(?:glucose)?', 'mg/dL', 1 / 18],
+  ];
+  for (const [id, label, name, unitPattern, factor] of specs) {
+    if (id !== testId) continue;
+    const match = report.match(new RegExp(`\\b${name}\\s*[:=]?\\s*([+-]?[\\d.,]+)\\s*${unitPattern}(?![a-z])`, 'i'));
+    const value = match && parseAuthoredNumber(match[1]);
+    if (value === undefined || value === null) continue;
+    const unit = label === 'Haemoglobin' ? 'g/L' : label === 'Creatinine' ? 'µmol/L' : label === 'Glucose' ? 'mmol/L' : label.startsWith('Arterial') ? 'kPa' : unitPattern;
+    components.push({ analyteId: label.toLowerCase().replace(/ /g, '-'), label,
+      value: Math.round(value * factor * 100) / 100, unit,
+      // Overall report abnormality cannot establish an individual analyte flag.
+      abnormality: 'indeterminate' });
   }
-  if (testId === 'bmp') {
-    const sodium = matchNumber(result, /\bNa\s*([\d.]+)/i); if (sodium !== undefined) components.push(component('Sodium', sodium, 'mmol/L', abnormal));
-    const potassium = matchNumber(result, /\bK\s*([\d.]+)/i); if (potassium !== undefined) components.push(component('Potassium', potassium, 'mmol/L', abnormal));
-    const creatinine = matchNumber(result, /\b(?:Cr|creatinine)\s*([\d.]+)/i); if (creatinine !== undefined) components.push(component('Creatinine', creatinine < 20 ? creatinine * 88.4 : creatinine, 'µmol/L', abnormal));
-    const egfr = matchNumber(result, /\beGFR\s*([\d.]+)/i); if (egfr !== undefined) components.push(component('eGFR', egfr, 'mL/min/1.73 m²', abnormal));
-    const glucose = matchNumber(result, /\bglucose\s*([\d.]+)/i); if (glucose !== undefined) components.push(component('Glucose', glucose > 35 ? glucose / 18 : glucose, 'mmol/L', abnormal));
-    const bicarbonate = matchNumber(result, /\b(?:bicarb|bicarbonate)\s*([\d.]+)/i); if (bicarbonate !== undefined) components.push(component('Bicarbonate', bicarbonate, 'mmol/L', abnormal));
-    const gap = matchNumber(result, /\banion gap\s*([\d.]+)/i); if (gap !== undefined) components.push(component('Anion gap', gap, 'mmol/L', abnormal));
-  }
-  if (testId === 'abg') {
-    const ph = matchNumber(result, /\bpH\s*([\d.]+)/i); if (ph !== undefined) components.push(component('Arterial pH', ph, 'pH units', abnormal));
-    const pco2 = matchNumber(result, /\bpCO2\s*([\d.]+)/i); if (pco2 !== undefined) components.push(component('Arterial pCO₂', pco2 * 0.133322, 'kPa', abnormal));
-    const po2 = matchNumber(result, /\bpO2\s*([\d.]+)/i); if (po2 !== undefined) components.push(component('Arterial pO₂', po2 * 0.133322, 'kPa', abnormal));
-  }
-  if (components.length) return { kind: 'panel', components, summary: testId === 'abg' ? 'Arterial sample; oxygen-delivery context is stated in the written case report.' : undefined };
-  if (testId === 'glucose') {
-    const value = matchNumber(result, /([\d.]+)/); if (value !== undefined) return { kind: 'numeric', value: Math.round((value > 35 ? value / 18 : value) * 10) / 10, unit: 'mmol/L', abnormality: abnormal ? 'abnormal' : 'normal' };
-  }
-  // Legacy values mix prose, panels and units. Preserve them as an explicit
-  // report until a clinician-reviewed structured conversion exists; never
-  // infer numeric values or reference ranges from prose.
-  return { kind: 'report', report: result, abnormality: abnormality(abnormal, result) };
+  if (components.length) return { kind: 'panel', components, summary: report };
+  return { kind: 'report', report, abnormality: abnormality(abnormal, report) };
 }
 
 const LEARNER_REPORT_CORRECTIONS: Record<string, string> = {
@@ -153,9 +158,10 @@ export function buildCaseInvestigations(args: {
 }
 
 export function investigationResultText(result: InvestigationResult | undefined, fallback = ''): string {
-  if (!result) return fallback;
+  if (!result) return typeof fallback === 'string' ? fallback : 'Result data is incomplete or invalid. Retry loading the report.';
+  if (!validInvestigationResult(result)) return 'Result data is incomplete or invalid. Request the report again; no value has been inferred.';
   if (result.kind === 'numeric') return `${result.value} ${result.unit}`.trim();
-  if (result.kind === 'panel') return result.components.map((c) => `${c.label}: ${c.value}${c.unit ? ` ${c.unit}` : ''}`).join('\n');
+  if (result.kind === 'panel') return [result.summary, ...result.components.map((c) => `${c.label}: ${c.value}${c.unit ? ` ${c.unit}` : ''}`)].filter(Boolean).join('\n');
   if (result.kind === 'score') return `${result.scale}: ${result.score}. ${result.interpretation}`;
   return result.report;
 }

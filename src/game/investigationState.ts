@@ -23,11 +23,13 @@ export function replaceInvestigationOrder(patient: ActivePatient, testId: string
 }
 
 export function appendInvestigationError(patient: ActivePatient, testId: string, indication: string, orderedAt: number): ActivePatient {
+  const previous = patient.investigationOrders.find((item) => item.investigationId === testId);
   return {
     ...patient,
-    investigationOrders: [...patient.investigationOrders, {
+    investigationOrders: [...patient.investigationOrders.filter((item) => item.investigationId !== testId), {
       orderId: `error-${testId}`, investigationId: testId, orderedAt: orderedAt / 1000, availableAt: orderedAt / 1000,
-      status: 'error', indication, statusDetail: 'The investigation service did not return a result; no local fallback was used.',
+      ...previous,
+      status: 'error', indication, statusReason: 'technical-failure', statusDetail: 'The investigation service did not return a valid result. Retry loading; no clinical conclusion has been inferred.',
     }],
   };
 }

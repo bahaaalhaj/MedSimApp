@@ -3,8 +3,8 @@
     "notice": "AUTO-GENERATED. DO NOT EDIT.",
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
-    "canonicalSourceChecksum": "sha256:782798a2db90fac7da32189e5e2706207aec4eaaff6127d1ab90c32afe59db14",
-    "semanticChecksum": "sha256:90de848bd954f8e03456608a187677f3a6a320c8f153118060366dea889be82b"
+    "canonicalSourceChecksum": "sha256:fd51706dd42b85eb38ed3561d01576dac1ed0f931859edec584d8a73b08f5df6",
+    "semanticChecksum": "sha256:cffd9be44e0c7c7566f04c090ea3482b2a3cdf79ad5cc364aac6158112e3bba5"
   },
   "exportMetadata": {
     "project_name": "MedSim",
@@ -79,8 +79,8 @@
     "auto_generated_notice": "AUTO-GENERATED. DO NOT EDIT.",
     "canonical_source_file": "src/clinical/cases.ts",
     "generator_command": "npm run clinical:generate",
-    "canonical_source_checksum": "sha256:782798a2db90fac7da32189e5e2706207aec4eaaff6127d1ab90c32afe59db14",
-    "semantic_checksum": "sha256:3fdeaa0be3d244e1d6809f082af378d2735f15a93d45ae7536d2d254ccb25a70"
+    "canonical_source_checksum": "sha256:fd51706dd42b85eb38ed3561d01576dac1ed0f931859edec584d8a73b08f5df6",
+    "semantic_checksum": "sha256:6a38fcacebf168a303a5bc7752f26661b612fc8e0f517c12dbce51c0e8d3976c"
   },
   "cases": [
     {
@@ -94,7 +94,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "a6816209f038467425f1d5247fccd16990da0b9da8048827fea0cf6a10b2d8e8",
+      "record_hash": "d4492805f3f5a4cc1ea6d51288e2ef494cecd1042b1e9aff44cebc01fb605546",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "allergy-001",
@@ -205,11 +205,12 @@
                   "label": "Eosinophils",
                   "value": 7,
                   "unit": "%",
-                  "abnormality": "abnormal"
+                  "abnormality": "indeterminate"
                 }
-              ]
+              ],
+              "summary": "Eosinophils 7%."
             },
-            "result": "Eosinophils: 7 %",
+            "result": "Eosinophils 7%.\nEosinophils: 7 %",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -1923,7 +1924,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "0a1757bd62190adda2619738ba844131cabc4e19a9d2399afe7ef5c2aef2b426",
+      "record_hash": "cfb226cff12d5f4507970fb8e560e31fbf974e5c9a03e575923ef69da87aeea2",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "card-001",
@@ -2202,32 +2203,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 142,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 7.2,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 240,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 14.2, WBC 7.2, Plt 240. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 142 g/L\nWhite-cell count: 7.2 ×10⁹/L\nPlatelets: 240 ×10⁹/L",
+            "result": "Hgb 14.2, WBC 7.2, Plt 240. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -2259,25 +2239,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": null,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 88.4,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Creatinine 1.0, K 4.2. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Potassium: NaN mmol/L\nCreatinine: 88.4 µmol/L",
+            "result": "Creatinine 1.0, K 4.2. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -2752,7 +2718,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "8ce297325c3a9872bdd50d3a67803234adce0610077308a4d80fc5591b4d48d6",
+      "record_hash": "7ed32c76c469c12ac4153d0e2bb73cdfbfd78f44342127fa1d9a91758e680a1f",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "card-002",
@@ -2963,25 +2929,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": 4.2,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": null,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "K 4.2, Mg 2.0, Cr 0.9. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Potassium: 4.2 mmol/L\nCreatinine: NaN µmol/L",
+            "result": "K 4.2, Mg 2.0, Cr 0.9. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -3013,25 +2965,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 134,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": null,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 13.4, WBC 6.2. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 134 g/L\nWhite-cell count: NaN ×10⁹/L",
+            "result": "Hgb 13.4, WBC 6.2. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -3542,7 +3480,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "8baaed4547ae4d3acf82803f1dfc8c282b75326a4ea67b6903172c4af3954411",
+      "record_hash": "5ad6921015914e00b13c88e7ac712a4ed3770212429cf942fa84046d190e0de8",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "card-003",
@@ -3785,32 +3723,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "sodium",
-                  "label": "Sodium",
-                  "value": 138,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": null,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 106.1,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Creatinine 1.2, Na 138, K 4.4.",
+              "abnormality": "normal"
             },
-            "result": "Sodium: 138 mmol/L\nPotassium: NaN mmol/L\nCreatinine: 106.1 µmol/L",
+            "result": "Creatinine 1.2, Na 138, K 4.4.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -3877,25 +3794,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 126,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": null,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 12.6, WBC 7.0. Mild anemia.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: 126 g/L\nWhite-cell count: NaN ×10⁹/L",
+            "result": "Hgb 12.6, WBC 7.0. Mild anemia.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -5637,7 +5540,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "9f68ae0aa1fcdf96a5edacf0690ef1711194323985a200382f476dc75e951a94",
+      "record_hash": "7587c6e276c5d7acf9d8dd58f300025928ea45e4acf47ecbc24e2f0761a2f36d",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "ctv-009",
@@ -5741,25 +5644,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 88.4,
-                  "unit": "µmol/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "glucose",
-                  "label": "Glucose",
-                  "value": 7.9,
-                  "unit": "mmol/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Cr 1.0, glucose 142.",
+              "abnormality": "abnormal"
             },
-            "result": "Creatinine: 88.4 µmol/L\nGlucose: 7.9 mmol/L",
+            "result": "Cr 1.0, glucose 142.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -9446,7 +9335,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "711309b5e34b5939969ac78e4e66ce95bb5d3ea2ce5074c9662b860b2063528a",
+      "record_hash": "2c43970861c85649eb0dc6cf6910df61f987f307ce4c29c097e5937610e864a7",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "endo-004",
@@ -9658,12 +9547,19 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "numeric",
-              "value": 5.9,
-              "unit": "mmol/L",
-              "abnormality": "abnormal"
+              "kind": "panel",
+              "components": [
+                {
+                  "analyteId": "glucose",
+                  "label": "Glucose",
+                  "value": 5.89,
+                  "unit": "mmol/L",
+                  "abnormality": "indeterminate"
+                }
+              ],
+              "summary": "106 mg/dL (impaired fasting)."
             },
-            "result": "5.9 mmol/L",
+            "result": "106 mg/dL (impaired fasting).\nGlucose: 5.89 mmol/L",
             "abnormal": true,
             "turnaroundSec": 15,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -10085,7 +9981,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "bc2a987d47017b70042fc70bbc36cff84207111f6073cf420c93256696949398",
+      "record_hash": "55f74642a3470e73f02ef5e21d286a61b3d542207c5eebda2b48e341e7f10cc4",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "ent-003",
@@ -10224,18 +10120,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 13,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 13.",
+              "abnormality": "abnormal"
             },
-            "result": "White-cell count: 13 ×10⁹/L",
+            "result": "WBC 13.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -12621,7 +12510,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "b783ffdd45bbebb212969be3ce92f206f34573fc385d09ea71270d34a02c8004",
+      "record_hash": "5f190164c1da704b58f93255864345e9ca978c57ac5dc26a87e61e4217c29b5d",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "gi-004",
@@ -12723,18 +12612,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": null,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Microcytic anemia, Hgb 10.8.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: NaN g/L",
+            "result": "Microcytic anemia, Hgb 10.8.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -13255,7 +13137,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "597fc421fc368a1c52c041292b2c2c5c7cd8eb9c94125a5d244d02a793a86e94",
+      "record_hash": "e2c447caccb6ebf6274f18dd6041d824a639c49a889a10eca07f6c53d40228a5",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "gi-005",
@@ -13357,32 +13239,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 104,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 12,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 460,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 12, Hgb 10.4, Plt 460.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: 104 g/L\nWhite-cell count: 12 ×10⁹/L\nPlatelets: 460 ×10⁹/L",
+            "result": "WBC 12, Hgb 10.4, Plt 460.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -15803,7 +15664,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "f33d18b6c3bc624bcd3a3eb285c6d8ef1f2711adaeb7bc1ee35b3c88110c3b54",
+      "record_hash": "dd6fcbd6b5740a2ffa502ff885bdebef976954295e6560286e3a767768b2face",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "heme-001",
@@ -15907,18 +15768,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 18,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Plt 18,000 (very low). WBC and Hgb normal.",
+              "abnormality": "abnormal"
             },
-            "result": "Platelets: 18 ×10⁹/L",
+            "result": "Plt 18,000 (very low). WBC and Hgb normal.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -16440,7 +16294,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "dbaccbe84f0b67c1ca93df9cca76e9004cc7d5722bd858420007851f15712f46",
+      "record_hash": "7ec08617b296bc2816cfd63ee7058a94a38fed69e21c3120427f17fb008459e3",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "heme-002",
@@ -16544,25 +16398,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 95,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "mcv",
-                  "label": "MCV",
-                  "value": 72,
-                  "unit": "fL",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 9.5, MCV 72.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: 95 g/L\nMCV: 72 fL",
+            "result": "Hgb 9.5, MCV 72.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -17075,7 +16915,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "2259dfa9c041f46ad8de627230f3686c35945c7e878d892520f95412d9a8e842",
+      "record_hash": "ad9cb4b62793891d61b4e70fd48af1d530aa013c67497bf1044e6d1ecf988da1",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "heme-003",
@@ -17177,25 +17017,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 100,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "mcv",
-                  "label": "MCV",
-                  "value": 112,
-                  "unit": "fL",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 10.0, MCV 112.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: 100 g/L\nMCV: 112 fL",
+            "result": "Hgb 10.0, MCV 112.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -17717,7 +17543,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "4d465bc2262e1bf6b5df03fe1005576d87c3c8b2ca46c5c9eebd07eb0021c213",
+      "record_hash": "442ad574229f06ef0706cdd1ca1456ec8ca8bd544af64e6fa20de86bb5fa54ff",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "id-001",
@@ -17893,32 +17719,11 @@
             "availability": "conditional",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 146,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 6.8,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 240,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 6.8, Hgb 14.6, Plt 240.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 146 g/L\nWhite-cell count: 6.8 ×10⁹/L\nPlatelets: 240 ×10⁹/L",
+            "result": "WBC 6.8, Hgb 14.6, Plt 240.",
             "abnormal": false,
             "turnaroundSec": 30,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -17953,7 +17758,7 @@
             "structuredResult": {
               "kind": "report",
               "report": "Non-reactive (4th gen Ag/Ab).",
-              "abnormality": "positive"
+              "abnormality": "negative"
             },
             "result": "Non-reactive (4th gen Ag/Ab).",
             "abnormal": false,
@@ -17989,7 +17794,7 @@
             "structuredResult": {
               "kind": "report",
               "report": "HBsAg negative, anti-HBs positive (immune).",
-              "abnormality": "positive"
+              "abnormality": "negative"
             },
             "result": "HBsAg negative, anti-HBs positive (immune).",
             "abnormal": false,
@@ -18025,7 +17830,7 @@
             "structuredResult": {
               "kind": "report",
               "report": "Anti-HCV non-reactive.",
-              "abnormality": "positive"
+              "abnormality": "negative"
             },
             "result": "Anti-HCV non-reactive.",
             "abnormal": false,
@@ -18492,7 +18297,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "bdaae1640308cf6a38d50be27ac8643d9b70e4a23fbd09a5395580f8dd1e15c9",
+      "record_hash": "932d5a643c392e12659e420884b38b2a667a513af461c78cd32ae569121b6575",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "id-004",
@@ -18594,32 +18399,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 138,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 7.2,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 240,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 7.2, Hgb 13.8, Plt 240.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 138 g/L\nWhite-cell count: 7.2 ×10⁹/L\nPlatelets: 240 ×10⁹/L",
+            "result": "WBC 7.2, Hgb 13.8, Plt 240.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -19226,7 +19010,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "b882b952ca7a225f8693f82c534d0b86fdb1ce27cfa170e9eddf9b2fae6b6f66",
+      "record_hash": "9ceaac7b82faa90570ba0b4c04e7469af5d30c041daad512ff7857533ada4042",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "id-010",
@@ -19330,18 +19114,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 13,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 13.",
+              "abnormality": "abnormal"
             },
-            "result": "White-cell count: 13 ×10⁹/L",
+            "result": "WBC 13.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -19862,7 +19639,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "72ec1f39d15abea54dc7d5702852fd02ee6a5af822928cd8c15d980cc2727240",
+      "record_hash": "09649651eefa27248ff5dd879392212bddc8ef598207d3cb25358ee1676c2530",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "im-003",
@@ -19966,32 +19743,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "sodium",
-                  "label": "Sodium",
-                  "value": 140,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": 4.1,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 79.6,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Creatinine 0.9, K 4.1, Na 140. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Sodium: 140 mmol/L\nPotassium: 4.1 mmol/L\nCreatinine: 79.6 µmol/L",
+            "result": "Creatinine 0.9, K 4.1, Na 140. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -20678,7 +20434,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "4ea892adc0287989e0cf8bed3f0c1a0ab73917f2d0f8abf45c800a35954cd778",
+      "record_hash": "ccbefe61dde4cab0a132bb4c791ec1f241147d34c6d27e9efdf6c47f9187f304",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "im-004",
@@ -20780,12 +20536,19 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "numeric",
-              "value": 15.9,
-              "unit": "mmol/L",
-              "abnormality": "abnormal"
+              "kind": "panel",
+              "components": [
+                {
+                  "analyteId": "glucose",
+                  "label": "Glucose",
+                  "value": 15.89,
+                  "unit": "mmol/L",
+                  "abnormality": "indeterminate"
+                }
+              ],
+              "summary": "Random glucose 286 mg/dL."
             },
-            "result": "15.9 mmol/L",
+            "result": "Random glucose 286 mg/dL.\nGlucose: 15.89 mmol/L",
             "abnormal": true,
             "turnaroundSec": 15,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -20816,39 +20579,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": 4,
-                  "unit": "mmol/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "glucose",
-                  "label": "Glucose",
-                  "value": 15.1,
-                  "unit": "mmol/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "bicarbonate",
-                  "label": "Bicarbonate",
-                  "value": 24,
-                  "unit": "mmol/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "anion-gap",
-                  "label": "Anion gap",
-                  "value": 10,
-                  "unit": "mmol/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Glucose 272, K 4.0, bicarb 24, anion gap 10. No DKA.",
+              "abnormality": "abnormal"
             },
-            "result": "Potassium: 4 mmol/L\nGlucose: 15.1 mmol/L\nBicarbonate: 24 mmol/L\nAnion gap: 10 mmol/L",
+            "result": "Glucose 272, K 4.0, bicarb 24, anion gap 10. No DKA.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -21489,7 +21224,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "621a99c91ab99ba1b147430ba0bb39cb50b9b0bc49a86adf578f3145da659f49",
+      "record_hash": "98503b42291df82fe4f83b41dcf9dd3fe5b25970a07fa46e0bfb71e510aa6205",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "im-005",
@@ -21631,22 +21366,16 @@
               "kind": "panel",
               "components": [
                 {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 14.2,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                },
-                {
                   "analyteId": "neutrophils",
                   "label": "Neutrophils",
                   "value": 82,
                   "unit": "%",
-                  "abnormality": "abnormal"
+                  "abnormality": "indeterminate"
                 }
-              ]
+              ],
+              "summary": "WBC 14.2 with left shift, neutrophils 82%."
             },
-            "result": "White-cell count: 14.2 ×10⁹/L\nNeutrophils: 82 %",
+            "result": "WBC 14.2 with left shift, neutrophils 82%.\nNeutrophils: 82 %",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -21748,32 +21477,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "sodium",
-                  "label": "Sodium",
-                  "value": 138,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": 4,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": null,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Na 138, K 4.0, urea 6.2, creatinine 0.9. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Sodium: 138 mmol/L\nPotassium: 4 mmol/L\nCreatinine: NaN µmol/L",
+            "result": "Na 138, K 4.0, urea 6.2, creatinine 0.9. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -22310,7 +22018,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "7181bab8d07feb13a3409b1c475cd7c2d9495a8d21a9d93d7e4c4bb7c7075518",
+      "record_hash": "dfcbaae2b8db3c4934a6c3a019fceee24c22cc582c308ee2da6a34b5af356a44",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "neph-001",
@@ -22414,25 +22122,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 141.4,
-                  "unit": "µmol/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "egfr",
-                  "label": "eGFR",
-                  "value": 48,
-                  "unit": "mL/min/1.73 m²",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Cr 1.6, eGFR 48.",
+              "abnormality": "abnormal"
             },
-            "result": "Creatinine: 141.4 µmol/L\neGFR: 48 mL/min/1.73 m²",
+            "result": "Cr 1.6, eGFR 48.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -22952,7 +22646,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "e71b86cdd208bd0b6cff66d6f534af30d08ef7804cefafd95491d106fcd2185b",
+      "record_hash": "dbbc93f317dc0cf1b53eb2b78a108fd9ac71474491f9369ede655a8395c84e4e",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "neph-002",
@@ -23126,18 +22820,11 @@
             "availability": "conditional",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": null,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Cr 1.1.",
+              "abnormality": "normal"
             },
-            "result": "Creatinine: NaN µmol/L",
+            "result": "Cr 1.1.",
             "abnormal": false,
             "turnaroundSec": 30,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -23624,7 +23311,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "e3ffb44de368b9b483349b5de833089b660cd91928d27884d32c4fc11a76d65e",
+      "record_hash": "bd8bbfd7f4f62f3f596d7279c8fe963d52b9a37d0d4e2ac9fc226f89c72259a6",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "neph-008",
@@ -23726,25 +23413,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": null,
-                  "unit": "mmol/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 194.5,
-                  "unit": "µmol/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Cr 2.2 (up from 0.9), BUN 48, K 5.0.",
+              "abnormality": "abnormal"
             },
-            "result": "Potassium: NaN mmol/L\nCreatinine: 194.5 µmol/L",
+            "result": "Cr 2.2 (up from 0.9), BUN 48, K 5.0.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -24300,7 +23973,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "bdf17141f06e8cc7a7e3659558b7299a45ce711f75176d7bc93e9f8df59b947f",
+      "record_hash": "63899a25832f48e7c99a177be5bc8a49e26c4e0820219bd6fce7bfd30a760118",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "neuro-001",
@@ -24440,32 +24113,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 130,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 6.4,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 240,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 13.0, WBC 6.4, Plt 240. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 130 g/L\nWhite-cell count: 6.4 ×10⁹/L\nPlatelets: 240 ×10⁹/L",
+            "result": "Hgb 13.0, WBC 6.4, Plt 240. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -24502,13 +24154,14 @@
                 {
                   "analyteId": "glucose",
                   "label": "Glucose",
-                  "value": 4.9,
+                  "value": 4.89,
                   "unit": "mmol/L",
-                  "abnormality": "normal"
+                  "abnormality": "indeterminate"
                 }
-              ]
+              ],
+              "summary": "Electrolytes normal. Glucose 88 mg/dL."
             },
-            "result": "Glucose: 4.9 mmol/L",
+            "result": "Electrolytes normal. Glucose 88 mg/dL.\nGlucose: 4.89 mmol/L",
             "abnormal": false,
             "turnaroundSec": 30,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -25040,7 +24693,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "c5717ed5d6a3c52797c6ebe05656b019de99ff64f3753b7bb4ee9c74ae3dec9b",
+      "record_hash": "680bca7b7df5a6d6e0a9d72f03672dd8c1b76db09296aed0377105a6c48443b3",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "neuro-003",
@@ -25181,12 +24834,19 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "numeric",
-              "value": 5.4,
-              "unit": "mmol/L",
-              "abnormality": "normal"
+              "kind": "panel",
+              "components": [
+                {
+                  "analyteId": "glucose",
+                  "label": "Glucose",
+                  "value": 5.44,
+                  "unit": "mmol/L",
+                  "abnormality": "indeterminate"
+                }
+              ],
+              "summary": "98 mg/dL."
             },
-            "result": "5.4 mmol/L",
+            "result": "98 mg/dL.\nGlucose: 5.44 mmol/L",
             "abnormal": false,
             "turnaroundSec": 15,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -25218,25 +24878,11 @@
             "availability": "conditional",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 136,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": null,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 13.6, WBC 6.4. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 136 g/L\nWhite-cell count: NaN ×10⁹/L",
+            "result": "Hgb 13.6, WBC 6.4. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -25305,18 +24951,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "glucose",
-                  "label": "Glucose",
-                  "value": 5.3,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Glucose 96, electrolytes normal.",
+              "abnormality": "normal"
             },
-            "result": "Glucose: 5.3 mmol/L",
+            "result": "Glucose 96, electrolytes normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -25811,7 +25450,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "be76c9b1693ce83d802d0b1635fe54aa24801b0ef7a13475912cdf07cf9387b8",
+      "record_hash": "7174a1b4790a9b8928648b40032b1433f4015f39aad3329683f7e9a9542b5b67",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "neuro-005",
@@ -26058,25 +25697,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 140,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": null,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 14.0, WBC 6.6. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 140 g/L\nWhite-cell count: NaN ×10⁹/L",
+            "result": "Hgb 14.0, WBC 6.6. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -26535,7 +26160,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "76565e246a04f18c55bc15403453cb1a13018b844cea45ee90f81de6a11cef43",
+      "record_hash": "290c52c5833a1b6ebafb574ed22b9bd047a008701606f39182e534b9b27fe15c",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "nsg-002",
@@ -26750,25 +26375,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 134,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": null,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 13.4, WBC 6.4. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 134 g/L\nWhite-cell count: NaN ×10⁹/L",
+            "result": "Hgb 13.4, WBC 6.4. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -28522,7 +28133,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "cfb4ac02503759e4bcf01bcc1f78dad4507933ef82963fd361115689ce7c33b5",
+      "record_hash": "9e61f93ff4b092121ca891db546354927c693c295b652e975f605aa54cc25f0e",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "obgyn-002",
@@ -28695,18 +28306,11 @@
             "availability": "conditional",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": null,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 10.4.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: NaN g/L",
+            "result": "Hgb 10.4.",
             "abnormal": true,
             "turnaroundSec": 30,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -29201,7 +28805,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "8a0046a182850ec76e7ccbced2127d04f3e6115f115b04975d4184b0be373c02",
+      "record_hash": "f5328efd0b0aa753e056aeccd5f6c9ea66158dc4fdf00f4aa3ed0af83f046f1e",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "obgyn-003",
@@ -29303,18 +28907,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": null,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 9.6.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: NaN g/L",
+            "result": "Hgb 9.6.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -30463,7 +30060,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "7ee80723aa5771523780ff15b66c05ec9b7d9434e1c134334c4fbed103450851",
+      "record_hash": "1f957d43ff5e017fbc45c745c0ad19ca39ee58f837c01cb37970505eda7cca74",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "onc-001",
@@ -30602,18 +30199,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 112,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 11.2, otherwise normal.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: 112 g/L",
+            "result": "Hgb 11.2, otherwise normal.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -31771,7 +31361,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "95a4df2ca707272ab5755adcc65fd96924f82ab0ceaf6ca48b4527acaad066cf",
+      "record_hash": "cf0d8775f9c72afac4a2e53043e86d2fdeb19dd0db37cd8318624a43c4ac7958",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "onc-008",
@@ -31873,25 +31463,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 98,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "mcv",
-                  "label": "MCV",
-                  "value": 76,
-                  "unit": "fL",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Hgb 9.8, MCV 76 (microcytic anemia).",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: 98 g/L\nMCV: 76 fL",
+            "result": "Hgb 9.8, MCV 76 (microcytic anemia).",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -33621,7 +33197,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "48f77ed0906b5e4e29955da035ac93b4e85a270c16c39dad3c1fac95cfa7dfc4",
+      "record_hash": "612aa09f3937c3a680584223ce3ea31332b3bfc48f181057ffa527efc7425802",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "oph-003",
@@ -33723,12 +33299,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "numeric",
-              "value": 10.2,
-              "unit": "mmol/L",
+              "kind": "report",
+              "report": "Fasting 184.",
               "abnormality": "abnormal"
             },
-            "result": "10.2 mmol/L",
+            "result": "Fasting 184.",
             "abnormal": true,
             "turnaroundSec": 15,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -34241,7 +33816,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "db3adfad7d9d0eb1f76fb12107852fdb507891cdcf955b9f1d8c899dd71b6df8",
+      "record_hash": "44264ff1dd0652ef299199f6f8e8ce4f520b6a801a6d2605165edc6079231310",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "ortho-001",
@@ -34414,32 +33989,11 @@
             "availability": "conditional",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 132,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 6.8,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 240,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 6.8, Hgb 13.2, platelets 240. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 132 g/L\nWhite-cell count: 6.8 ×10⁹/L\nPlatelets: 240 ×10⁹/L",
+            "result": "WBC 6.8, Hgb 13.2, platelets 240. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -34971,7 +34525,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "381a25768e2c014ae198d3c6dc38d368aea8a04d9f801069e37fd9b00225aadf",
+      "record_hash": "56d18a720d17edecf7cfcdf6acb4f89332f9408b209e1d0b08ac349a9fb1b234",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "ortho-004",
@@ -35112,32 +34666,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 150,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 7.4,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 230,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 7.4, Hgb 15.0, platelets 230. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 150 g/L\nWhite-cell count: 7.4 ×10⁹/L\nPlatelets: 230 ×10⁹/L",
+            "result": "WBC 7.4, Hgb 15.0, platelets 230. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -35633,7 +35166,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "f1c7cb6c7ce977064d5a5bf26b4e80af1baa8346d40520e9622e37a3d9249e77",
+      "record_hash": "3a5d6eed74d3536ef9d5b07fb5ced809b31c4b8cec53b7cf8675ed96fca6bd11",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "ortho-008",
@@ -35772,32 +35305,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 150,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 8.2,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 245,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 8.2, Hgb 15.0, platelets 245. Normal.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 150 g/L\nWhite-cell count: 8.2 ×10⁹/L\nPlatelets: 245 ×10⁹/L",
+            "result": "WBC 8.2, Hgb 15.0, platelets 245. Normal.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -36293,7 +35805,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "93099c1efe83c86436bda6833ecffd6683bcffe6ef99594bb7420eb1fe54dc70",
+      "record_hash": "5d6c9327d2e49860b7dd40ae6836cd194367045913fbd1b1664940007b551057",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "peds-001",
@@ -36395,32 +35907,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 120,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 13.4,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 295,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 13.4 with neutrophilic predominance, Hgb 12.0, platelets 295.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: 120 g/L\nWhite-cell count: 13.4 ×10⁹/L\nPlatelets: 295 ×10⁹/L",
+            "result": "WBC 13.4 with neutrophilic predominance, Hgb 12.0, platelets 295.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -37022,7 +36513,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "c96c855ee12aeb23e1784eb67ae9edc5a0760bf8ba6577f5f0cf21ebb6d9c4ce",
+      "record_hash": "b562363e5bed788a75e68d29f12d1a280e42ee04009d55f39fc553127e67e095",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "peds-002",
@@ -37194,33 +36685,11 @@
             "availability": "conditional",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "arterial-ph",
-                  "label": "Arterial pH",
-                  "value": 7.4,
-                  "unit": "pH units",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "arterial-pco-",
-                  "label": "Arterial pCO₂",
-                  "value": 4.8,
-                  "unit": "kPa",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "arterial-po-",
-                  "label": "Arterial pO₂",
-                  "value": 9.1,
-                  "unit": "kPa",
-                  "abnormality": "abnormal"
-                }
-              ],
-              "summary": "Arterial sample; oxygen-delivery context is stated in the written case report."
+              "kind": "report",
+              "report": "pH 7.42, pCO2 36, pO2 68 on room air. Mild hypoxemia, no respiratory acidosis yet.",
+              "abnormality": "abnormal"
             },
-            "result": "Arterial pH: 7.4 pH units\nArterial pCO₂: 4.8 kPa\nArterial pO₂: 9.1 kPa",
+            "result": "pH 7.42, pCO2 36, pO2 68 on room air. Mild hypoxemia, no respiratory acidosis yet.",
             "abnormal": true,
             "turnaroundSec": 20,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -37252,25 +36721,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": null,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 9.8,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 9.8 with mild eosinophilia (8%), Hgb 12.4.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: NaN g/L\nWhite-cell count: 9.8 ×10⁹/L",
+            "result": "WBC 9.8 with mild eosinophilia (8%), Hgb 12.4.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -38507,7 +37962,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "dd62dc3f053ac71384992452110b0477d5f77cc16cb4fa2d2b47226db7e43309",
+      "record_hash": "fd44b93905be5774b5034546019aa125aad978f92325552094346bebed7d4101",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "pmr-001",
@@ -38679,32 +38134,11 @@
             "availability": "conditional",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 136,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 7,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 230,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 7.0, Hgb 13.6, Plt 230.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 136 g/L\nWhite-cell count: 7 ×10⁹/L\nPlatelets: 230 ×10⁹/L",
+            "result": "WBC 7.0, Hgb 13.6, Plt 230.",
             "abnormal": false,
             "turnaroundSec": 30,
             "prerequisite": "Requires a case-specific indication established from the history or examination.",
@@ -38737,39 +38171,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "sodium",
-                  "label": "Sodium",
-                  "value": 138,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "potassium",
-                  "label": "Potassium",
-                  "value": 4.2,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 79.6,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "glucose",
-                  "label": "Glucose",
-                  "value": 6,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Na 138, K 4.2, Cr 0.9, glucose 108.",
+              "abnormality": "normal"
             },
-            "result": "Sodium: 138 mmol/L\nPotassium: 4.2 mmol/L\nCreatinine: 79.6 µmol/L\nGlucose: 6 mmol/L",
+            "result": "Na 138, K 4.2, Cr 0.9, glucose 108.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -39304,7 +38710,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "f7e3bf9eddc025d8d44c6f4ee55bb632db1a4d68b162a15ec35861a172df1a48",
+      "record_hash": "7d90bb78d3df3cd8f44a03306a6f6a1f78a7687d0c740b413545d933cd2d5314",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "pmr-003",
@@ -39548,32 +38954,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 140,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 6.4,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 220,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 6.4, Hgb 14.0, Plt 220.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 140 g/L\nWhite-cell count: 6.4 ×10⁹/L\nPlatelets: 220 ×10⁹/L",
+            "result": "WBC 6.4, Hgb 14.0, Plt 220.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -39605,25 +38990,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 79.6,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "glucose",
-                  "label": "Glucose",
-                  "value": 5.3,
-                  "unit": "mmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Cr 0.9, glucose 96.",
+              "abnormality": "normal"
             },
-            "result": "Creatinine: 79.6 µmol/L\nGlucose: 5.3 mmol/L",
+            "result": "Cr 0.9, glucose 96.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -40046,7 +39417,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "cb211e770d2bbbbc06e81f8396dfed16a00f8a4664cc8a8584214c1d852957ab",
+      "record_hash": "632bf759e1ca8ad6db838a1cafa04a6cf8f5a502b317bf5a1537ce9509d21251",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "pmr-005",
@@ -40256,32 +39627,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": 128,
-                  "unit": "g/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 6.4,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                },
-                {
-                  "analyteId": "platelets",
-                  "label": "Platelets",
-                  "value": 234,
-                  "unit": "×10⁹/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 6.4, Hgb 12.8, Plt 234.",
+              "abnormality": "normal"
             },
-            "result": "Haemoglobin: 128 g/L\nWhite-cell count: 6.4 ×10⁹/L\nPlatelets: 234 ×10⁹/L",
+            "result": "WBC 6.4, Hgb 12.8, Plt 234.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -40313,18 +39663,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": 79.6,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Ca 9.4, Cr 0.9, alb 4.0.",
+              "abnormality": "normal"
             },
-            "result": "Creatinine: 79.6 µmol/L",
+            "result": "Ca 9.4, Cr 0.9, alb 4.0.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -43317,7 +42660,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "ad592d37c6dd63b8cb8c7d4719a818d61fac1d96e6255f645210ac7af59e61c4",
+      "record_hash": "3567de714eaec2eb5fa06c1621f8b3807776dee35e860e3ceabd679cba5aab97",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "pulm-002",
@@ -43454,33 +42797,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "arterial-ph",
-                  "label": "Arterial pH",
-                  "value": 7.4,
-                  "unit": "pH units",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "arterial-pco-",
-                  "label": "Arterial pCO₂",
-                  "value": 6.4,
-                  "unit": "kPa",
-                  "abnormality": "abnormal"
-                },
-                {
-                  "analyteId": "arterial-po-",
-                  "label": "Arterial pO₂",
-                  "value": 8.5,
-                  "unit": "kPa",
-                  "abnormality": "abnormal"
-                }
-              ],
-              "summary": "Arterial sample; oxygen-delivery context is stated in the written case report."
+              "kind": "report",
+              "report": "pH 7.36, pCO2 48, pO2 64.",
+              "abnormality": "abnormal"
             },
-            "result": "Arterial pH: 7.4 pH units\nArterial pCO₂: 6.4 kPa\nArterial pO₂: 8.5 kPa",
+            "result": "pH 7.36, pCO2 48, pO2 64.",
             "abnormal": true,
             "turnaroundSec": 20,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -44606,7 +43927,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "8b856a638f0a67aeb666709b2a818fb5aee4b9c33b98c35e1a478a8758632ca6",
+      "record_hash": "39a3980ffd3ce4d2b534ebe24321bbec5f8b38874fbb9c3fde17db414cef7f29",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "rheum-001",
@@ -44708,18 +44029,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "haemoglobin",
-                  "label": "Haemoglobin",
-                  "value": null,
-                  "unit": "g/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "Normocytic anemia, Hgb 11.5.",
+              "abnormality": "abnormal"
             },
-            "result": "Haemoglobin: NaN g/L",
+            "result": "Normocytic anemia, Hgb 11.5.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -45240,7 +44554,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "a28adc59fca884d8a4cae0a8985557c82d9dec58d17c83cf20e42798303a1093",
+      "record_hash": "aa3f8207f7498c25a2f743b05eb4974967e3db8f8c49e0227b5c89be0842b4b8",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "rheum-003",
@@ -45342,18 +44656,11 @@
             "availability": "available-if-ordered",
             "classification": "essential",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "white-cell-count",
-                  "label": "White-cell count",
-                  "value": 11,
-                  "unit": "×10⁹/L",
-                  "abnormality": "abnormal"
-                }
-              ]
+              "kind": "report",
+              "report": "WBC 11.",
+              "abnormality": "abnormal"
             },
-            "result": "White-cell count: 11 ×10⁹/L",
+            "result": "WBC 11.",
             "abnormal": true,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",
@@ -46538,7 +45845,7 @@
       "review_status": "source-verified-formative",
       "source_file": "src/clinical/cases.ts",
       "source_export_name": "CLINICAL_CASES",
-      "record_hash": "767e0643e8239dfae45b3755ec4a36ecd89a0913fdb8295c33c9ab59b35ed8d0",
+      "record_hash": "fc9694c7e86cfccd15ec76abe8e1ca15d32663e33ff00c37e9f83da9a6995567",
       "raw_record": {
         "schemaVersion": "1.0.0",
         "caseId": "uro-001",
@@ -46678,18 +45985,11 @@
             "availability": "available-if-ordered",
             "classification": "useful",
             "structuredResult": {
-              "kind": "panel",
-              "components": [
-                {
-                  "analyteId": "creatinine",
-                  "label": "Creatinine",
-                  "value": null,
-                  "unit": "µmol/L",
-                  "abnormality": "normal"
-                }
-              ]
+              "kind": "report",
+              "report": "Cr 1.0.",
+              "abnormality": "normal"
             },
-            "result": "Creatinine: NaN µmol/L",
+            "result": "Cr 1.0.",
             "abnormal": false,
             "turnaroundSec": 30,
             "learnerSafeSummary": "A case-specific simulated result will be released only after this investigation is ordered.",

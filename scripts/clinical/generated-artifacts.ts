@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { CLINICAL_CASES, getServerPatientSource, toSafeCaseSummary } from '../../src/clinical/cases.ts';
 import { POLYCLINIC_CASES } from '../../src/data/polyclinicPatients.ts';
 import historyDrafts from '../../src/clinical/history-drafts.json' with { type: 'json' };
+import { investigationResultSchema } from '../../src/clinical/investigationResultValidation.ts';
 import {
   CURATED_CASE_IDS,
   CURATED_CASE_IDS_BY_SPECIALTY,
@@ -62,6 +63,9 @@ export function buildCurationSemanticPayload() {
 }
 
 export function buildInvestigationSemanticPayload() {
+  for (const clinicalCase of CLINICAL_CASES) for (const item of clinicalCase.investigations) {
+    if (item.structuredResult) investigationResultSchema.parse(item.structuredResult);
+  }
   return {
     schemaVersion: '1.0.0',
     intendedUse: 'server-only-answer-key',

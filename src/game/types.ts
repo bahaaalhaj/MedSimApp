@@ -225,6 +225,7 @@ export interface ActivePatient {
     orderId: string; investigationId: string; orderedAt: number; availableAt: number;
     status: 'pending' | 'available' | 'unavailable' | 'error'; indication: string;
     statusDetail?: string | null;
+    statusReason?: 'not-modeled' | 'not-indicated' | 'indication-required' | 'pending' | 'technical-failure' | null;
     resultSnapshot?: {
       investigationId: string; name: string; category: InvestigationCategory;
       structuredResult?: InvestigationResult; resultText: string; abnormal: boolean | null;

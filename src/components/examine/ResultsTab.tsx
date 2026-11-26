@@ -2,14 +2,17 @@ import { useEffect, useState } from 'react';
 import { investigationResultText } from '../../clinical/investigations';
 import { testById } from '../../data/tests';
 import type { ActivePatient } from '../../game/types';
+import { validInvestigationResult } from '../../clinical/investigationResultValidation';
 
 type ResultsPatient = Pick<ActivePatient, 'completedTestIds' | 'investigationOrders' | 'orderedTestIds'>;
 
 type Props = {
   patient: ResultsPatient;
+  onRetry?: (testId: string) => Promise<void>;
 };
 
-export function ResultsTab({ patient }: Props) {
+export function ResultsTab({ patient, onRetry }: Props) {
+  const [retrying, setRetrying] = useState<string[]>([]);
   const completed = new Set(patient.completedTestIds);
   const [zoomed, setZoomed] = useState<{ url: string; caption: string; credit: string } | null>(null);
 
@@ -34,13 +37,18 @@ export function ResultsTab({ patient }: Props) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {patient.orderedTestIds.map((tid) => {
         const test = testById(tid);
-        if (!test) return null;
         const done = completed.has(tid);
         const order = patient.investigationOrders.find((item) => item.investigationId === tid);
         const caseResult = order?.resultSnapshot;
+        const malformed = Boolean(caseResult && (caseResult.structuredResult
+          ? !validInvestigationResult(caseResult.structuredResult) : typeof caseResult.resultText !== 'string' || !caseResult.resultText.trim()));
         const report = done && caseResult ? { text: investigationResultText(caseResult.structuredResult, caseResult.resultText), abnormal: !!caseResult.abnormal } : null;
         const tone = order?.status === 'error' || order?.status === 'unavailable' ? 'var(--butter)' : report?.abnormal ? 'var(--rose)' : 'var(--mint)';
-        const isImaging = test.category === 'imaging' || tid === 'ecg';
+        const isImaging = test?.category === 'imaging' || tid === 'ecg';
+        const statusText = malformed ? 'Report data is incomplete or invalid. Retry loading the report.'
+          : order?.status === 'error' ? 'Technical result-loading failure. No clinical conclusion has been inferred.'
+          : order?.status === 'unavailable' ? order.statusDetail ?? 'No result is available in this saved order. Its reason was not recorded.'
+          : 'Pending result. No report has been released yet.';
         const images: Array<{ url: string; caption: string; credit: string }> = [];
         return (
           <details
@@ -68,7 +76,7 @@ export function ResultsTab({ patient }: Props) {
                   border: '2px solid var(--line)',
                 }}
               />
-              <span>{test.name}</span>
+              <span>{test?.name ?? caseResult?.name ?? `Unknown investigation (${tid})`}</span>
               <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--ink-2)' }}>
                 {order?.status ?? 'pending'}
               </span>
@@ -151,10 +159,16 @@ export function ResultsTab({ patient }: Props) {
                   border: '2px solid var(--line)',
                 }}
               >
-                {report?.text ?? 'Pending…'}
-                {order?.statusDetail ? `\n${order.statusDetail}` : ''}
+                {malformed ? statusText : order?.status === 'error'
+                  ? `${statusText}${report ? `\nPreviously loaded report:\n${report.text}` : ''}`
+                  : report?.text ?? statusText}
               </div>
             </details>
+            {(malformed || order?.status === 'error' || !report && order?.status !== 'unavailable') && onRetry && <button
+              type="button" disabled={retrying.includes(tid)} onClick={() => {
+                setRetrying((ids) => [...ids, tid]);
+                void onRetry(tid).finally(() => setRetrying((ids) => ids.filter((id) => id !== tid)));
+              }}>{retrying.includes(tid) ? 'Loading report…' : 'Retry loading report'}</button>}
           </details>
         );
       })}

@@ -1,6 +1,7 @@
 import { CLINICAL_CASES } from '../../src/clinical/cases.ts';
 import { INVESTIGATION_CATEGORIES } from '../../src/clinical/types.ts';
 import { TESTS } from '../../src/data/tests.ts';
+import { validInvestigationResult } from '../../src/clinical/investigationResultValidation.ts';
 import { CURATED_CASE_IDS_BY_SPECIALTY, TIME_CRITICAL_CASE_IDS } from '../../src/clinical/curation.ts';
 
 const errors: string[] = [];
@@ -17,6 +18,7 @@ for (const clinicalCase of CLINICAL_CASES) {
   if (urgentIds.has(clinicalCase.caseId) && !clinicalCase.investigations.some((item) => item.role === 'potentially-harmful' && item.prerequisite)) errors.push(`${clinicalCase.caseId}: urgent case lacks explicit dangerous-delay protection`);
   for (const investigation of clinicalCase.investigations) {
     const prefix = `${clinicalCase.caseId}/${investigation.testId}`;
+    if (investigation.structuredResult && !validInvestigationResult(investigation.structuredResult)) errors.push(`${prefix}: invalid structured result`);
     if (ids.has(investigation.testId)) errors.push(`${prefix}: duplicate investigation id`);
     ids.add(investigation.testId);
     if (!masterIds.has(investigation.testId)) errors.push(`${prefix}: investigation id is absent from master catalogue`);
