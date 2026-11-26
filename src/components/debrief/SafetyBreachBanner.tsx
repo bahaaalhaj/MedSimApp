@@ -12,6 +12,7 @@ type Props = {
 export function SafetyBreachBanner({ description, cite }: Props) {
   return (
     <div
+      role="alert"
       className="plush-lg popin"
       style={{
         background: 'var(--rose)',

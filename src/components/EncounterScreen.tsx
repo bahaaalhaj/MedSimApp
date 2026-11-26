@@ -297,14 +297,13 @@ export function EncounterScreen() {
   );
 
   return (
-    <div className="screen" style={{ background: 'var(--cream)', position: 'relative' }}>
+    <div className="screen encounter-screen" style={{ background: 'var(--cream)', position: 'relative' }}>
       <TopBar here={4} steps={['Polyclinic', 'GP', 'Case', 'Brief', 'Encounter']} />
-      {patient && <ConsultationTimer timing={patient} />}
 
       <div
+        className="encounter-scene"
         style={{
           position: 'relative',
-          height: 'calc(100vh - 67px)',
           overflow: 'hidden',
           // Hard-block any click bleeding into the 3D scene while the
           // examine modal owns the screen. PointerLockControls is gated
@@ -334,9 +333,12 @@ export function EncounterScreen() {
         </Canvas>
 
         {pointerLocked && <Crosshair />}
+        {patient && <ConsultationTimer timing={patient} />}
+      </div>
 
         {/* Action buttons — always visible, bottom-right */}
         <div
+          className="encounter-actions"
           style={{
             position: 'absolute',
             bottom: 18,
@@ -375,6 +377,7 @@ export function EncounterScreen() {
 
         {/* Hint chip — non-blocking. Adapts to whether mouse-look is engaged. */}
         <div
+          className="encounter-hint"
           style={{
             position: 'absolute',
             bottom: 18,
@@ -405,7 +408,6 @@ export function EncounterScreen() {
             </>
           )}
         </div>
-      </div>
 
       {examineOpen && patient && (
         <div className="encounter-examine">

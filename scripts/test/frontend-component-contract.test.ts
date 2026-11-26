@@ -131,26 +131,26 @@ test('Evaluation details retain grouped successful-result presentation boundarie
   for (const domain of ['data_gathering', 'clinical_management', 'interpersonal']) {
     assert.match(details, new RegExp(`domain === '${domain}'`));
   }
-  for (const label of ['Data Gathering', 'Clinical Management', 'Interpersonal']) {
+  for (const label of ['Data gathering', 'Clinical management', 'Interpersonal']) {
     assert.match(details, new RegExp(`label="${label}"`));
   }
   assert.match(details, /\.max > 0/);
-  assert.match(details, /Model-assisted feedback/);
-  assert.match(details, /Deterministic evidence grading/);
+  assert.match(details, /evaluation\.generation\.mode/);
   assert.match(details, /Data gathering/);
   assert.match(details, /Clinical management/);
   assert.match(details, /<CriterionCard/);
-  assert.match(details, /HIGHLIGHTS/);
-  assert.match(details, /NEXT TIME/);
+  const learning = read('src/components/debrief/LearningSummary.tsx');
+  assert.match(learning, /Strengths/);
+  assert.match(learning, /Focus on next time/);
   assert.match(details, /<ActionChips patient=\{patient\} c=\{c\}/);
-  assert.match(details, /CASE VERSION &amp; SOURCES/);
+  assert.match(details, /Case version and references/);
   assert.match(details, /target="_blank" rel="noreferrer"/);
   assert.match(details, /Source verification confirms metadata and link provenance/);
   assert.match(details, /history questions/);
   assert.match(details, /tests/);
   assert.match(details, /treatments/);
   assert.equal((details.match(/export function EvaluationDetails/g) ?? []).length, 1);
-  assert.doesNotMatch(details, /store|fetch|from ['"][^'"]*(clinical|data|store)/);
+  assert.doesNotMatch(details, /\bstore\b|fetch|from ['"][^'"]*(clinical|data|store)/);
 });
 
 test('Debrief status and grading-progress components retain presentation contracts', () => {
@@ -182,7 +182,7 @@ test('Debrief safety and verdict headers retain presentation-only contracts', ()
   const verdictCard = read('src/components/debrief/VerdictCard.tsx');
 
   assert.match(debrief, /<SafetyBreachBanner[\s\S]*cite=\{evaluation\.safety_breach\.guideline_ref \? buildCite/);
-  assert.match(debrief, /<VerdictCard verdict=\{verdict\} narrative=\{evaluation\.narrative\}/);
+  assert.match(debrief, /<LearningSummary evaluation=\{evaluation\}/);
   assert.match(safetyBanner, /SAFETY BREACH/);
   assert.match(safetyBanner, /\{description\}/);
   assert.match(safetyBanner, /\{cite && \(/);

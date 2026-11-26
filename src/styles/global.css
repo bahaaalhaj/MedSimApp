@@ -281,7 +281,7 @@ h1 { font-weight: 900; }
 h2 { font-weight: 800; }
 
 /* fix typography */
-.screen { width: 100%; min-height: 100vh; overflow: hidden; position: relative; }
+.screen { width: 100%; min-height: 100vh; position: relative; }
 
 /* Authentication */
 .auth-screen { background: linear-gradient(145deg, var(--cream) 0%, var(--cream-2) 50%, #dff7ea 100%); display: grid; place-items: center; padding: 72px 28px 40px; overflow-y: auto; }
@@ -486,3 +486,36 @@ h2 { font-weight: 800; }
 }
 .case-eval__sources h4 { margin: 0 0 6px; font-size: 13px; }
 .case-eval__sources ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.4; }
+/* Encounter allocation follows the visible viewport and the actual wrapped bar.
+   Only the canvas container clips its own drawing; document/detail scrolling stays available. */
+.app-encounter { height: var(--visible-viewport-height, 100dvh); min-height: 0; display: flex; flex-direction: column; }
+.screen.encounter-screen { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.encounter-screen > .topbar { flex-shrink: 0; padding-top: max(10px, env(safe-area-inset-top)) !important; }
+.encounter-scene { flex: 1; min-height: 120px; }
+.encounter-actions { position: relative !important; bottom: auto !important; right: auto !important; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; padding: 10px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)); }
+.encounter-actions > [role="alert"] { flex-basis: 100%; max-width: none !important; }
+.encounter-hint { position: static !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; flex-shrink: 0; flex-wrap: wrap; }
+.encounter-examine { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; position: fixed; top: var(--visible-viewport-top, 0px); left: 0; right: 0; height: var(--visible-viewport-height, 100dvh); z-index: var(--layer-popover); overflow-y: auto; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: rgba(43,30,22,.4); backdrop-filter: blur(2px); }
+.encounter-examine > .patient-audio-dock { position: static !important; width: 100% !important; margin: 0 !important; align-self: start; order: 2; }
+.encounter-examine > .examine-overlay { position: static !important; padding: 0 !important; background: transparent !important; backdrop-filter: none !important; overflow: visible !important; min-width: 0; min-height: 0; }
+.encounter-examine .examine-panel { width: 100% !important; min-width: 0; min-height: 0; }
+.encounter-examine .examine-panel > * { flex-shrink: 0; }
+.encounter-examine .examine-panel > div:nth-last-child(2) { flex-shrink: 1; min-height: 120px; }
+summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 1279px) {
+  .encounter-examine { display: flex; flex-direction: column; }
+  .encounter-examine > .patient-audio-dock { order: 0; flex-shrink: 0; }
+  .encounter-examine > .examine-overlay { flex: 1 0 auto; }
+  .encounter-examine .examine-panel { max-height: none !important; }
+}
+@media (max-width: 600px), (max-height: 560px) {
+  .encounter-hint { display: none !important; }
+  .encounter-actions { justify-content: center; gap: 8px !important; }
+  .encounter-actions button { font-size: 12px !important; padding: 10px 12px !important; }
+  .examine-panel > div { padding-left: 12px !important; padding-right: 12px !important; }
+  .examine-panel > div:nth-child(2) { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)) !important; }
+}
+.debrief-content { padding: 24px clamp(12px, 4vw, 36px) 60px; max-width: 1080px; margin: 0 auto; overflow-wrap: anywhere; }
+.debrief-details { padding: 16px; margin-bottom: 16px; }
+.debrief-details > summary { cursor: pointer; font-weight: 800; }
+.debrief-details > summary + * { margin-top: 16px; }

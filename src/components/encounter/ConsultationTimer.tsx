@@ -15,7 +15,7 @@ export function ConsultationTimer({ timing }: { timing: ConsultationTiming }) {
 
   return (
     <div role="timer" aria-label="Consultation elapsed time (minutes:seconds)" aria-live="off"
-      style={{ position: 'fixed', top: 78, left: 12, zIndex: 'var(--layer-dialogue)',
+      style={{ position: 'absolute', top: 12, left: 12, zIndex: 6,
         pointerEvents: 'none', background: 'var(--cream)', color: 'var(--ink)',
         border: '2px solid var(--line)', borderRadius: 12, boxShadow: 'var(--plush-tiny)',
         padding: '7px 10px', fontSize: 12, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>

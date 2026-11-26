@@ -16,8 +16,10 @@ import { BackgroundMusic } from './components/BackgroundMusic';
 import { AuthScreen } from './components/auth/AuthScreen';
 import { RuntimeDiagnostics } from './components/RuntimeDiagnostics';
 import { useAuth } from './auth/AuthProvider';
+import { useVisibleViewport } from './components/encounter/useVisibleViewport';
 
 export default function App() {
+  useVisibleViewport();
   const screen = useScreen();
   const tweaks = useTweaks();
   const auth = useAuth();
@@ -48,7 +50,7 @@ export default function App() {
   }, [auth.status, hasIdentity, isPublicScreen]);
 
   return (
-    <div className="app">
+    <div className={`app${visibleScreen === 'encounter' ? ' app-encounter' : ''}`}>
       {auth.status === 'loading' ? <div className="screen paper" role="status">Restoring your session…</div> : state.recoveryStatus === 'loading' && hasIdentity ? <div className="screen paper" role="status">Recovering your encounter…</div> : state.recoveryStatus === 'error' && hasIdentity ? <div className="screen paper" role="alert" style={{ padding: 32 }}>
         <h1>Encounter unavailable</h1><p>{state.navigationNotice}</p>
         <button onClick={() => store.retryRecovery()}>Retry recovery</button>{' '}

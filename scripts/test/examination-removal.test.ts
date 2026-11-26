@@ -38,7 +38,8 @@ test('new debrief preserves scope metadata and distinguishes raw /85 from normal
   assert.equal(value.assessment_scope?.excluded_criteria[0].original_weight, 15);
   assert.match(html, /Raw points: 42\.5\/85/);
   assert.match(html, /Normalized percentage: 50\.0%/);
-  assert.match(html, /Examination — Not assessed/);
+  assert.match(html, /Examination is excluded from this stored assessment/);
+  assert.match(html, /Focused examination: 15 points excluded/);
   assert.match(html, /examination-excluded-v1/);
   assert.doesNotMatch(html, /Historical examination/);
 });

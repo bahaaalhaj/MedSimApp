@@ -4,7 +4,7 @@ import { type CriterionCitation } from './debrief/CriterionCard';
 import { StatusBanner } from './debrief/StatusBanner';
 import { GradingProgress } from './debrief/GradingProgress';
 import { SafetyBreachBanner } from './debrief/SafetyBreachBanner';
-import { VerdictCard } from './debrief/VerdictCard';
+import { LearningSummary } from './debrief/LearningSummary';
 import { EvaluationDetails } from './debrief/EvaluationDetails';
 import { store, useGameState } from '../game/store';
 import { getDiagnosisLabel, getPatientCase } from '../data/cases';
@@ -137,7 +137,7 @@ export function DebriefScreen() {
     <div className="screen paper" style={{ overflowY: 'auto' }}>
       <TopBar here={5} steps={['Polyclinic', 'GP', 'Case', 'Brief', 'Encounter', 'Debrief']} />
 
-      <div style={{ padding: '28px 36px 60px', maxWidth: 1080, margin: '0 auto' }}>
+      <div className="debrief-content">
         {state.viewedEvalHistoryId && !reviewLoading && !reviewed ? <StatusBanner title="Saved review unavailable" body="This review could not be retrieved for your current identity. Return to saved history and retry." bg="var(--rose)" /> : reviewLoading ? (
           <StatusBanner title="Loading saved review…" body="Retrieving this review from your private training history." bg="var(--sky)" />
         ) : !c || !patient ? (
@@ -172,7 +172,7 @@ export function DebriefScreen() {
         {status === 'error' && <button type="button" className="btn-plush primary" onClick={live.reset}>Retry evaluation</button>}
         {saveError && <div role="alert">Feedback is available, but it has not been saved to history yet. Keep this page open. <button type="button" onClick={() => setSaveRevision((value) => value + 1)}>Retry saving review</button></div>}
 
-        <div style={{ display: 'flex', gap: 12, marginTop: 22 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22 }}>
           <button
             type="button"
             className="btn-plush ghost"
@@ -204,7 +204,6 @@ interface BodyProps {
 }
 
 function EvaluationBody({ evaluation, patient, c }: BodyProps) {
-  const verdict = evaluation.global_rating;
   return (
     <>
       {evaluation.safety_breach && (
@@ -213,7 +212,7 @@ function EvaluationBody({ evaluation, patient, c }: BodyProps) {
           cite={evaluation.safety_breach.guideline_ref ? buildCite(evaluation.safety_breach.guideline_ref) : undefined}
         />
       )}
-      <VerdictCard verdict={verdict} narrative={evaluation.narrative} />
+      <LearningSummary evaluation={evaluation} />
 
       <EvaluationDetails evaluation={evaluation} patient={patient} c={c} resolveCitation={buildCite} />
 
