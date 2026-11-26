@@ -1,0 +1,35 @@
+{
+  "baselineCommit": "30633d5",
+  "assignableCases": 72,
+  "specialties": 24,
+  "archivedUntouched": 168,
+  "before": {
+    "missing": 1235,
+    "exists-understood": 762,
+    "exists-matching-fails": 18,
+    "clarification-or-not-applicable": 1
+  },
+  "after": {
+    "missing": 1234,
+    "exists-understood": 774,
+    "clarification-or-not-applicable": 8
+  },
+  "remainingProbeClassification": {
+    "targeted-clinical-context": 253,
+    "conditional-or-outside-modeled-scope": 398,
+    "context-draft-awaiting-review": 575,
+    "specialty-priority-review": 8
+  },
+  "activeFocusedFacts": 19,
+  "scopedExistingFacts": 5,
+  "activeSelectionCorrections": 3,
+  "revisedRuntimeCases": 25,
+  "historyDrafts": 407,
+  "investigationDrafts": 30,
+  "casesWithInvestigationDrafts": 28,
+  "sources": 68,
+  "sourceStatus": {
+    "source-verified": 65,
+    "unverified": 3
+  }
+}

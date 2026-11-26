@@ -50,9 +50,7 @@ class AttemptService:
     def recover(self, attempt_id: str, request: Request) -> dict[str, Any]:
         """Owner-authorized learner view; never serialize an attempt/audit wholesale."""
         with self.store.transaction(request, attempt_id) as attempt:
-            clinical_case = self.investigation_cases.get(attempt['caseId'])
-            if not clinical_case or clinical_case['caseVersion'] != attempt['caseVersion']:
-                raise HTTPException(status_code=409, detail='The assigned case version is no longer available.')
+            clinical_case = InvestigationService.case_for_attempt(attempt, self.investigation_cases)
             result = {key: copy.deepcopy(attempt.get(key)) for key in (
                 'attemptId', 'caseId', 'caseVersion', 'variantSeed', 'clientAttemptId',
                 'createdAt', 'expiresAt', 'patientProfile', 'examinations', 'prescriptions',
@@ -131,7 +129,8 @@ class AttemptService:
             "attemptId": attempt_id, "owner": owner, "caseId": payload.caseId,
             "caseVersion": payload.caseVersion, "createdAt": now,
             "expiresAt": now + ATTEMPT_TTL_SECONDS, "orders": {}, "orderByInvestigation": {},
-            "localAiCase": local_ai_case, "patientProfile": profile,
+            "localAiCase": copy.deepcopy(local_ai_case), "patientProfile": profile,
+            "investigationCase": copy.deepcopy({key: value for key, value in clinical_case.items() if key != 'previousVersions'}),
             "patientMessages": [], "askedQuestionIds": [], "variantSeed": payload.variantSeed,
             "clientAttemptId": payload.clientAttemptId, "evidenceVersion": payload.evidenceVersion,
             "gradingPolicy": EXAMINATION_EXCLUDED,

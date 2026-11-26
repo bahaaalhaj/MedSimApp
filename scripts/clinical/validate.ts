@@ -8,6 +8,7 @@ import { LEGACY_CASE_MIGRATIONS } from '../../src/clinical/migration.ts';
 import { POLYCLINIC_CASES } from '../../src/data/polyclinicPatients.ts';
 import { MEDICATIONS } from '../../src/data/medications.ts';
 import { CURATED_CASE_IDS, CURATED_CASE_IDS_BY_SPECIALTY, EXCLUDED_LEGACY_CASE_IDS } from '../../src/clinical/curation.ts';
+import { contentVersionFor } from '../../src/clinical/content-revisions.ts';
 
 export interface ClinicalViolation { case: string; rule: string; detail: string }
 
@@ -27,7 +28,7 @@ export function validateClinicalCases(): ClinicalViolation[] {
     if (!SEMVER.test(c.caseVersion) || !SEMVER.test(c.rubricVersion)) out.push({ case: c.caseId, rule: 'invalid version', detail: `${c.caseVersion}/${c.rubricVersion}` });
     if (!(CASE_REVIEW_STATUSES as readonly string[]).includes(c.reviewStatus)) out.push({ case: c.caseId, rule: 'invalid review status', detail: c.reviewStatus });
     if (c.differentialDiagnoses.length !== 5) out.push({ case: c.caseId, rule: 'diagnosis options', detail: `expected 5, got ${c.differentialDiagnoses.length}` });
-    if (c.caseVersion !== '1.1.0') out.push({ case: c.caseId, rule: 'curated version', detail: `expected 1.1.0, got ${c.caseVersion}` });
+    if (c.caseVersion !== contentVersionFor(c.caseId)) out.push({ case: c.caseId, rule: 'curated version', detail: `expected ${contentVersionFor(c.caseId)}, got ${c.caseVersion}` });
     if (c.reviewStatus !== 'source-verified-formative' || c.approvalBasis !== 'source-only') out.push({ case: c.caseId, rule: 'honest lifecycle', detail: `${c.reviewStatus}/${c.approvalBasis}` });
     if (!c.curationRequirements?.requiredClinicalCorrection || !c.curationRequirements.safetyEscalationRequirement) out.push({ case: c.caseId, rule: 'workbook rebuild requirement missing', detail: 'clinical correction and escalation are required' });
     const correct = c.differentialDiagnoses.filter((d) => d.isCorrect && d.diagnosisId === c.correctDiagnosis.diagnosisId);

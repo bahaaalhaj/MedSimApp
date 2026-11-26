@@ -2987,8 +2987,8 @@
         {
           "testId": "strep-radt",
           "name": "Rapid Strep Antigen",
-          "availability": "available-if-ordered",
-          "role": "essential",
+          "availability": "conditional",
+          "role": "conditional",
           "sourceReport": "Positive.",
           "structuredResult": {
             "kind": "report",
@@ -7139,8 +7139,8 @@
         {
           "testId": "ct-head",
           "name": "CT Head (non-contrast)",
-          "availability": "available-if-ordered",
-          "role": "essential",
+          "availability": "conditional",
+          "role": "conditional",
           "sourceReport": "No acute findings. No mass, hemorrhage, or hydrocephalus.",
           "structuredResult": {
             "kind": "report",
@@ -7249,8 +7249,8 @@
         {
           "testId": "mri-brain",
           "name": "MRI Brain",
-          "availability": "available-if-ordered",
-          "role": "optional",
+          "availability": "conditional",
+          "role": "conditional",
           "sourceReport": "Few non-specific T2 white-matter foci, common in migraineurs. No mass.",
           "structuredResult": {
             "kind": "report",

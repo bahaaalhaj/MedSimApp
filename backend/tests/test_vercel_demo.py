@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import json
 import os
 import secrets
@@ -494,6 +495,44 @@ console.log('real frontend + real Redis: prepared once, evaluated once, cached r
         with self.b.attempt_store.transaction(self.request(), attempt_id) as attempt:
             snapshot = attempt['orders'][ordered['orderId']]['resultSnapshot']['structuredResult']
             self.assertEqual(snapshot, {'kind': 'panel', 'components': None}, 'historical evidence must not be rewritten')
+
+    def test_case_upgrade_keeps_snapshot_and_preupgrade_versions_across_instances(self):
+        case = LOCAL_AI_CASES['ent-003']
+        payload = {**self.payload, 'caseId': case['caseId'], 'caseVersion': case['caseVersion'],
+                   'clientAttemptId': secrets.token_hex(16)}
+        created = self.client_a.post('/api/attempts', json=payload)
+        self.assertEqual(created.status_code, 201, created.text)
+        attempt_id = created.json()['attemptId']
+        prefix = '/api/attempts/' + attempt_id
+        with self.a.attempt_store.transaction(self.request(), attempt_id) as attempt:
+            snapshot = copy.deepcopy(attempt['investigationCase'])
+            original_history = copy.deepcopy(attempt['localAiCase'])
+            expiry = attempt['expiresAt']
+        # A later deployment's source definitions cannot replace either snapshot.
+        changed = copy.deepcopy(self.b.attempts.investigation_cases['ent-003'])
+        changed['caseVersion'] = 'test-later-version'
+        with patch.dict(self.b.attempts.investigation_cases, {'ent-003': changed}):
+            recovered = self.client_b.get(prefix + '/recovery')
+            self.assertEqual(recovered.status_code, 200, recovered.text)
+            self.assertEqual(recovered.json()['caseVersion'], case['caseVersion'])
+            radt = next(row for row in recovered.json()['investigations'] if row['testId'] == 'strep-radt')
+            self.assertEqual(radt['availability'], 'conditional')
+            ordered = self.client_b.post(prefix + '/investigations/orders', json={'investigationId': 'strep-radt'}).json()
+            self.assertEqual(ordered['statusReason'], 'indication-required')
+        with self.b.attempt_store.transaction(self.request(), attempt_id) as attempt:
+            self.assertEqual(attempt['investigationCase'], snapshot)
+            self.assertEqual(attempt['localAiCase'], original_history)
+            self.assertEqual(attempt['expiresAt'], expiry)
+            # Represent an attempt written before investigation snapshots existed.
+            del attempt['investigationCase']
+            attempt['caseVersion'] = '1.1.0'
+            attempt['localAiCase']['caseVersion'] = '1.1.0'
+        recovered = self.client_a.get(prefix + '/recovery')
+        self.assertEqual(recovered.status_code, 200, recovered.text)
+        radt = next(row for row in recovered.json()['investigations'] if row['testId'] == 'strep-radt')
+        previous = self.a.attempts.investigation_cases['ent-003']['previousVersions']['1.1.0']
+        self.assertEqual(radt['availability'], next(row for row in previous['investigations'] if row['testId'] == 'strep-radt')['availability'])
+        self.assertEqual(recovered.json()['caseVersion'], '1.1.0')
 
     def test_cancelled_evaluation_is_invocation_owned_and_recoverable(self):
         req = self.request()

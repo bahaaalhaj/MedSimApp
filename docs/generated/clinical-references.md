@@ -12,19 +12,19 @@
 
 3. National Institute for Health and Care Excellence. NICE guidance NG245. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng245 (accessed 2026-09-10).
    - Reference ID: `NICE-NG245`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `allergy-006@1.1.0` (source-verified-formative), `peds-002@1.1.0` (source-verified-formative), `pulm-001@1.1.0` (source-verified-formative).
+   - Cases: `allergy-006@1.1.0` (source-verified-formative), `peds-002@1.2.0` (source-verified-formative), `pulm-001@1.1.0` (source-verified-formative).
 
 4. National Institute for Health and Care Excellence. NICE guidance CG126. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/cg126 (accessed 2026-09-10).
    - Reference ID: `NICE-CG126`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `card-001@1.1.0` (source-verified-formative).
+   - Cases: `card-001@1.2.0` (source-verified-formative).
 
 5. National Institute for Health and Care Excellence. NICE guidance NG196. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng196 (accessed 2026-09-10).
    - Reference ID: `NICE-NG196`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `card-002@1.1.0` (source-verified-formative).
+   - Cases: `card-002@1.2.0` (source-verified-formative).
 
 6. National Institute for Health and Care Excellence. NICE guidance NG106. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng106 (accessed 2026-09-10).
    - Reference ID: `NICE-NG106`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `card-003@1.1.0` (source-verified-formative).
+   - Cases: `card-003@1.2.0` (source-verified-formative).
 
 7. British Thoracic Society. Pulmonary nodules guideline. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pulmonary-nodules/ (accessed 2026-09-10).
    - Reference ID: `BTS-NODULE`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -36,7 +36,7 @@
 
 9. National Institute for Health and Care Excellence. NICE guidance CG147. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/cg147 (accessed 2026-09-10).
    - Reference ID: `NICE-CG147`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `ctv-009@1.1.0` (source-verified-formative).
+   - Cases: `ctv-009@1.2.0` (source-verified-formative).
 
 10. National Institute for Health and Care Excellence. NICE guidance CG153. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/cg153 (accessed 2026-09-10).
    - Reference ID: `NICE-CG153`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -44,7 +44,7 @@
 
 11. National Institute for Health and Care Excellence. NICE guidance NG198. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng198 (accessed 2026-09-10).
    - Reference ID: `NICE-NG198`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `derm-003@1.1.0` (source-verified-formative).
+   - Cases: `derm-003@1.2.0` (source-verified-formative).
 
 12. National Institute for Health and Care Excellence. NICE guidance NG14. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng14 (accessed 2026-09-10).
    - Reference ID: `NICE-NG14`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -60,11 +60,11 @@
 
 15. National Institute for Health and Care Excellence. NICE guidance NG84. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng84 (accessed 2026-09-10).
    - Reference ID: `NICE-NG84`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `ent-003@1.1.0` (source-verified-formative).
+   - Cases: `ent-003@1.2.0` (source-verified-formative).
 
 16. AAO-HNSF. Clinical Practice Guideline: BPPV (Update). Live publisher version at access date; recommendation-level reconciliation remains required. https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/bppv/ (accessed 2026-09-10).
    - Reference ID: `AAO-BPPV`; status: `source-verified`; region: International; section: unavailable.
-   - Cases: `ent-004@1.1.0` (source-verified-formative).
+   - Cases: `ent-004@1.2.0` (source-verified-formative).
 
 17. National Institute for Health and Care Excellence. NICE guidance NG98. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng98 (accessed 2026-09-10).
    - Reference ID: `NICE-NG98`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -76,7 +76,7 @@
 
 19. National Institute for Health and Care Excellence. NICE guidance NG20. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng20 (accessed 2026-09-10).
    - Reference ID: `NICE-NG20`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `gi-004@1.1.0` (source-verified-formative).
+   - Cases: `gi-004@1.2.0` (source-verified-formative).
 
 20. National Institute for Health and Care Excellence. NICE guidance NG129. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng129 (accessed 2026-09-10).
    - Reference ID: `NICE-NG129`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -128,11 +128,11 @@
 
 32. National Institute for Health and Care Excellence. NICE guidance NG250. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng250 (accessed 2026-09-10).
    - Reference ID: `NICE-NG250`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `im-005@1.1.0` (source-verified-formative).
+   - Cases: `im-005@1.2.0` (source-verified-formative).
 
 33. National Institute for Health and Care Excellence. NICE guidance NG203. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng203 (accessed 2026-09-10).
    - Reference ID: `NICE-NG203`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `neph-001@1.1.0` (source-verified-formative).
+   - Cases: `neph-001@1.2.0` (source-verified-formative).
 
 34. National Institute for Health and Care Excellence. NICE guidance NG118. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng118 (accessed 2026-09-10).
    - Reference ID: `NICE-NG118`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -140,11 +140,11 @@
 
 35. National Institute for Health and Care Excellence. NICE guidance NG148. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng148 (accessed 2026-09-10).
    - Reference ID: `NICE-NG148`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `neph-008@1.1.0` (source-verified-formative).
+   - Cases: `neph-008@1.2.0` (source-verified-formative).
 
 36. National Institute for Health and Care Excellence. NICE guidance CG150. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/cg150 (accessed 2026-09-10).
    - Reference ID: `NICE-CG150`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `neuro-001@1.1.0` (source-verified-formative).
+   - Cases: `neuro-001@1.2.0` (source-verified-formative).
 
 37. NICE CKS. Bell’s palsy. Live publisher version at access date; recommendation-level reconciliation remains required. https://cks.nice.org.uk/topics/bells-palsy/ (accessed 2026-09-10).
    - Reference ID: `NICE-BELLS`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -156,11 +156,11 @@
 
 39. National Institute for Health and Care Excellence. NICE guidance NG59. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng59 (accessed 2026-09-10).
    - Reference ID: `NICE-NG59`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `nsg-002@1.1.0` (source-verified-formative), `nsg-004@1.1.0` (source-verified-formative), `pmr-003@1.1.0` (source-verified-formative).
+   - Cases: `nsg-002@1.2.0` (source-verified-formative), `nsg-004@1.1.0` (source-verified-formative), `pmr-003@1.2.0` (source-verified-formative).
 
 40. Japanese Society of Normal Pressure Hydrocephalus. Idiopathic normal pressure hydrocephalus guidelines, third edition. Live publisher version at access date; recommendation-level reconciliation remains required. https://doi.org/10.1111/cen3.12759 (accessed 2026-09-10).
    - Reference ID: `NPH-GUIDELINE`; status: `source-verified`; region: International; section: unavailable.
-   - Cases: `nsg-006@1.1.0` (source-verified-formative).
+   - Cases: `nsg-006@1.2.0` (source-verified-formative).
 
 41. National Institute for Health and Care Excellence. NICE guidance NG126. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng126 (accessed 2026-09-10).
    - Reference ID: `NICE-NG126`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -168,7 +168,7 @@
 
 42. National Institute for Health and Care Excellence. NICE guidance NG88. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng88 (accessed 2026-09-10).
    - Reference ID: `NICE-NG88`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `obgyn-003@1.1.0` (source-verified-formative).
+   - Cases: `obgyn-003@1.2.0` (source-verified-formative).
 
 43. National Institute for Health and Care Excellence. NICE guidance NG73. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng73 (accessed 2026-09-10).
    - Reference ID: `NICE-NG73`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -176,7 +176,7 @@
 
 44. National Institute for Health and Care Excellence. NICE guidance NG122. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng122 (accessed 2026-09-10).
    - Reference ID: `NICE-NG122`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `onc-001@1.1.0` (source-verified-formative).
+   - Cases: `onc-001@1.2.0` (source-verified-formative).
 
 45. National Institute for Health and Care Excellence. NICE guidance NG101. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng101 (accessed 2026-09-10).
    - Reference ID: `NICE-NG101`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -192,7 +192,7 @@
 
 48. National Institute for Health and Care Excellence. NICE guidance NG77. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng77 (accessed 2026-09-10).
    - Reference ID: `NICE-NG77`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `oph-002@1.1.0` (source-verified-formative).
+   - Cases: `oph-002@1.2.0` (source-verified-formative).
 
 49. National Institute for Health and Care Excellence. NICE guidance NG242. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng242 (accessed 2026-09-10).
    - Reference ID: `NICE-NG242`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -200,7 +200,7 @@
 
 50. British Elbow and Shoulder Society. Frozen shoulder patient care pathway. Live publisher version at access date; recommendation-level reconciliation remains required. https://bess.ac.uk/standards-guidelines/ (accessed 2026-09-10).
    - Reference ID: `BESS-SHOULDER`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `ortho-001@1.1.0` (source-verified-formative).
+   - Cases: `ortho-001@1.2.0` (source-verified-formative).
 
 51. British Association for Surgery of the Knee. Meniscal surgery guideline. Live publisher version at access date; recommendation-level reconciliation remains required. https://baskonline.com/professional/clinical-guidelines (accessed 2026-09-10).
    - Reference ID: `BASK-MENISCUS`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -212,19 +212,19 @@
 
 53. National Institute for Health and Care Excellence. NICE guidance NG91. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng91 (accessed 2026-09-10).
    - Reference ID: `NICE-NG91`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `peds-001@1.1.0` (source-verified-formative).
+   - Cases: `peds-001@1.2.0` (source-verified-formative).
 
 54. National Institute for Health and Care Excellence. NICE guidance CG160. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng143 (accessed 2026-09-10).
    - Reference ID: `NICE-CG160`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `peds-005@1.1.0` (source-verified-formative).
+   - Cases: `peds-005@1.2.0` (source-verified-formative).
 
 55. National Institute for Health and Care Excellence. NICE guidance NG236. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng236 (accessed 2026-09-10).
    - Reference ID: `NICE-NG236`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `pmr-001@1.1.0` (source-verified-formative).
+   - Cases: `pmr-001@1.2.0` (source-verified-formative).
 
 56. National Institute for Health and Care Excellence. NICE guidance CG146. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/cg146 (accessed 2026-09-10).
    - Reference ID: `NICE-CG146`; status: `source-verified`; region: United Kingdom; section: unavailable.
-   - Cases: `pmr-005@1.1.0` (source-verified-formative).
+   - Cases: `pmr-005@1.2.0` (source-verified-formative).
 
 57. National Institute for Health and Care Excellence. NICE guidance NG222. Live publisher version at access date; recommendation-level reconciliation remains required. https://www.nice.org.uk/guidance/ng222 (accessed 2026-09-10).
    - Reference ID: `NICE-NG222`; status: `source-verified`; region: United Kingdom; section: unavailable.
@@ -264,4 +264,12 @@
 
 66. European Association of Urology. Paediatric urology: acute scrotum and testicular torsion. Live publisher version at access date; recommendation-level reconciliation remains required. https://uroweb.org/guidelines/paediatric-urology/chapter/the-guideline (accessed 2026-09-10).
    - Reference ID: `EAU-UROTRAUMA`; status: `source-verified`; region: International; section: unavailable.
-   - Cases: `uro-006@1.1.0` (source-verified-formative).
+   - Cases: `uro-006@1.2.0` (source-verified-formative).
+
+67. National Institute for Health and Care Excellence. Headaches in over 12s: diagnosis and management. NICE-CG150; published 2012-09-19; updated 2025-06-03. https://www.nice.org.uk/guidance/cg150/chapter/Recommendations (accessed 2026-11-26).
+   - Reference ID: `CF-NICE-CG150`; status: `source-verified`; region: United Kingdom; section: 1.1.1–1.1.2; 1.3.3.
+   - Cases: `neuro-001@1.2.0` (source-verified-formative).
+
+68. National Institute for Health and Care Excellence. Sore throat (acute): antimicrobial prescribing. NICE-NG84; published 2018-01-26. https://www.nice.org.uk/guidance/ng84/chapter/Recommendations (accessed 2026-11-26).
+   - Reference ID: `CF-NICE-NG84`; status: `source-verified`; region: United Kingdom; section: 1.1.3; 1.1.5.
+   - Cases: `ent-003@1.2.0` (source-verified-formative).

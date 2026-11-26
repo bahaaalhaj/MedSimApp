@@ -145,6 +145,19 @@ export function getPatientCase(id: string): LearnerPatientCase | undefined {
   return PATIENT_BY_ID.get(id);
 }
 
+/** Previous learner-safe definitions support recovery, never new assignment. */
+export function getPatientCaseVersion(id: string, version: string): LearnerPatientCase | undefined {
+  if (META_BY_ID.get(id)?.caseVersion === version) return PATIENT_BY_ID.get(id);
+  const record = (learnerManifest.historicalCases as LearnerManifestCase[]).find((item) => item.caseId === id && item.caseVersion === version);
+  if (!record) return undefined;
+  return { id: record.caseId, name: record.displayName, age: record.age, gender: record.gender,
+    severity: record.severity, arrivalBlurb: record.arrivalBlurb, chiefComplaint: record.publicComplaint,
+    vitals: record.vitalSigns, anamnesis: record.historyQuestions,
+    diagnosisOptions: record.diagnosisOptions.map((item) => item.diagnosisId),
+    diagnosisLabels: Object.fromEntries(record.diagnosisOptions.map((item) => [item.diagnosisId, item.label])),
+    variantPolicy: record.variantPolicy };
+}
+
 export function getCaseClinic(id: string): ClinicId | undefined {
   return META_BY_ID.get(id)?.specialtyId;
 }

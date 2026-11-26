@@ -9,7 +9,8 @@ test('all 446 approved supplemental facts remain server-only and non-scoreable',
   assert.equal(drafts.additions.length, 446);
   assert.equal(new Set(drafts.additions.map((r) => `${r.caseId}:${r.id}`)).size, 446);
   assert.equal(learner.cases.reduce((n, c) => n + c.historyQuestions.length, 0), 435);
-  assert.equal(server.cases.reduce((n, c) => n + c.patient.history.length, 0), 881);
+  assert.equal(server.cases.reduce((n, c) => n + c.patient.history.filter((row) => !('origin' in row && row.origin === 'existing-authored-fact')).length, 0), 881);
+  assert.equal(server.cases.reduce((n, c) => n + c.patient.history.length, 0), 900);
   assert.equal(JSON.stringify(learner).includes('requires-clinical-review'), false);
   for (const row of drafts.additions) {
     assert.equal(row.clinicianDecision, 'approved');

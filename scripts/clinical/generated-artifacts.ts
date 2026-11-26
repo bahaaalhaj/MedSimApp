@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { CLINICAL_CASES, getServerPatientSource, toSafeCaseSummary } from '../../src/clinical/cases.ts';
+import { CLINICAL_CASES, CONTENT_BASE_CASES, getServerPatientSource, toSafeCaseSummary } from '../../src/clinical/cases.ts';
 import { POLYCLINIC_CASES } from '../../src/data/polyclinicPatients.ts';
 import historyDrafts from '../../src/clinical/history-drafts.json' with { type: 'json' };
 import { investigationResultSchema } from '../../src/clinical/investigationResultValidation.ts';
@@ -73,6 +73,10 @@ export function buildInvestigationSemanticPayload() {
       caseId: clinicalCase.caseId,
       caseVersion: clinicalCase.caseVersion,
       investigations: clinicalCase.investigations,
+      ...(clinicalCase.caseVersion !== '1.1.0' ? { previousVersions: { '1.1.0': {
+        caseId: clinicalCase.caseId, caseVersion: '1.1.0',
+        investigations: CONTENT_BASE_CASES.find((item) => item.caseId === clinicalCase.caseId)!.investigations,
+      } } } : {}),
     })),
   };
 }
@@ -90,10 +94,7 @@ export function buildLearnerCaseSemanticPayload() {
     });
   });
   if (runtimeCases.length !== CLINICAL_CASES.length) throw new Error('Learner runtime case order does not cover the canonical cohort');
-  return {
-    schemaVersion: '1.0.0',
-    intendedUse: 'learner-safe-browser-runtime',
-    cases: runtimeCases.map((clinicalCase) => {
+  const cases = runtimeCases.map((clinicalCase) => {
       const patient = getServerPatientSource(clinicalCase.caseId);
       if (!patient) throw new Error(`Missing patient case ${clinicalCase.caseId}`);
       const labels = new Map(clinicalCase.differentialDiagnoses.map((item) => [item.diagnosisId, item.label]));
@@ -119,7 +120,10 @@ export function buildLearnerCaseSemanticPayload() {
         reviewStatus: clinicalCase.reviewStatus,
         variantPolicy: clinicalCase.variantPolicy,
       };
-    }),
+    });
+  return {
+    schemaVersion: '1.0.0', intendedUse: 'learner-safe-browser-runtime', cases,
+    historicalCases: cases.filter((item) => item.caseVersion !== '1.1.0').map((item) => ({ ...item, caseVersion: '1.1.0' })),
   };
 }
 
@@ -146,12 +150,17 @@ export function buildLocalAiSemanticPayload() {
           // Supplemental facts are server-only. Do not add them to learner
           // question buttons, canonical scoring history, or frozen rubrics.
           history: [
-            ...patient.anamnesis.map(({ id, question, answer, relevant }) => ({ id, question, answer, relevant })),
+            ...patient.anamnesis.map(({ id, question, answer, relevant }) => {
+              const scope = clinicalCase.dialogueHistoryScopes?.find((item) => item.sourceQuestionId === id);
+              return { id, question, answer, relevant, ...(scope ? { intentDomains: [scope.domain], subject: scope.subject, requiresSubject: scope.requiresSubject } : {}) };
+            }),
             ...historyDrafts.additions.filter((row) => row.caseId === clinicalCase.caseId)
               .map(({ id, question, answer, relevant, coreHistoryDomain, reviewStatus, origin,
                 clinicianDecision, reviewerName, reviewerId, reviewedAt, reviewEvidence }) =>
                 ({ id, question, answer, relevant, coreHistoryDomain, reviewStatus, origin,
                   clinicianDecision, reviewerName, reviewerId, reviewedAt, reviewEvidence, scoreable: false, predefined: false })),
+            ...(clinicalCase.dialogueHistory ?? []).map((row) => ({ ...row,
+              origin: 'existing-authored-fact', intentDomains: [row.domain], relevant: false, scoreable: false, predefined: false })),
           ],
           variantPolicy: clinicalCase.variantPolicy,
         },
@@ -188,7 +197,7 @@ export function buildReferenceCsv(): string {
     if (!reference) continue;
     rows.push([
       clinicalCase.caseId, clinicalCase.caseVersion, clinicalCase.specialtyId, clinicalCase.title,
-      referenceId, reference.organization, reference.title, String(reference.publicationYear),
+      referenceId, reference.organization, reference.title, reference.publicationYear === undefined ? 'unverified' : String(reference.publicationYear),
       reference.recommendationId ?? reference.section ?? '', reference.url, reference.accessedAt,
       reference.verificationStatus, clinicalCase.reviewStatus,
     ]);

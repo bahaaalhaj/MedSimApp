@@ -84,7 +84,7 @@ allergy-006,pediatric,What is the birth history?,missing,,,,,deterministic-fixed
 allergy-006,exposure,Any sick contacts?,exists-understood,history:pets,history:pets,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 allergy-006,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-001,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-card-001,duration,How long have you had these symptoms?,exists-understood,history:duration,history:duration,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+card-001,duration,How long have you had these symptoms?,clarification-or-not-applicable,history:duration,,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-001,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-001,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-001,medical-history,What is your past medical history?,exists-understood,history:hx,history:hx,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -112,7 +112,7 @@ card-001,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pr
 card-001,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-001,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-002,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-card-002,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+card-002,duration,How long have you had these symptoms?,exists-understood,history:timeline-palpitations-episode,history:timeline-palpitations-episode,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-002,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-002,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-002,medical-history,What is your past medical history?,exists-understood,history:hx,history:hx,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -141,7 +141,7 @@ card-002,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clin
 card-002,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-003,onset,When did it start?,exists-understood,history:onset,history:onset,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-003,duration,How long have you had these symptoms?,exists-understood,history:onset,history:onset,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-card-003,progression,Is it getting worse?,exists-matching-fails,,history:onset,patient.arrivalBlurb,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+card-003,progression,Is it getting worse?,exists-understood,history:timeline-breathlessness-progression,history:timeline-breathlessness-progression,patient.arrivalBlurb,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-003,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-003,medical-history,What is your past medical history?,exists-understood,history:hx,history:hx,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 card-003,surgery,Have you had surgery?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -225,7 +225,7 @@ ctv-003,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clini
 ctv-003,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ctv-009,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ctv-009,duration,How long have you had these symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-ctv-009,progression,Is it getting worse?,exists-matching-fails,,,patient.arrivalBlurb,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+ctv-009,progression,Is it getting worse?,exists-understood,history:timeline-walking-pain-progression,history:timeline-walking-pain-progression,patient.arrivalBlurb,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ctv-009,associated,Any other symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ctv-009,medical-history,What is your past medical history?,exists-understood,history:hx,history:hx,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ctv-009,surgery,Have you had surgery?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -280,7 +280,7 @@ derm-001,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pr
 derm-001,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 derm-001,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 derm-003,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-derm-003,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+derm-003,duration,How long have you had these symptoms?,exists-understood,history:timeline-skin-duration,history:timeline-skin-duration,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 derm-003,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 derm-003,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 derm-003,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -448,7 +448,7 @@ ent-003,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pro
 ent-003,exposure,Any sick contacts?,exists-understood,history:contacts,history:contacts,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ent-003,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ent-004,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-ent-004,duration,How long have you had these symptoms?,exists-understood,history:duration,history:duration,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+ent-004,duration,How long have you had these symptoms?,clarification-or-not-applicable,history:duration,,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ent-004,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ent-004,associated,Any other symptoms?,exists-understood,history:neuro,history:neuro,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ent-004,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -532,7 +532,7 @@ gi-003,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-prob
 gi-003,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 gi-003,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 gi-004,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-gi-004,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+gi-004,duration,How long have you had these symptoms?,exists-understood,history:timeline-gastrointestinal-duration,history:timeline-gastrointestinal-duration,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 gi-004,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 gi-004,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 gi-004,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -896,7 +896,7 @@ im-004,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-prob
 im-004,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 im-004,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 im-005,onset,When did it start?,exists-understood,history:onset,history:onset,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-im-005,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+im-005,duration,How long have you had these symptoms?,exists-understood,history:timeline-cough-duration,history:timeline-cough-duration,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 im-005,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 im-005,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 im-005,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -925,7 +925,7 @@ im-005,exposure,Any sick contacts?,exists-understood,history:travel,history:trav
 im-005,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-001,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-001,duration,How long have you had these symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-neph-001,progression,Is it getting worse?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+neph-001,progression,Is it getting worse?,exists-understood,history:timeline-renal-progression,history:timeline-renal-progression,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-001,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-001,medical-history,What is your past medical history?,exists-understood,history:hx,history:hx,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-001,surgery,Have you had surgery?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -980,7 +980,7 @@ neph-002,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pr
 neph-002,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-002,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-008,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-neph-008,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+neph-008,duration,How long have you had these symptoms?,exists-understood,history:timeline-vomiting-duration,history:timeline-vomiting-duration,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-008,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-008,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 neph-008,medical-history,What is your past medical history?,exists-understood,history:hx,history:hx,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1093,7 +1093,7 @@ neuro-005,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; cli
 neuro-005,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-002,onset,When did it start?,exists-understood,history:onset,history:onset,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-002,duration,How long have you had these symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-nsg-002,progression,Is it getting worse?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+nsg-002,progression,Is it getting worse?,exists-understood,history:timeline-arm-pain-progression,history:timeline-arm-pain-progression,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-002,associated,Any other symptoms?,exists-understood,history:gait,history:gait,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-002,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-002,surgery,Have you had surgery?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1148,7 +1148,7 @@ nsg-004,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pro
 nsg-004,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-004,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-006,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-nsg-006,duration,How long have you had these symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+nsg-006,duration,How long have you had these symptoms?,clarification-or-not-applicable,history:cognition,,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-006,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-006,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 nsg-006,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1204,7 +1204,7 @@ obgyn-002,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-p
 obgyn-002,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 obgyn-002,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 obgyn-003,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-obgyn-003,duration,How long have you had these symptoms?,exists-understood,history:duration,history:duration,patient.chiefComplaint,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+obgyn-003,duration,How long have you had these symptoms?,clarification-or-not-applicable,history:duration|history:timeline-heavy-periods-course,,patient.chiefComplaint,existing-authored-facts-not-clinician-validation|source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 obgyn-003,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 obgyn-003,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 obgyn-003,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1260,7 +1260,7 @@ obgyn-006,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-p
 obgyn-006,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 obgyn-006,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 onc-001,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-onc-001,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+onc-001,duration,How long have you had these symptoms?,clarification-or-not-applicable,history:timeline-weight-loss-duration,,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 onc-001,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 onc-001,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 onc-001,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1372,7 +1372,7 @@ oph-001,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pro
 oph-001,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 oph-001,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 oph-002,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-oph-002,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+oph-002,duration,How long have you had these symptoms?,exists-understood,history:timeline-vision-duration,history:timeline-vision-duration,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 oph-002,progression,Is it getting worse?,exists-understood,history:progression,history:progression,patient.arrivalBlurb,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 oph-002,associated,Any other symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 oph-002,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1429,7 +1429,7 @@ oph-003,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clini
 oph-003,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ortho-001,onset,When did it start?,exists-understood,history:onset,history:onset,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ortho-001,duration,How long have you had these symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-ortho-001,progression,Is it getting worse?,exists-matching-fails,,,patient.arrivalBlurb,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+ortho-001,progression,Is it getting worse?,exists-understood,history:timeline-stiffness-progression,history:timeline-stiffness-progression,patient.arrivalBlurb,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ortho-001,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ortho-001,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ortho-001,surgery,Have you had surgery?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1512,7 +1512,7 @@ ortho-008,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-p
 ortho-008,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 ortho-008,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-001,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-peds-001,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+peds-001,duration,How long have you had these symptoms?,exists-understood,history:timeline-ear-duration,history:timeline-ear-duration,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-001,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-001,associated,Any other symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-001,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1539,7 +1539,7 @@ peds-001,obstetric,Have you been pregnant?,missing,,,,,deterministic-fixed-probe
 peds-001,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-001,exposure,Any sick contacts?,exists-understood,history:daycare,history:daycare,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-001,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-peds-002,onset,When did it start?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+peds-002,onset,When did it start?,exists-understood,history:timeline-wheeze-onset,history:timeline-wheeze-onset,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-002,duration,How long have you had these symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-002,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-002,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1568,7 +1568,7 @@ peds-002,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pr
 peds-002,exposure,Any sick contacts?,exists-understood,history:daycare,history:daycare,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-002,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-005,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-peds-005,duration,How long have you had these symptoms?,exists-understood,history:duration,history:duration,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+peds-005,duration,How long have you had these symptoms?,clarification-or-not-applicable,history:duration,,,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-005,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-005,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-005,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1596,7 +1596,7 @@ peds-005,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pr
 peds-005,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 peds-005,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-001,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-pmr-001,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.arrivalBlurb,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+pmr-001,duration,How long have you had these symptoms?,clarification-or-not-applicable,history:timeline-stroke-interval,,patient.arrivalBlurb,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-001,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-001,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-001,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1625,7 +1625,7 @@ pmr-001,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clini
 pmr-001,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-003,onset,When did it start?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-003,duration,How long have you had these symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-pmr-003,progression,Is it getting worse?,exists-matching-fails,,,patient.arrivalBlurb,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+pmr-003,progression,Is it getting worse?,exists-understood,history:timeline-walking-progression,history:timeline-walking-progression,patient.arrivalBlurb,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-003,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-003,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-003,surgery,Have you had surgery?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1652,7 +1652,7 @@ pmr-003,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pro
 pmr-003,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-003,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-005,onset,When did it start?,exists-understood,history:onset,history:onset,patient.chiefComplaint,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-pmr-005,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.chiefComplaint,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+pmr-005,duration,How long have you had these symptoms?,exists-understood,history:timeline-back-pain-duration,history:timeline-back-pain-duration,patient.chiefComplaint,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-005,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-005,associated,Any other symptoms?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 pmr-005,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
@@ -1988,7 +1988,7 @@ uro-003,pediatric,What is the birth history?,missing,,,,,deterministic-fixed-pro
 uro-003,exposure,Any sick contacts?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 uro-003,concerns,What are you worried about?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 uro-006,onset,When did it start?,exists-understood,history:onset,history:onset,patient.chiefComplaint,existing-authored-facts-not-clinician-validation,deterministic-fixed-probe; clinical applicability not inferred from age/sex
-uro-006,duration,How long have you had these symptoms?,exists-matching-fails,,,patient.arrivalBlurb,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
+uro-006,duration,How long have you had these symptoms?,exists-understood,history:timeline-testicular-pain-duration,history:timeline-testicular-pain-duration,patient.arrivalBlurb,source-reuse-not-new-clinical-approval,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 uro-006,progression,Is it getting worse?,missing,,,,,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 uro-006,associated,Any other symptoms?,exists-understood,history:draft-relevant-negative-symptoms,history:draft-relevant-negative-symptoms,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex
 uro-006,medical-history,What is your past medical history?,exists-understood,history:draft-major-medical-history,history:draft-major-medical-history,,clinician-approved,deterministic-fixed-probe; clinical applicability not inferred from age/sex

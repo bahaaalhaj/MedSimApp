@@ -19,7 +19,7 @@ class ConversationReadinessTests(unittest.TestCase):
         self.assertTrue(report['passed'],failures)
         self.assertEqual(report['caseCount'],72)
         self.assertEqual(report['hostedRequests'],0)
-        self.assertEqual(sum(r['authoredHistoryTurns'] for r in report['cases']),881)
+        self.assertEqual(sum(r['authoredHistoryTurns'] for r in report['cases']),900)
         self.assertEqual(sum(r['predefinedTurns'] for r in report['cases']),435)
         self.assertEqual(sum(r['retryChecks'] for r in report['cases']),216)
         self.assertEqual(sum(r['bloodPressureTurns'] for r in report['cases']),72)

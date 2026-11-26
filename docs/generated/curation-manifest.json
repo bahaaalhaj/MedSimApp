@@ -3,8 +3,8 @@
     "notice": "AUTO-GENERATED. DO NOT EDIT.",
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
-    "canonicalSourceChecksum": "sha256:fd51706dd42b85eb38ed3561d01576dac1ed0f931859edec584d8a73b08f5df6",
-    "semanticChecksum": "sha256:dd0c950d93902852277c81bce63e134a3e4bece78ee9a60269810edbba8ec661"
+    "canonicalSourceChecksum": "sha256:15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827",
+    "semanticChecksum": "sha256:bbfb6c9c070ac09018334fb494755ce500be6754d4db59ffe88da431eb005fc1"
   },
   "schemaVersion": "1.0.0",
   "publicLabel": "Educational case / Source-backed formative case",
@@ -419,7 +419,7 @@
     },
     {
       "caseId": "card-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "cardiology",
       "displayName": "William Hernandez",
       "age": 64,
@@ -431,7 +431,7 @@
     },
     {
       "caseId": "card-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "cardiology",
       "displayName": "Barbara Lopez",
       "age": 71,
@@ -443,7 +443,7 @@
     },
     {
       "caseId": "card-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "cardiology",
       "displayName": "Thomas Gonzalez",
       "age": 68,
@@ -479,7 +479,7 @@
     },
     {
       "caseId": "ctv-009",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "cardiothoracic-vascular-surgery",
       "displayName": "Walter Greenfield",
       "age": 69,
@@ -503,7 +503,7 @@
     },
     {
       "caseId": "derm-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "dermatology",
       "displayName": "Joshua Allen",
       "age": 17,
@@ -563,7 +563,7 @@
     },
     {
       "caseId": "ent-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "ent",
       "displayName": "David Williams",
       "age": 17,
@@ -575,7 +575,7 @@
     },
     {
       "caseId": "ent-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "ent",
       "displayName": "Mary Brown",
       "age": 55,
@@ -611,7 +611,7 @@
     },
     {
       "caseId": "gi-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "gastroenterology",
       "displayName": "Ryan Wilson",
       "age": 37,
@@ -767,7 +767,7 @@
     },
     {
       "caseId": "im-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "internal-medicine",
       "displayName": "David Jones",
       "age": 47,
@@ -779,7 +779,7 @@
     },
     {
       "caseId": "neph-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "nephrology",
       "displayName": "Benjamin Walker",
       "age": 68,
@@ -803,7 +803,7 @@
     },
     {
       "caseId": "neph-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "nephrology",
       "displayName": "Brenda Nguyen",
       "age": 56,
@@ -815,7 +815,7 @@
     },
     {
       "caseId": "neuro-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "neurology",
       "displayName": "Nancy Lee",
       "age": 31,
@@ -851,7 +851,7 @@
     },
     {
       "caseId": "nsg-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "neurosurgery",
       "displayName": "Patricia Holland",
       "age": 47,
@@ -875,7 +875,7 @@
     },
     {
       "caseId": "nsg-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "neurosurgery",
       "displayName": "Ruth Blackwood",
       "age": 76,
@@ -899,7 +899,7 @@
     },
     {
       "caseId": "obgyn-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "obgyn",
       "displayName": "Deborah Gonzalez",
       "age": 41,
@@ -923,7 +923,7 @@
     },
     {
       "caseId": "onc-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "oncology",
       "displayName": "Walter Bennett",
       "age": 67,
@@ -971,7 +971,7 @@
     },
     {
       "caseId": "oph-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "ophthalmology",
       "displayName": "Anna Young",
       "age": 74,
@@ -995,7 +995,7 @@
     },
     {
       "caseId": "ortho-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "orthopedics",
       "displayName": "Elizabeth Hernandez",
       "age": 54,
@@ -1031,7 +1031,7 @@
     },
     {
       "caseId": "peds-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "pediatrics",
       "displayName": "Donald Lee",
       "age": 3,
@@ -1043,7 +1043,7 @@
     },
     {
       "caseId": "peds-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "pediatrics",
       "displayName": "Sarah Perez",
       "age": 7,
@@ -1055,7 +1055,7 @@
     },
     {
       "caseId": "peds-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "pediatrics",
       "displayName": "Paul Harris",
       "age": 1,
@@ -1067,7 +1067,7 @@
     },
     {
       "caseId": "pmr-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "pmr",
       "displayName": "Robert Johnson",
       "age": 68,
@@ -1079,7 +1079,7 @@
     },
     {
       "caseId": "pmr-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "pmr",
       "displayName": "George Davis",
       "age": 71,
@@ -1091,7 +1091,7 @@
     },
     {
       "caseId": "pmr-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "pmr",
       "displayName": "Dorothy Brown",
       "age": 76,
@@ -1235,7 +1235,7 @@
     },
     {
       "caseId": "uro-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "specialtyId": "urology",
       "displayName": "Larry Sanchez",
       "age": 19,

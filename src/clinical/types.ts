@@ -44,7 +44,7 @@ export interface ClinicalReference {
   referenceId: string;
   organization: string;
   title: string;
-  publicationYear: number;
+  publicationYear?: number;
   version?: string;
   region: string;
   sourceType:
@@ -225,6 +225,11 @@ export interface ClinicalCase {
   patientProfile: { displayName: string; age: number; gender: 'M' | 'F'; syntheticComposite: true };
   presentingComplaint: { publicSummary: string; fullClinicalDescription: string };
   history: Array<{ itemId: string; question: string; answer: string }>;
+  /** Non-scoreable focused projections of existing authored history. */
+  dialogueHistory?: Array<{ id: string; domain: string; subject: string; question: string; answer: string;
+    sourceField: string; sourceExcerpt: string; provenance: string; reviewStatus: string;
+    runtimeEligibility: string; requiresSubject?: boolean }>;
+  dialogueHistoryScopes?: Array<{ sourceQuestionId: string; domain: string; subject: string; requiresSubject: boolean }>;
   physicalExamination: Array<{ findingId: string; description: string }>;
   vitalSigns: {
     hr: number; hrUnit: 'beats/min'; bp: string; bpUnit: 'mmHg';

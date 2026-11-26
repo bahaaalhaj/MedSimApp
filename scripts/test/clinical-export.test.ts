@@ -42,9 +42,17 @@ test('all child case and reference relationships resolve', () => {
   const model = buildExportModel(options);
   const caseKeys = new Set(model.sheets.Case_Index.map((row) => row.export_case_key));
   const referenceIds = new Set(model.sheets.References.map((row) => row.reference_id));
+  const caseIds = new Set(model.sheets.Case_Index.map((row) => row.case_id));
   for (const [sheetName, rows] of Object.entries(model.sheets)) {
     if (['Case_Index', 'References', 'Legacy_Migration', 'Issues'].includes(sheetName)) continue;
-    for (const row of rows) if (row.export_case_key !== null) assert.ok(caseKeys.has(row.export_case_key), `${sheetName}: ${row.export_case_key}`);
+    for (const row of rows) {
+      if ('export_case_key' in row) {
+        if (row.export_case_key !== null) assert.ok(caseKeys.has(row.export_case_key), `${sheetName}: ${row.export_case_key}`);
+      } else {
+        assert.ok(sheetName.startsWith('Content_'), sheetName);
+        assert.ok(caseIds.has(row.case_id), `${sheetName}: ${row.case_id}`);
+      }
+    }
   }
   for (const row of model.sheets.Case_Reference_Matrix) assert.ok(referenceIds.has(row.reference_id), String(row.reference_id));
 });

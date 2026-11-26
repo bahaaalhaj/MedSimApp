@@ -29,7 +29,7 @@ DOMAIN_ALIASES: dict[str, tuple[str, ...]] = {
     "chief-complaint": ("chief complaint", "main problem", "what brought you", "what brings you", "why are you here", "why did you decide to see", "reason for visit"),
     "onset": ("onset", "started", "start", "began", "begin"),
     "duration": ("duration", "how long", "lasting", "lasts"),
-    "progression": ("progression", "progressing", "getting worse", "change", "changed"),
+    "progression": ("progression", "progressing", "getting worse", "got worse", "worsening", "worsened", "deteriorating", "deteriorated", "change", "changed"),
     "location": ("location", "where", "site", "side"),
     "character": ("character", "quality", "feel like", "type of pain"),
     "severity": ("severity", "severe", "how bad", "intensity", "pain scale"),
@@ -37,7 +37,7 @@ DOMAIN_ALIASES: dict[str, tuple[str, ...]] = {
     "aggravating": ("trigger", "triggers", "worse", "aggravates", "aggravating"),
     "relieving": ("relief", "relieve", "relieves", "better", "eases", "relieving"),
     "associated": ("associated symptoms", "other symptoms", "symptoms", "sx"),
-    "previous-episodes": ("previous episodes", "happened before", "prior", "first time"),
+    "previous-episodes": ("previous episodes", "happened before", "had this before", "had it before", "prior", "first time"),
     "medical-history": ("medical history", "past history", "past illnesses", "previous medical history", "hx"),
     "surgery": ("surgery", "surgical", "operation", "operations", "operated"),
     "medication": ("medication", "medications", "meds", "medicine", "medicines", "drugs", "tablets", "inhaler", "otc"),
@@ -58,6 +58,8 @@ DOMAIN_ALIASES: dict[str, tuple[str, ...]] = {
     "sleep": ("sleep", "sleeping", "asleep", "snoring"),
     "sexual": ("sexual", "sexually", "partners", "sti", "std", "dyspareunia"),
     "menstrual": ("menstrual", "period", "periods", "menses", "lmp", "menopause", "dysmenorrhea"),
+    "contraception": ("contraception", "contraceptive", "birth control", "protection"),
+    "pregnancy-possibility": ("pregnancy possibility", "could you be pregnant", "might you be pregnant", "chance of pregnancy"),
     "obstetric": ("pregnancy", "pregnant", "obstetric", "children", "fertility"),
     "pediatric": ("birth history", "vaccinations", "immunizations", "development", "feeding"),
     "concerns": ("concerns", "worried", "worry", "expectations", "understanding"),
@@ -96,8 +98,9 @@ def terms(value: str) -> set[str]:
 
 def domains(value: str) -> tuple[str, ...]:
     text = f" {normalize(value)} "
-    return tuple(domain for domain, aliases in DOMAIN_ALIASES.items()
-                 if any(f" {normalize(alias)} " in text for alias in aliases))
+    matched = tuple(domain for domain, aliases in DOMAIN_ALIASES.items()
+                    if any(f" {normalize(alias)} " in text for alias in aliases))
+    return tuple(domain for domain in matched if domain != 'obstetric' or 'pregnancy-possibility' not in matched)
 
 
 def protected_intent(question: str) -> bool:
@@ -157,8 +160,8 @@ def unavailable_response(domain: str, *, is_parent: bool = False, uncertain: boo
             return "Not that I know of."
         subject = "my child's" if is_parent else "my"
         return f"I'm not sure about {subject} {topic}."
-    subject = "my child's" if is_parent else "my"
-    return f"I'm not sure about {subject} {topic}, doctor."
+    subject = "my child's " if is_parent else ""
+    return f"That detail about {subject}{topic} is not documented in this scenario."
 
 
 @dataclass(frozen=True)
@@ -179,6 +182,8 @@ class PatientFact:
     domains: tuple[str, ...] = ()
     review_status: str = "existing-authored-facts-not-clinician-validation"
     core_history_domain: str | None = None
+    subject: str | None = None
+    requires_subject: bool = False
 
 
 @dataclass(frozen=True)
@@ -213,7 +218,11 @@ def derive_memory(case: dict[str, Any], profile: dict[str, Any] | None = None) -
         facts.append(PatientFact(f"profile:{field}", domain, FactState.POSITIVE, value, value,
                                  f"patient.{field}", None, True, "public", (), cid, version, domains=(domain,)))
     for row in patient["history"]:
+        if row.get('origin') == 'synthetic-case-authoring' and row.get('reviewStatus') != 'clinician-approved':
+            continue  # Defense in depth: draft authoring is not runtime permission.
         row_domains = domains(f"{row['id']} {row['question']}")
+        if row.get('intentDomains'):
+            row_domains = tuple(domain for domain in row['intentDomains'] if domain in DOMAIN_ALIASES)
         if row.get("coreHistoryDomain"):
             row_domains = ({"current-medication": ("medication",), "drug-allergies": ("allergies",),
                             "major-medical-history": ("medical-history",), "relevant-negative-symptoms": ("associated",)}
@@ -231,6 +240,7 @@ def derive_memory(case: dict[str, Any], profile: dict[str, Any] | None = None) -
             tuple(alias for domain in row_domains for alias in DOMAIN_ALIASES[domain]),
             cid, version, str(row["question"]), row_domains,
             row.get("reviewStatus", "existing-authored-facts-not-clinician-validation"), row.get("coreHistoryDomain"),
+            row.get('subject'), bool(row.get('requiresSubject')),
         ))
     available_domains = {domain for fact in facts if fact.allowed_for_patient_dialogue for domain in fact.domains}
     for domain in DOMAIN_ALIASES:
@@ -373,6 +383,25 @@ def retrieve(memory: PatientMemory, question: str) -> Retrieval:
         query_domains.discard("aggravating")
     query_terms = terms(question)
     safe = [fact for fact in memory.facts if fact.allowed_for_patient_dialogue and fact.source_question_id]
+    timeline_domains = query_domains & {'onset', 'duration', 'progression'}
+    if len(timeline_domains) == 1 and not query_domains & {'family', 'medication', 'allergies', 'medical-history', 'surgery', 'identity'}:
+        focused = [fact for fact in safe if fact.subject and timeline_domains <= set(fact.domains)]
+        # Distinguish an individual episode from an illness course. A shared
+        # word such as 'period' cannot select between two separate clocks.
+        exact_focused = [fact for fact in focused if normalize(fact.question) == normalize(question)]
+        if focused and not exact_focused and re.search(r'\b(?:and|or)\b', question, re.I):
+            return Retrieval((), 0.7, False, 'timeline-subject-required')
+        named = exact_focused or [fact for fact in focused if terms(fact.subject or '') & query_terms]
+        named = [fact for fact in named if concepts(question) <= concepts((fact.subject or '') + ' ' + (fact.authored_value or ''))]
+        if len(named) == 1:
+            return Retrieval(tuple(named), 1.0, True, 'focused-authored-timeline')
+        if len(focused) == 1 and not focused[0].requires_subject:
+            # Named symptom qualifiers must not borrow another symptom's clock.
+            symptom_terms = terms(question) - terms('how long have you had these symptoms when did this start has it been getting worse over what time')
+            if not symptom_terms or symptom_terms <= terms((focused[0].subject or '') + ' ' + (focused[0].authored_value or '')):
+                return Retrieval(tuple(focused), 1.0, True, 'focused-authored-timeline')
+        if focused and (not named or len(named) > 1):
+            return Retrieval((), 0.7, False, 'timeline-subject-required')
     relationship_domains = query_domains & {"marital-status", "partnership-status"}
     if relationship_domains:
         # Marriage, partnership and sexual activity are independent facts.
@@ -551,6 +580,36 @@ def resolve_turn(memory: PatientMemory, question: str, context: dict[str, Any] |
         response = (PARENT_PROTECTED_RESPONSES if is_parent else PROTECTED_RESPONSES)[category]
         return ResolvedTurn((TurnPart(category, response, status="protected", reason=category),))
     text = normalize(question)
+    valid_context = context and context.get("caseId") == memory.case_id and context.get("caseVersion") == memory.case_version
+    previous = tuple(f for f in memory.facts if valid_context and f.fact_id in context.get("factIds", [])[:4]
+                     and f.allowed_for_patient_dialogue)
+    temporal_followup = re.fullmatch(r'(?:when did (?:it|that|this) start|how long have you had it|how long has it been going on|has it been getting worse)', text)
+    blocked = {'identity', 'family', 'medication', 'allergies', 'medical-history', 'occupation', 'smoking', 'alcohol',
+               'travel', 'diet', 'marital-status', 'partnership-status', 'living-circumstances', 'social-support',
+               'sexual', 'contraception', 'pregnancy-possibility', 'obstetric'}
+    exact_timeline = tuple(f for f in memory.facts if f.source_question_id and f.allowed_for_patient_dialogue
+                           and normalize(f.question) == text and not f.requires_subject)
+    if temporal_followup and len(exact_timeline) == 1 and not any(set(f.domains) & blocked for f in previous):
+        return ResolvedTurn((_part(memory, question, exact_timeline[0].category, is_parent=is_parent, candidates=exact_timeline),))
+    if temporal_followup and previous:
+        dimension = 'onset' if text.startswith('when') else 'progression' if text.startswith('has') else 'duration'
+        if any(set(p.domains) & blocked for p in previous):
+            return ResolvedTurn((TurnPart('timeline', 'Which symptom or event do you mean?', status='unresolved', reason='ambiguous-timeline-referent'),))
+        candidates = tuple(f for f in memory.facts if f.source_question_id and f.allowed_for_patient_dialogue
+                           and dimension in f.domains and not set(f.domains) & blocked
+                           and any((f.subject and p.subject == f.subject) or
+                                   (f.subject and terms(f.subject) & terms(p.question)) or
+                                   (f.subject and not f.requires_subject and p.fact_id == 'profile:chiefComplaint') or
+                                   (f.fact_id == p.fact_id) for p in previous if not set(p.domains) & blocked))
+        if len(candidates) == 1:
+            return ResolvedTurn((_part(memory, question, dimension, is_parent=is_parent, candidates=candidates),))
+        return ResolvedTurn((TurnPart('timeline', 'Which symptom or event do you mean?', status='unresolved', reason='ambiguous-timeline-referent'),))
+    temporal = retrieve(memory, question)
+    if temporal.reason == 'timeline-subject-required':
+        return ResolvedTurn((TurnPart('timeline', 'Which symptom or event do you mean?', status='unresolved', reason='ambiguous-timeline-referent'),))
+    if temporal.reason == 'focused-authored-timeline' and (not context or not re.search(r'\b(?:it|that|this)\b', text)):
+        intent = next(domain for domain in temporal.candidates[0].domains if domain in {'duration', 'onset', 'progression'})
+        return ResolvedTurn((_part(memory, question, intent, is_parent=is_parent, candidates=temporal.candidates),))
     relationship_intents = {
         "are you married": "marital-status", "married": "marital-status",
         "what is your marital status": "marital-status", "marital status": "marital-status",
@@ -578,9 +637,6 @@ def resolve_turn(memory: PatientMemory, question: str, context: dict[str, Any] |
     if bp_question and not bp_history:
         return ResolvedTurn((TurnPart('patient-measurement',unavailable_response('blood-pressure-history',is_parent=is_parent),
                                       reason='patient-knowledge-unavailable'),))
-    valid_context = context and context.get("caseId") == memory.case_id and context.get("caseVersion") == memory.case_version
-    previous = tuple(f for f in memory.facts if valid_context and f.fact_id in context.get("factIds", [])[:4]
-                     and f.allowed_for_patient_dialogue)
     primary_dimension = ('onset' if text == 'when did it start' and not previous
                          else 'progression' if text == 'is it getting worse' else None)
     if primary_dimension:
@@ -589,7 +645,9 @@ def resolve_turn(memory: PatientMemory, question: str, context: dict[str, Any] |
         if len(focused) == 1:
             return ResolvedTurn((_part(memory, question, primary_dimension, is_parent=is_parent, candidates=focused),))
     followup = {
-        "when did that start": "onset", "when did it start": "onset",
+        "when did that start": "onset", "when did it start": "onset", "when did this start": "onset",
+        "how long have you had it": "duration", "how long has it been going on": "duration",
+        "has it been getting worse": "progression",
         "how often does that happen": "frequency", "what about at night": "night",
         "how bad is it": "severity", "did it happen again": "previous-episodes",
         "has it been measured again": "blood-pressure-history", "and your father": "family",
@@ -602,7 +660,7 @@ def resolve_turn(memory: PatientMemory, question: str, context: dict[str, Any] |
         if len(exact) == 1:
             return ResolvedTurn((_part(memory,question,followup,is_parent=is_parent,candidates=exact),))
         if not previous:
-            return ResolvedTurn((TurnPart(followup, unavailable_response(followup, is_parent=is_parent), reason="no-active-context"),))
+            return ResolvedTurn((TurnPart(followup, 'Which symptom or event do you mean?', status='unresolved', reason="no-active-context"),))
         if followup == "blood-pressure-history":
             selected = tuple(f for f in previous if "blood-pressure-history" in f.domains)
         elif followup == "family":

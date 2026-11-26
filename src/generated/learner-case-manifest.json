@@ -3,8 +3,8 @@
     "notice": "AUTO-GENERATED. DO NOT EDIT.",
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
-    "canonicalSourceChecksum": "sha256:fd51706dd42b85eb38ed3561d01576dac1ed0f931859edec584d8a73b08f5df6",
-    "semanticChecksum": "sha256:915fbcea03a6b24c8e741bb3b7ad430aec232b28f0ed256bd3ef253c4760575c"
+    "canonicalSourceChecksum": "sha256:15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827",
+    "semanticChecksum": "sha256:1b8f1448330de207c1996118a984a3828fd40b1a2ac56b697bb5b86d873e090b"
   },
   "schemaVersion": "1.0.0",
   "intendedUse": "learner-safe-browser-runtime",
@@ -181,7 +181,7 @@
     },
     {
       "caseId": "im-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "internal-medicine",
       "displayName": "David Jones",
@@ -266,7 +266,7 @@
     },
     {
       "caseId": "card-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "cardiology",
       "displayName": "William Hernandez",
@@ -351,7 +351,7 @@
     },
     {
       "caseId": "card-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "cardiology",
       "displayName": "Barbara Lopez",
@@ -436,7 +436,7 @@
     },
     {
       "caseId": "card-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "cardiology",
       "displayName": "Thomas Gonzalez",
@@ -521,7 +521,7 @@
     },
     {
       "caseId": "neuro-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "neurology",
       "displayName": "Nancy Lee",
@@ -776,7 +776,7 @@
     },
     {
       "caseId": "nsg-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "neurosurgery",
       "displayName": "Patricia Holland",
@@ -954,7 +954,7 @@
     },
     {
       "caseId": "nsg-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "neurosurgery",
       "displayName": "Ruth Blackwood",
@@ -1128,7 +1128,7 @@
     },
     {
       "caseId": "derm-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "dermatology",
       "displayName": "Joshua Allen",
@@ -1638,7 +1638,7 @@
     },
     {
       "caseId": "gi-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "gastroenterology",
       "displayName": "Ryan Wilson",
@@ -2063,7 +2063,7 @@
     },
     {
       "caseId": "neph-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "nephrology",
       "displayName": "Benjamin Walker",
@@ -2233,7 +2233,7 @@
     },
     {
       "caseId": "neph-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "nephrology",
       "displayName": "Brenda Nguyen",
@@ -2828,7 +2828,7 @@
     },
     {
       "caseId": "onc-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "oncology",
       "displayName": "Walter Bennett",
@@ -3933,7 +3933,7 @@
     },
     {
       "caseId": "obgyn-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "obgyn",
       "displayName": "Deborah Gonzalez",
@@ -4273,7 +4273,7 @@
     },
     {
       "caseId": "uro-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "urology",
       "displayName": "Larry Sanchez",
@@ -4443,7 +4443,7 @@
     },
     {
       "caseId": "oph-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "ophthalmology",
       "displayName": "Anna Young",
@@ -4613,7 +4613,7 @@
     },
     {
       "caseId": "ent-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "ent",
       "displayName": "David Williams",
@@ -4698,7 +4698,7 @@
     },
     {
       "caseId": "ent-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "ent",
       "displayName": "Mary Brown",
@@ -4868,7 +4868,7 @@
     },
     {
       "caseId": "ortho-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "specialtyId": "orthopedics",
       "displayName": "Elizabeth Hernandez",
@@ -5115,6 +5115,2566 @@
         },
         "allowedComplaintPhrasings": [
           "Rolled right ankle yesterday, swollen and hurts to bear weight."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "pmr-001",
+      "caseVersion": "1.2.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "pmr",
+      "displayName": "Robert Johnson",
+      "age": 68,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Follow-up after left MCA stroke 8 weeks ago.",
+      "publicComplaint": "Right arm and leg still weak, want to walk again without the walker.",
+      "vitalSigns": {
+        "hr": 78,
+        "bp": "136/82",
+        "spo2": 97,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "event",
+          "question": "Index event?"
+        },
+        {
+          "id": "deficit",
+          "question": "Current deficit?"
+        },
+        {
+          "id": "speech",
+          "question": "Speech?"
+        },
+        {
+          "id": "tone",
+          "question": "Spasticity?"
+        },
+        {
+          "id": "falls",
+          "question": "Falls?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "ischemic-stroke",
+          "label": "Ischemic Stroke"
+        },
+        {
+          "diagnosisId": "multiple-sclerosis",
+          "label": "Multiple Sclerosis"
+        },
+        {
+          "diagnosisId": "idiopathic-parkinsons-early",
+          "label": "Early Idiopathic Parkinson's Disease"
+        },
+        {
+          "diagnosisId": "cervical-radiculopathy",
+          "label": "Cervical Radiculopathy"
+        },
+        {
+          "diagnosisId": "b12-deficiency",
+          "label": "Vitamin B12 Deficiency"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Robert Johnson"
+        ],
+        "ageRange": {
+          "min": 68,
+          "max": 68
+        },
+        "allowedComplaintPhrasings": [
+          "Right arm and leg still weak, want to walk again without the walker."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "pmr-003",
+      "caseVersion": "1.2.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "pmr",
+      "displayName": "George Davis",
+      "age": 71,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with progressive walking limitation.",
+      "publicComplaint": "My legs feel heavy and ache after walking a block, better when I sit or lean forward.",
+      "vitalSigns": {
+        "hr": 76,
+        "bp": "138/82",
+        "spo2": 97,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "pattern",
+          "question": "Pattern?"
+        },
+        {
+          "id": "flex",
+          "question": "Forward flex?"
+        },
+        {
+          "id": "numbness",
+          "question": "Numbness?"
+        },
+        {
+          "id": "pulses",
+          "question": "Pulses?"
+        },
+        {
+          "id": "bladder",
+          "question": "Bladder?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "spinal-stenosis",
+          "label": "Spinal Stenosis"
+        },
+        {
+          "diagnosisId": "lumbar-disc-herniation",
+          "label": "Lumbar Disc Herniation"
+        },
+        {
+          "diagnosisId": "sciatica-l5",
+          "label": "L5 Sciatica"
+        },
+        {
+          "diagnosisId": "hip-oa-moderate",
+          "label": "Moderate Hip Osteoarthritis"
+        },
+        {
+          "diagnosisId": "piriformis-syndrome",
+          "label": "Piriformis Syndrome"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "George Davis"
+        ],
+        "ageRange": {
+          "min": 71,
+          "max": 71
+        },
+        "allowedComplaintPhrasings": [
+          "My legs feel heavy and ache after walking a block, better when I sit or lean forward."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "pmr-005",
+      "caseVersion": "1.2.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "pmr",
+      "displayName": "Dorothy Brown",
+      "age": 76,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with sudden mid-back pain after light lifting.",
+      "publicComplaint": "Sharp mid-back pain since I lifted a grocery bag two weeks ago, hard to stand straight.",
+      "vitalSigns": {
+        "hr": 80,
+        "bp": "132/78",
+        "spo2": 98,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "Onset?"
+        },
+        {
+          "id": "meds",
+          "question": "Steroids?"
+        },
+        {
+          "id": "menopause",
+          "question": "Menopause?"
+        },
+        {
+          "id": "height",
+          "question": "Height loss?"
+        },
+        {
+          "id": "neuro",
+          "question": "Leg weakness?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "vertebral-compression-fracture",
+          "label": "Vertebral Compression Fracture"
+        },
+        {
+          "diagnosisId": "osteoporosis-postmenopausal",
+          "label": "Postmenopausal Osteoporosis"
+        },
+        {
+          "diagnosisId": "lumbar-disc-herniation",
+          "label": "Lumbar Disc Herniation"
+        },
+        {
+          "diagnosisId": "spinal-stenosis",
+          "label": "Spinal Stenosis"
+        },
+        {
+          "diagnosisId": "multiple-myeloma",
+          "label": "Multiple Myeloma"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Dorothy Brown"
+        ],
+        "ageRange": {
+          "min": 76,
+          "max": 76
+        },
+        "allowedComplaintPhrasings": [
+          "Sharp mid-back pain since I lifted a grocery bag two weeks ago, hard to stand straight."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "peds-001",
+      "caseVersion": "1.2.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "pediatrics",
+      "displayName": "Donald Lee",
+      "age": 3,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in, tugging at ear.",
+      "publicComplaint": "Fever, fussy, pulling right ear for 2 days.",
+      "vitalSigns": {
+        "hr": 128,
+        "bp": "94/58",
+        "spo2": 99,
+        "temp": 38.4,
+        "rr": 22
+      },
+      "historyQuestions": [
+        {
+          "id": "uri",
+          "question": "URI?"
+        },
+        {
+          "id": "sleep",
+          "question": "Sleep?"
+        },
+        {
+          "id": "appetite",
+          "question": "Appetite?"
+        },
+        {
+          "id": "vomit",
+          "question": "Vomiting?"
+        },
+        {
+          "id": "daycare",
+          "question": "Daycare?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "acute-otitis-media-child",
+          "label": "Pediatric Acute Otitis Media"
+        },
+        {
+          "diagnosisId": "viral-uri",
+          "label": "Viral Upper Respiratory Infection"
+        },
+        {
+          "diagnosisId": "otitis-externa",
+          "label": "Otitis Externa"
+        },
+        {
+          "diagnosisId": "acute-sinusitis-bacterial",
+          "label": "Acute Bacterial Sinusitis"
+        },
+        {
+          "diagnosisId": "strep-pharyngitis-child",
+          "label": "Pediatric Strep Pharyngitis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Donald Lee"
+        ],
+        "ageRange": {
+          "min": 3,
+          "max": 3
+        },
+        "allowedComplaintPhrasings": [
+          "Fever, fussy, pulling right ear for 2 days."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "peds-002",
+      "caseVersion": "1.2.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "pediatrics",
+      "displayName": "Sarah Perez",
+      "age": 7,
+      "gender": "F",
+      "severity": "urgent",
+      "arrivalBlurb": "Walk-in, wheezing, parents anxious.",
+      "publicComplaint": "She's wheezing and can't catch her breath since yesterday.",
+      "vitalSigns": {
+        "hr": 132,
+        "bp": "104/66",
+        "spo2": 91,
+        "temp": 37,
+        "rr": 32
+      },
+      "historyQuestions": [
+        {
+          "id": "hx",
+          "question": "Asthma?"
+        },
+        {
+          "id": "trigger",
+          "question": "Trigger?"
+        },
+        {
+          "id": "inhaler",
+          "question": "Inhaler?"
+        },
+        {
+          "id": "fever",
+          "question": "Fever?"
+        },
+        {
+          "id": "daycare",
+          "question": "School?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "pediatric-asthma-exacerbation",
+          "label": "Pediatric Asthma Exacerbation"
+        },
+        {
+          "diagnosisId": "viral-uri",
+          "label": "Viral Upper Respiratory Infection"
+        },
+        {
+          "diagnosisId": "bronchiolitis",
+          "label": "Bronchiolitis"
+        },
+        {
+          "diagnosisId": "foreign-body-aspiration",
+          "label": "Foreign Body Aspiration"
+        },
+        {
+          "diagnosisId": "community-acquired-pna",
+          "label": "Community-acquired Pneumonia"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Sarah Perez"
+        ],
+        "ageRange": {
+          "min": 7,
+          "max": 7
+        },
+        "allowedComplaintPhrasings": [
+          "She's wheezing and can't catch her breath since yesterday."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "peds-005",
+      "caseVersion": "1.2.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "pediatrics",
+      "displayName": "Paul Harris",
+      "age": 1,
+      "gender": "M",
+      "severity": "urgent",
+      "arrivalBlurb": "Walk-in after brief seizure at home, now alert.",
+      "publicComplaint": "Had a convulsion during fever, lasted 2 minutes.",
+      "vitalSigns": {
+        "hr": 128,
+        "bp": "96/60",
+        "spo2": 99,
+        "temp": 39.2,
+        "rr": 26
+      },
+      "historyQuestions": [
+        {
+          "id": "duration",
+          "question": "Duration?"
+        },
+        {
+          "id": "character",
+          "question": "Type?"
+        },
+        {
+          "id": "postictal",
+          "question": "After?"
+        },
+        {
+          "id": "first",
+          "question": "First?"
+        },
+        {
+          "id": "family",
+          "question": "Family?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "febrile-seizure",
+          "label": "Simple Febrile Seizure"
+        },
+        {
+          "diagnosisId": "epilepsy",
+          "label": "Epilepsy"
+        },
+        {
+          "diagnosisId": "meningitis",
+          "label": "Meningitis"
+        },
+        {
+          "diagnosisId": "breath-holding-spell",
+          "label": "Breath-holding Spell"
+        },
+        {
+          "diagnosisId": "encephalitis",
+          "label": "Encephalitis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Paul Harris"
+        ],
+        "ageRange": {
+          "min": 1,
+          "max": 1
+        },
+        "allowedComplaintPhrasings": [
+          "Had a convulsion during fever, lasted 2 minutes."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "gs-001",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "general-surgery",
+      "displayName": "Joshua Walker",
+      "age": 52,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with groin bulge.",
+      "publicComplaint": "A lump in my right groin that comes out when I cough.",
+      "vitalSigns": {
+        "hr": 72,
+        "bp": "124/76",
+        "spo2": 99,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "Onset?"
+        },
+        {
+          "id": "reducible",
+          "question": "Goes back in?"
+        },
+        {
+          "id": "pain",
+          "question": "Pain?"
+        },
+        {
+          "id": "nausea",
+          "question": "Nausea?"
+        },
+        {
+          "id": "obstruction",
+          "question": "Bowel?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "inguinal-hernia-reducible",
+          "label": "Reducible Inguinal Hernia"
+        },
+        {
+          "diagnosisId": "femoral-hernia",
+          "label": "Femoral Hernia"
+        },
+        {
+          "diagnosisId": "lymphadenopathy",
+          "label": "Lymphadenopathy"
+        },
+        {
+          "diagnosisId": "hydrocele",
+          "label": "Hydrocele"
+        },
+        {
+          "diagnosisId": "umbilical-hernia",
+          "label": "Umbilical Hernia"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Joshua Walker"
+        ],
+        "ageRange": {
+          "min": 52,
+          "max": 52
+        },
+        "allowedComplaintPhrasings": [
+          "A lump in my right groin that comes out when I cough."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "gs-004",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "general-surgery",
+      "displayName": "Sandra King",
+      "age": 48,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with intermittent RUQ pain.",
+      "publicComplaint": "Episodes of right upper quadrant pain after fatty meals.",
+      "vitalSigns": {
+        "hr": 74,
+        "bp": "128/78",
+        "spo2": 99,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "trigger",
+          "question": "Trigger?"
+        },
+        {
+          "id": "radiation",
+          "question": "Radiation?"
+        },
+        {
+          "id": "nausea",
+          "question": "Nausea?"
+        },
+        {
+          "id": "jaundice",
+          "question": "Jaundice?"
+        },
+        {
+          "id": "fever",
+          "question": "Fever?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "gallstones-cholelithiasis",
+          "label": "Cholelithiasis"
+        },
+        {
+          "diagnosisId": "gallstones-biliary-colic",
+          "label": "Biliary Colic"
+        },
+        {
+          "diagnosisId": "peptic-ulcer-disease",
+          "label": "Peptic Ulcer Disease"
+        },
+        {
+          "diagnosisId": "gerd",
+          "label": "Gastroesophageal Reflux Disease"
+        },
+        {
+          "diagnosisId": "pancreatitis",
+          "label": "Acute Pancreatitis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Sandra King"
+        ],
+        "ageRange": {
+          "min": 48,
+          "max": 48
+        },
+        "allowedComplaintPhrasings": [
+          "Episodes of right upper quadrant pain after fatty meals."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "gs-007",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "general-surgery",
+      "displayName": "George Torres",
+      "age": 34,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with painful defecation.",
+      "publicComplaint": "Severe pain and bright blood with bowel movements.",
+      "vitalSigns": {
+        "hr": 80,
+        "bp": "124/76",
+        "spo2": 99,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "constipation",
+          "question": "Constipation?"
+        },
+        {
+          "id": "pain",
+          "question": "Pain?"
+        },
+        {
+          "id": "blood",
+          "question": "Blood?"
+        },
+        {
+          "id": "spasm",
+          "question": "Spasm?"
+        },
+        {
+          "id": "prior",
+          "question": "Prior?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "anal-fissure",
+          "label": "Anal Fissure"
+        },
+        {
+          "diagnosisId": "hemorrhoids",
+          "label": "Hemorrhoids"
+        },
+        {
+          "diagnosisId": "hemorrhoids-grade2",
+          "label": "Grade II Hemorrhoids"
+        },
+        {
+          "diagnosisId": "perianal-abscess",
+          "label": "Perianal Abscess"
+        },
+        {
+          "diagnosisId": "anal-fistula",
+          "label": "Anal Fistula"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "George Torres"
+        ],
+        "ageRange": {
+          "min": 34,
+          "max": 34
+        },
+        "allowedComplaintPhrasings": [
+          "Severe pain and bright blood with bowel movements."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "ctv-002",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "cardiothoracic-vascular-surgery",
+      "displayName": "Margaret Foster",
+      "age": 62,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Referral for incidental pulmonary nodule on screening CT.",
+      "publicComplaint": "A small spot was found on my lung scan and my doctor sent me here.",
+      "vitalSigns": {
+        "hr": 76,
+        "bp": "128/78",
+        "spo2": 97,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "smoking",
+          "question": "Smoking history?"
+        },
+        {
+          "id": "sx",
+          "question": "Any cough or weight loss?"
+        },
+        {
+          "id": "hemoptysis",
+          "question": "Any blood in sputum?"
+        },
+        {
+          "id": "family",
+          "question": "Family cancer history?"
+        },
+        {
+          "id": "exposure",
+          "question": "Asbestos or radon exposure?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "pulmonary-nodule-incidental",
+          "label": "Incidental Pulmonary Nodule"
+        },
+        {
+          "diagnosisId": "lung-cancer",
+          "label": "Lung Cancer"
+        },
+        {
+          "diagnosisId": "latent-tb",
+          "label": "Latent Tuberculosis"
+        },
+        {
+          "diagnosisId": "sarcoidosis-stage2",
+          "label": "Sarcoidosis (Stage II)"
+        },
+        {
+          "diagnosisId": "community-acquired-pna",
+          "label": "Community-acquired Pneumonia"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Margaret Foster"
+        ],
+        "ageRange": {
+          "min": 62,
+          "max": 62
+        },
+        "allowedComplaintPhrasings": [
+          "A small spot was found on my lung scan and my doctor sent me here."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "ctv-003",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "cardiothoracic-vascular-surgery",
+      "displayName": "Tyler Bennett",
+      "age": 26,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Follow-up after second spontaneous pneumothorax, considering pleurodesis.",
+      "publicComplaint": "My lung collapsed for the second time and the surgeon wants me to think about pleurodesis.",
+      "vitalSigns": {
+        "hr": 78,
+        "bp": "124/74",
+        "spo2": 97,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "episodes",
+          "question": "How many pneumothoraces?"
+        },
+        {
+          "id": "tube",
+          "question": "Did you need a chest tube?"
+        },
+        {
+          "id": "pain",
+          "question": "Any residual pain?"
+        },
+        {
+          "id": "smoking",
+          "question": "Smoking?"
+        },
+        {
+          "id": "family",
+          "question": "Family history of pneumothorax?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel or flying soon?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "pneumothorax",
+          "label": "Pneumothorax"
+        },
+        {
+          "diagnosisId": "pleural-effusion-parapneumonic",
+          "label": "Parapneumonic Pleural Effusion"
+        },
+        {
+          "diagnosisId": "pulmonary-nodule-incidental",
+          "label": "Incidental Pulmonary Nodule"
+        },
+        {
+          "diagnosisId": "lung-cancer",
+          "label": "Lung Cancer"
+        },
+        {
+          "diagnosisId": "community-acquired-pna",
+          "label": "Community-acquired Pneumonia"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Tyler Bennett"
+        ],
+        "ageRange": {
+          "min": 26,
+          "max": 26
+        },
+        "allowedComplaintPhrasings": [
+          "My lung collapsed for the second time and the surgeon wants me to think about pleurodesis."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "ctv-009",
+      "caseVersion": "1.2.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "cardiothoracic-vascular-surgery",
+      "displayName": "Walter Greenfield",
+      "age": 69,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with worsening calf pain on walking.",
+      "publicComplaint": "My right calf cramps after one block of walking and stops me in my tracks.",
+      "vitalSigns": {
+        "hr": 74,
+        "bp": "146/84",
+        "spo2": 98,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "distance",
+          "question": "How far can you walk?"
+        },
+        {
+          "id": "relief",
+          "question": "What relieves it?"
+        },
+        {
+          "id": "rest-pain",
+          "question": "Pain at rest?"
+        },
+        {
+          "id": "wounds",
+          "question": "Any foot wounds?"
+        },
+        {
+          "id": "smoking",
+          "question": "Smoking?"
+        },
+        {
+          "id": "hx",
+          "question": "Diabetes or HTN?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "peripheral-arterial-disease",
+          "label": "Peripheral Arterial Disease"
+        },
+        {
+          "diagnosisId": "spinal-stenosis",
+          "label": "Spinal Stenosis"
+        },
+        {
+          "diagnosisId": "lumbar-disc-herniation",
+          "label": "Lumbar Disc Herniation"
+        },
+        {
+          "diagnosisId": "osteoarthritis-knee",
+          "label": "Knee Osteoarthritis"
+        },
+        {
+          "diagnosisId": "dvt",
+          "label": "Deep Vein Thrombosis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Walter Greenfield"
+        ],
+        "ageRange": {
+          "min": 69,
+          "max": 69
+        },
+        "allowedComplaintPhrasings": [
+          "My right calf cramps after one block of walking and stops me in my tracks."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    }
+  ],
+  "historicalCases": [
+    {
+      "caseId": "im-005",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "internal-medicine",
+      "displayName": "David Jones",
+      "age": 47,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with productive cough and fever.",
+      "publicComplaint": "I've had a cough with yellow phlegm and fever for 5 days.",
+      "vitalSigns": {
+        "hr": 96,
+        "bp": "122/76",
+        "spo2": 95,
+        "temp": 38.4,
+        "rr": 20
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "When did it start?"
+        },
+        {
+          "id": "sputum",
+          "question": "What does the phlegm look like?"
+        },
+        {
+          "id": "chest",
+          "question": "Any chest pain?"
+        },
+        {
+          "id": "travel",
+          "question": "Recent travel or sick contacts?"
+        },
+        {
+          "id": "smoking",
+          "question": "Do you smoke?"
+        },
+        {
+          "id": "diet",
+          "question": "Appetite?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "community-acquired-pna",
+          "label": "Community-acquired Pneumonia"
+        },
+        {
+          "diagnosisId": "chronic-bronchitis",
+          "label": "Chronic Bronchitis"
+        },
+        {
+          "diagnosisId": "asthma-chronic",
+          "label": "Chronic Asthma"
+        },
+        {
+          "diagnosisId": "pleural-effusion-parapneumonic",
+          "label": "Parapneumonic Pleural Effusion"
+        },
+        {
+          "diagnosisId": "latent-tb",
+          "label": "Latent Tuberculosis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "David Jones"
+        ],
+        "ageRange": {
+          "min": 47,
+          "max": 47
+        },
+        "allowedComplaintPhrasings": [
+          "I've had a cough with yellow phlegm and fever for 5 days."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "card-001",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "cardiology",
+      "displayName": "William Hernandez",
+      "age": 64,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in for exertional chest discomfort.",
+      "publicComplaint": "My chest feels tight when I climb stairs. It goes away with rest.",
+      "vitalSigns": {
+        "hr": 78,
+        "bp": "138/84",
+        "spo2": 98,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "trigger",
+          "question": "What triggers the pain?"
+        },
+        {
+          "id": "relief",
+          "question": "What relieves it?"
+        },
+        {
+          "id": "duration",
+          "question": "How long does each episode last?"
+        },
+        {
+          "id": "hx",
+          "question": "Medical history?"
+        },
+        {
+          "id": "smoking",
+          "question": "Smoking?"
+        },
+        {
+          "id": "diet",
+          "question": "Recent meals?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "stable-angina",
+          "label": "Stable Angina"
+        },
+        {
+          "diagnosisId": "gerd",
+          "label": "Gastroesophageal Reflux Disease"
+        },
+        {
+          "diagnosisId": "pericarditis",
+          "label": "Acute Pericarditis"
+        },
+        {
+          "diagnosisId": "hcm",
+          "label": "Hypertrophic Cardiomyopathy"
+        },
+        {
+          "diagnosisId": "chf-nyha2",
+          "label": "Heart Failure (NYHA II)"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "William Hernandez"
+        ],
+        "ageRange": {
+          "min": 64,
+          "max": 64
+        },
+        "allowedComplaintPhrasings": [
+          "My chest feels tight when I climb stairs. It goes away with rest."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "card-002",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "cardiology",
+      "displayName": "Barbara Lopez",
+      "age": 71,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in after episode of palpitations.",
+      "publicComplaint": "My heart was racing and irregular for 2 hours yesterday.",
+      "vitalSigns": {
+        "hr": 86,
+        "bp": "128/78",
+        "spo2": 98,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "episodes",
+          "question": "How often do these occur?"
+        },
+        {
+          "id": "trigger",
+          "question": "Any trigger?"
+        },
+        {
+          "id": "sync",
+          "question": "Any fainting?"
+        },
+        {
+          "id": "hx",
+          "question": "Medical history?"
+        },
+        {
+          "id": "alcohol",
+          "question": "Alcohol?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "paroxysmal-afib",
+          "label": "Paroxysmal Atrial Fibrillation"
+        },
+        {
+          "diagnosisId": "ventricular-pvcs",
+          "label": "Frequent PVCs"
+        },
+        {
+          "diagnosisId": "stable-angina",
+          "label": "Stable Angina"
+        },
+        {
+          "diagnosisId": "graves-disease",
+          "label": "Graves' Disease"
+        },
+        {
+          "diagnosisId": "orthostatic-hypotension",
+          "label": "Orthostatic Hypotension"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Barbara Lopez"
+        ],
+        "ageRange": {
+          "min": 71,
+          "max": 71
+        },
+        "allowedComplaintPhrasings": [
+          "My heart was racing and irregular for 2 hours yesterday."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "card-003",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "cardiology",
+      "displayName": "Thomas Gonzalez",
+      "age": 68,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in for worsening leg swelling and exertional dyspnea.",
+      "publicComplaint": "I get short of breath walking to the mailbox and my ankles are swollen.",
+      "vitalSigns": {
+        "hr": 82,
+        "bp": "132/80",
+        "spo2": 96,
+        "temp": 36.7,
+        "rr": 18
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "How long?"
+        },
+        {
+          "id": "orthopnea",
+          "question": "Need extra pillows at night?"
+        },
+        {
+          "id": "pnd",
+          "question": "Wake up gasping?"
+        },
+        {
+          "id": "hx",
+          "question": "History?"
+        },
+        {
+          "id": "weight",
+          "question": "Weight changes?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "chf-nyha2",
+          "label": "Heart Failure (NYHA II)"
+        },
+        {
+          "diagnosisId": "copd-gold2",
+          "label": "COPD (GOLD 2)"
+        },
+        {
+          "diagnosisId": "mitral-regurgitation",
+          "label": "Mitral Regurgitation"
+        },
+        {
+          "diagnosisId": "stable-angina",
+          "label": "Stable Angina"
+        },
+        {
+          "diagnosisId": "pleural-effusion-parapneumonic",
+          "label": "Parapneumonic Pleural Effusion"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Thomas Gonzalez"
+        ],
+        "ageRange": {
+          "min": 68,
+          "max": 68
+        },
+        "allowedComplaintPhrasings": [
+          "I get short of breath walking to the mailbox and my ankles are swollen."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "neuro-001",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "neurology",
+      "displayName": "Nancy Lee",
+      "age": 31,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in, sunglasses on indoors.",
+      "publicComplaint": "My head is pounding on one side, with nausea and light bothers me.",
+      "vitalSigns": {
+        "hr": 82,
+        "bp": "118/74",
+        "spo2": 99,
+        "temp": 36.8,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "How often?"
+        },
+        {
+          "id": "side",
+          "question": "Side?"
+        },
+        {
+          "id": "trigger",
+          "question": "Triggers?"
+        },
+        {
+          "id": "aura",
+          "question": "Visual changes before?"
+        },
+        {
+          "id": "nausea",
+          "question": "Nausea?"
+        },
+        {
+          "id": "trauma",
+          "question": "Head trauma?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "migraine-without-aura",
+          "label": "Migraine without Aura"
+        },
+        {
+          "diagnosisId": "tension-headache",
+          "label": "Tension-type Headache"
+        },
+        {
+          "diagnosisId": "cluster-headache",
+          "label": "Cluster Headache"
+        },
+        {
+          "diagnosisId": "trigeminal-neuralgia",
+          "label": "Trigeminal Neuralgia"
+        },
+        {
+          "diagnosisId": "acute-sinusitis-bacterial",
+          "label": "Acute Bacterial Sinusitis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Nancy Lee"
+        ],
+        "ageRange": {
+          "min": 31,
+          "max": 31
+        },
+        "allowedComplaintPhrasings": [
+          "My head is pounding on one side, with nausea and light bothers me."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "nsg-002",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "neurosurgery",
+      "displayName": "Patricia Holland",
+      "age": 47,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Referral from primary care, holding right shoulder.",
+      "publicComplaint": "Neck pain shooting down my right arm to the thumb, getting worse over months.",
+      "vitalSigns": {
+        "hr": 78,
+        "bp": "124/76",
+        "spo2": 99,
+        "temp": 36.6,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "When did this start?"
+        },
+        {
+          "id": "distribution",
+          "question": "Where does it radiate?"
+        },
+        {
+          "id": "numbness",
+          "question": "Numbness?"
+        },
+        {
+          "id": "weakness",
+          "question": "Weakness?"
+        },
+        {
+          "id": "conservative",
+          "question": "What have you tried?"
+        },
+        {
+          "id": "gait",
+          "question": "Any balance trouble or leg symptoms?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "cervical-disc-herniation",
+          "label": "Cervical Disc Herniation"
+        },
+        {
+          "diagnosisId": "cervical-radiculopathy",
+          "label": "Cervical Radiculopathy"
+        },
+        {
+          "diagnosisId": "cervical-cord-compression",
+          "label": "Cervical Cord Compression"
+        },
+        {
+          "diagnosisId": "rotator-cuff-tear-partial",
+          "label": "Partial Rotator Cuff Tear"
+        },
+        {
+          "diagnosisId": "carpal-tunnel",
+          "label": "Carpal Tunnel Syndrome"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Patricia Holland"
+        ],
+        "ageRange": {
+          "min": 47,
+          "max": 47
+        },
+        "allowedComplaintPhrasings": [
+          "Neck pain shooting down my right arm to the thumb, getting worse over months."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "nsg-006",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "neurosurgery",
+      "displayName": "Ruth Blackwood",
+      "age": 76,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Referral, shuffling magnetic gait noted in waiting room.",
+      "publicComplaint": "I keep stumbling, leaking urine, and my memory is slipping.",
+      "vitalSigns": {
+        "hr": 72,
+        "bp": "134/76",
+        "spo2": 98,
+        "temp": 36.6,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "gait",
+          "question": "Tell me about your walking?"
+        },
+        {
+          "id": "urinary",
+          "question": "Bladder issues?"
+        },
+        {
+          "id": "cognition",
+          "question": "Memory?"
+        },
+        {
+          "id": "tremor",
+          "question": "Tremor?"
+        },
+        {
+          "id": "falls",
+          "question": "Falls?"
+        },
+        {
+          "id": "history",
+          "question": "Any prior brain issues?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "normal-pressure-hydrocephalus",
+          "label": "Normal Pressure Hydrocephalus"
+        },
+        {
+          "diagnosisId": "hydrocephalus",
+          "label": "Hydrocephalus"
+        },
+        {
+          "diagnosisId": "mild-cognitive-impairment",
+          "label": "Mild Cognitive Impairment"
+        },
+        {
+          "diagnosisId": "idiopathic-parkinsons-early",
+          "label": "Early Idiopathic Parkinson's Disease"
+        },
+        {
+          "diagnosisId": "b12-deficiency",
+          "label": "Vitamin B12 Deficiency"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Ruth Blackwood"
+        ],
+        "ageRange": {
+          "min": 76,
+          "max": 76
+        },
+        "allowedComplaintPhrasings": [
+          "I keep stumbling, leaking urine, and my memory is slipping."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "derm-003",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "dermatology",
+      "displayName": "Joshua Allen",
+      "age": 17,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with mom.",
+      "publicComplaint": "My face has been breaking out badly for a year.",
+      "vitalSigns": {
+        "hr": 76,
+        "bp": "118/72",
+        "spo2": 99,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "distribution",
+          "question": "Where?"
+        },
+        {
+          "id": "type",
+          "question": "What type?"
+        },
+        {
+          "id": "otc",
+          "question": "Tried anything?"
+        },
+        {
+          "id": "scars",
+          "question": "Scarring?"
+        },
+        {
+          "id": "period",
+          "question": "Girls: menstrual relation?"
+        },
+        {
+          "id": "diet",
+          "question": "Diet?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "acne-vulgaris",
+          "label": "Acne Vulgaris"
+        },
+        {
+          "diagnosisId": "rosacea",
+          "label": "Rosacea"
+        },
+        {
+          "diagnosisId": "seborrheic-dermatitis",
+          "label": "Seborrheic Dermatitis"
+        },
+        {
+          "diagnosisId": "atopic-dermatitis",
+          "label": "Atopic Dermatitis"
+        },
+        {
+          "diagnosisId": "contact-dermatitis",
+          "label": "Contact Dermatitis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Joshua Allen"
+        ],
+        "ageRange": {
+          "min": 17,
+          "max": 17
+        },
+        "allowedComplaintPhrasings": [
+          "My face has been breaking out badly for a year."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "gi-004",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "gastroenterology",
+      "displayName": "Ryan Wilson",
+      "age": 37,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with chronic diarrhea and weight loss.",
+      "publicComplaint": "Diarrhea and weight loss for a year, with abdominal bloating after bread.",
+      "vitalSigns": {
+        "hr": 78,
+        "bp": "118/72",
+        "spo2": 99,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "trigger",
+          "question": "Trigger foods?"
+        },
+        {
+          "id": "weight",
+          "question": "Weight?"
+        },
+        {
+          "id": "family",
+          "question": "Family history?"
+        },
+        {
+          "id": "rash",
+          "question": "Rash?"
+        },
+        {
+          "id": "anemia",
+          "question": "Anemia history?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "celiac-disease",
+          "label": "Celiac Disease"
+        },
+        {
+          "diagnosisId": "ibs-c",
+          "label": "IBS (Constipation-predominant)"
+        },
+        {
+          "diagnosisId": "crohns-disease",
+          "label": "Crohn's Disease"
+        },
+        {
+          "diagnosisId": "viral-gastroenteritis",
+          "label": "Viral Gastroenteritis"
+        },
+        {
+          "diagnosisId": "iron-deficiency-anemia",
+          "label": "Iron-deficiency Anemia"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Ryan Wilson"
+        ],
+        "ageRange": {
+          "min": 37,
+          "max": 37
+        },
+        "allowedComplaintPhrasings": [
+          "Diarrhea and weight loss for a year, with abdominal bloating after bread."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "neph-001",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "nephrology",
+      "displayName": "Benjamin Walker",
+      "age": 68,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in for follow-up of elevated creatinine.",
+      "publicComplaint": "My doctor said my kidney function is getting worse.",
+      "vitalSigns": {
+        "hr": 78,
+        "bp": "142/84",
+        "spo2": 98,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "hx",
+          "question": "Medical history?"
+        },
+        {
+          "id": "meds",
+          "question": "NSAIDs?"
+        },
+        {
+          "id": "urine",
+          "question": "Urine changes?"
+        },
+        {
+          "id": "edema",
+          "question": "Swelling?"
+        },
+        {
+          "id": "family",
+          "question": "Family kidney disease?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "ckd-stage3a",
+          "label": "CKD Stage 3a"
+        },
+        {
+          "diagnosisId": "aki-pre-renal",
+          "label": "Pre-renal Acute Kidney Injury"
+        },
+        {
+          "diagnosisId": "diabetic-nephropathy",
+          "label": "Diabetic Nephropathy"
+        },
+        {
+          "diagnosisId": "hypertensive-nephrosclerosis",
+          "label": "Hypertensive Nephrosclerosis"
+        },
+        {
+          "diagnosisId": "polycystic-kidney-disease",
+          "label": "Polycystic Kidney Disease"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Benjamin Walker"
+        ],
+        "ageRange": {
+          "min": 68,
+          "max": 68
+        },
+        "allowedComplaintPhrasings": [
+          "My doctor said my kidney function is getting worse."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "neph-008",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "nephrology",
+      "displayName": "Brenda Nguyen",
+      "age": 56,
+      "gender": "F",
+      "severity": "urgent",
+      "arrivalBlurb": "Walk-in after days of vomiting.",
+      "publicComplaint": "I've been vomiting for 3 days and now my urine is scant and dark.",
+      "vitalSigns": {
+        "hr": 102,
+        "bp": "104/64",
+        "spo2": 98,
+        "temp": 37.3,
+        "rr": 18
+      },
+      "historyQuestions": [
+        {
+          "id": "vomit",
+          "question": "Vomiting?"
+        },
+        {
+          "id": "fluid",
+          "question": "Fluids?"
+        },
+        {
+          "id": "urine",
+          "question": "Urine output?"
+        },
+        {
+          "id": "meds",
+          "question": "NSAIDs?"
+        },
+        {
+          "id": "hx",
+          "question": "History?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "aki-pre-renal",
+          "label": "Pre-renal Acute Kidney Injury"
+        },
+        {
+          "diagnosisId": "ckd-stage3a",
+          "label": "CKD Stage 3a"
+        },
+        {
+          "diagnosisId": "diabetic-nephropathy",
+          "label": "Diabetic Nephropathy"
+        },
+        {
+          "diagnosisId": "viral-gastroenteritis",
+          "label": "Viral Gastroenteritis"
+        },
+        {
+          "diagnosisId": "nephrotic-syndrome-membranous",
+          "label": "Membranous Nephropathy"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Brenda Nguyen"
+        ],
+        "ageRange": {
+          "min": 56,
+          "max": 56
+        },
+        "allowedComplaintPhrasings": [
+          "I've been vomiting for 3 days and now my urine is scant and dark."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "onc-001",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "oncology",
+      "displayName": "Walter Bennett",
+      "age": 67,
+      "gender": "M",
+      "severity": "urgent",
+      "arrivalBlurb": "Outpatient referral for cough and weight loss.",
+      "publicComplaint": "I have a cough that won't quit and I've dropped 8 kg in three months.",
+      "vitalSigns": {
+        "hr": 92,
+        "bp": "128/78",
+        "spo2": 94,
+        "temp": 36.9,
+        "rr": 18
+      },
+      "historyQuestions": [
+        {
+          "id": "smoking",
+          "question": "Smoking history?"
+        },
+        {
+          "id": "cough",
+          "question": "Cough character?"
+        },
+        {
+          "id": "weight",
+          "question": "Weight loss?"
+        },
+        {
+          "id": "pain",
+          "question": "Chest or shoulder pain?"
+        },
+        {
+          "id": "occupation",
+          "question": "Asbestos or dust exposure?"
+        },
+        {
+          "id": "travel",
+          "question": "Recent travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "lung-cancer",
+          "label": "Lung Cancer"
+        },
+        {
+          "diagnosisId": "pulmonary-nodule-incidental",
+          "label": "Incidental Pulmonary Nodule"
+        },
+        {
+          "diagnosisId": "community-acquired-pna",
+          "label": "Community-acquired Pneumonia"
+        },
+        {
+          "diagnosisId": "active-tb",
+          "label": "Active Tuberculosis"
+        },
+        {
+          "diagnosisId": "sarcoidosis-stage2",
+          "label": "Sarcoidosis (Stage II)"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Walter Bennett"
+        ],
+        "ageRange": {
+          "min": 67,
+          "max": 67
+        },
+        "allowedComplaintPhrasings": [
+          "I have a cough that won't quit and I've dropped 8 kg in three months."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "obgyn-003",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "obgyn",
+      "displayName": "Deborah Gonzalez",
+      "age": 41,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with heavy menses.",
+      "publicComplaint": "I've had heavy periods for a year and feel exhausted.",
+      "vitalSigns": {
+        "hr": 88,
+        "bp": "112/72",
+        "spo2": 98,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "flow",
+          "question": "How heavy?"
+        },
+        {
+          "id": "duration",
+          "question": "Duration?"
+        },
+        {
+          "id": "clots",
+          "question": "Clots?"
+        },
+        {
+          "id": "fatigue",
+          "question": "Fatigue?"
+        },
+        {
+          "id": "weight",
+          "question": "Weight?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "menorrhagia-fibroids",
+          "label": "Menorrhagia (Fibroids)"
+        },
+        {
+          "diagnosisId": "endometriosis",
+          "label": "Endometriosis"
+        },
+        {
+          "diagnosisId": "pcos",
+          "label": "Polycystic Ovary Syndrome"
+        },
+        {
+          "diagnosisId": "endometrial-hyperplasia",
+          "label": "Endometrial Hyperplasia"
+        },
+        {
+          "diagnosisId": "iron-deficiency-anemia",
+          "label": "Iron-deficiency Anemia"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Deborah Gonzalez"
+        ],
+        "ageRange": {
+          "min": 41,
+          "max": 41
+        },
+        "allowedComplaintPhrasings": [
+          "I've had heavy periods for a year and feel exhausted."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "uro-006",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "urology",
+      "displayName": "Larry Sanchez",
+      "age": 19,
+      "gender": "M",
+      "severity": "urgent",
+      "arrivalBlurb": "Walk-in 12 hours after dull testicular pain.",
+      "publicComplaint": "Dull then sharp right testicle pain since yesterday.",
+      "vitalSigns": {
+        "hr": 92,
+        "bp": "128/78",
+        "spo2": 99,
+        "temp": 37,
+        "rr": 16
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "When?"
+        },
+        {
+          "id": "trauma",
+          "question": "Trauma?"
+        },
+        {
+          "id": "nausea",
+          "question": "Nausea?"
+        },
+        {
+          "id": "prior",
+          "question": "Prior episodes?"
+        },
+        {
+          "id": "std",
+          "question": "STI risk?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "testicular-torsion-subacute",
+          "label": "Subacute Testicular Torsion"
+        },
+        {
+          "diagnosisId": "epididymitis",
+          "label": "Epididymitis"
+        },
+        {
+          "diagnosisId": "orchitis",
+          "label": "Orchitis"
+        },
+        {
+          "diagnosisId": "varicocele",
+          "label": "Varicocele"
+        },
+        {
+          "diagnosisId": "hernia",
+          "label": "Hernia (Inguinal/Scrotal)"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Larry Sanchez"
+        ],
+        "ageRange": {
+          "min": 19,
+          "max": 19
+        },
+        "allowedComplaintPhrasings": [
+          "Dull then sharp right testicle pain since yesterday."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "oph-002",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "ophthalmology",
+      "displayName": "Anna Young",
+      "age": 74,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with gradually worsening vision.",
+      "publicComplaint": "Vision has been blurry with glare at night for a year.",
+      "vitalSigns": {
+        "hr": 72,
+        "bp": "128/76",
+        "spo2": 98,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "progression",
+          "question": "Progression?"
+        },
+        {
+          "id": "glare",
+          "question": "Glare?"
+        },
+        {
+          "id": "dm",
+          "question": "DM?"
+        },
+        {
+          "id": "pain",
+          "question": "Pain?"
+        },
+        {
+          "id": "redness",
+          "question": "Redness?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "cataract-nuclear",
+          "label": "Nuclear Cataract"
+        },
+        {
+          "diagnosisId": "amd-dry",
+          "label": "Dry Age-related Macular Degeneration"
+        },
+        {
+          "diagnosisId": "primary-open-angle-glaucoma",
+          "label": "Primary Open-angle Glaucoma"
+        },
+        {
+          "diagnosisId": "diabetic-retinopathy-np",
+          "label": "Non-proliferative Diabetic Retinopathy"
+        },
+        {
+          "diagnosisId": "refractive-error",
+          "label": "Refractive Error"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Anna Young"
+        ],
+        "ageRange": {
+          "min": 74,
+          "max": 74
+        },
+        "allowedComplaintPhrasings": [
+          "Vision has been blurry with glare at night for a year."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "ent-003",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "ent",
+      "displayName": "David Williams",
+      "age": 17,
+      "gender": "M",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with sore throat.",
+      "publicComplaint": "Severe sore throat, fever, no cough.",
+      "vitalSigns": {
+        "hr": 92,
+        "bp": "118/72",
+        "spo2": 99,
+        "temp": 38.8,
+        "rr": 16
+      },
+      "historyQuestions": [
+        {
+          "id": "cough",
+          "question": "Cough?"
+        },
+        {
+          "id": "exudate",
+          "question": "White patches?"
+        },
+        {
+          "id": "nodes",
+          "question": "Neck lymph nodes?"
+        },
+        {
+          "id": "contacts",
+          "question": "Contacts ill?"
+        },
+        {
+          "id": "rash",
+          "question": "Rash?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "tonsillitis-strep",
+          "label": "Streptococcal Tonsillitis"
+        },
+        {
+          "diagnosisId": "infectious-mononucleosis",
+          "label": "Infectious Mononucleosis"
+        },
+        {
+          "diagnosisId": "viral-uri",
+          "label": "Viral Upper Respiratory Infection"
+        },
+        {
+          "diagnosisId": "peritonsillar-abscess",
+          "label": "Peritonsillar Abscess"
+        },
+        {
+          "diagnosisId": "strep-pharyngitis-child",
+          "label": "Pediatric Strep Pharyngitis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "David Williams"
+        ],
+        "ageRange": {
+          "min": 17,
+          "max": 17
+        },
+        "allowedComplaintPhrasings": [
+          "Severe sore throat, fever, no cough."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "ent-004",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "ent",
+      "displayName": "Mary Brown",
+      "age": 55,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with spinning on turning head.",
+      "publicComplaint": "Room spins for seconds when I turn in bed or look up.",
+      "vitalSigns": {
+        "hr": 74,
+        "bp": "124/76",
+        "spo2": 99,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "trigger",
+          "question": "Trigger?"
+        },
+        {
+          "id": "duration",
+          "question": "How long each?"
+        },
+        {
+          "id": "hearing",
+          "question": "Hearing?"
+        },
+        {
+          "id": "tinnitus",
+          "question": "Tinnitus?"
+        },
+        {
+          "id": "neuro",
+          "question": "Neuro symptoms?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "benign-positional-vertigo",
+          "label": "Benign Paroxysmal Positional Vertigo"
+        },
+        {
+          "diagnosisId": "menieres-disease",
+          "label": "Ménière's Disease"
+        },
+        {
+          "diagnosisId": "vestibular-neuritis",
+          "label": "Vestibular Neuritis"
+        },
+        {
+          "diagnosisId": "orthostatic-hypotension",
+          "label": "Orthostatic Hypotension"
+        },
+        {
+          "diagnosisId": "migraine-vestibular",
+          "label": "Vestibular Migraine"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Mary Brown"
+        ],
+        "ageRange": {
+          "min": 55,
+          "max": 55
+        },
+        "allowedComplaintPhrasings": [
+          "Room spins for seconds when I turn in bed or look up."
+        ],
+        "difficultyOptions": [
+          "intermediate"
+        ]
+      }
+    },
+    {
+      "caseId": "ortho-001",
+      "caseVersion": "1.1.0",
+      "rubricVersion": "1.1.0",
+      "specialtyId": "orthopedics",
+      "displayName": "Elizabeth Hernandez",
+      "age": 54,
+      "gender": "F",
+      "severity": "stable",
+      "arrivalBlurb": "Walk-in with progressive shoulder stiffness.",
+      "publicComplaint": "My right shoulder is frozen, hard to lift arm.",
+      "vitalSigns": {
+        "hr": 72,
+        "bp": "122/76",
+        "spo2": 99,
+        "temp": 36.7,
+        "rr": 14
+      },
+      "historyQuestions": [
+        {
+          "id": "onset",
+          "question": "Onset?"
+        },
+        {
+          "id": "trauma",
+          "question": "Trauma?"
+        },
+        {
+          "id": "dm",
+          "question": "DM?"
+        },
+        {
+          "id": "range",
+          "question": "Range?"
+        },
+        {
+          "id": "pain",
+          "question": "Pain?"
+        },
+        {
+          "id": "travel",
+          "question": "Travel?"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "diagnosisId": "frozen-shoulder",
+          "label": "Adhesive Capsulitis (Frozen Shoulder)"
+        },
+        {
+          "diagnosisId": "rotator-cuff-tear-partial",
+          "label": "Partial Rotator Cuff Tear"
+        },
+        {
+          "diagnosisId": "osteoarthritis-shoulder",
+          "label": "Shoulder Osteoarthritis"
+        },
+        {
+          "diagnosisId": "subacromial-bursitis",
+          "label": "Subacromial Bursitis"
+        },
+        {
+          "diagnosisId": "bicipital-tendinitis",
+          "label": "Bicipital Tendinitis"
+        }
+      ],
+      "difficulty": "intermediate",
+      "learnerLevel": "undergraduate-clinical-years",
+      "reviewStatus": "source-verified-formative",
+      "variantPolicy": {
+        "allowedDisplayNames": [
+          "Elizabeth Hernandez"
+        ],
+        "ageRange": {
+          "min": 54,
+          "max": 54
+        },
+        "allowedComplaintPhrasings": [
+          "My right shoulder is frozen, hard to lift arm."
         ],
         "difficultyOptions": [
           "intermediate"
@@ -5625,431 +8185,6 @@
         },
         "allowedComplaintPhrasings": [
           "Had a convulsion during fever, lasted 2 minutes."
-        ],
-        "difficultyOptions": [
-          "intermediate"
-        ]
-      }
-    },
-    {
-      "caseId": "gs-001",
-      "caseVersion": "1.1.0",
-      "rubricVersion": "1.1.0",
-      "specialtyId": "general-surgery",
-      "displayName": "Joshua Walker",
-      "age": 52,
-      "gender": "M",
-      "severity": "stable",
-      "arrivalBlurb": "Walk-in with groin bulge.",
-      "publicComplaint": "A lump in my right groin that comes out when I cough.",
-      "vitalSigns": {
-        "hr": 72,
-        "bp": "124/76",
-        "spo2": 99,
-        "temp": 36.7,
-        "rr": 14
-      },
-      "historyQuestions": [
-        {
-          "id": "onset",
-          "question": "Onset?"
-        },
-        {
-          "id": "reducible",
-          "question": "Goes back in?"
-        },
-        {
-          "id": "pain",
-          "question": "Pain?"
-        },
-        {
-          "id": "nausea",
-          "question": "Nausea?"
-        },
-        {
-          "id": "obstruction",
-          "question": "Bowel?"
-        },
-        {
-          "id": "travel",
-          "question": "Travel?"
-        }
-      ],
-      "diagnosisOptions": [
-        {
-          "diagnosisId": "inguinal-hernia-reducible",
-          "label": "Reducible Inguinal Hernia"
-        },
-        {
-          "diagnosisId": "femoral-hernia",
-          "label": "Femoral Hernia"
-        },
-        {
-          "diagnosisId": "lymphadenopathy",
-          "label": "Lymphadenopathy"
-        },
-        {
-          "diagnosisId": "hydrocele",
-          "label": "Hydrocele"
-        },
-        {
-          "diagnosisId": "umbilical-hernia",
-          "label": "Umbilical Hernia"
-        }
-      ],
-      "difficulty": "intermediate",
-      "learnerLevel": "undergraduate-clinical-years",
-      "reviewStatus": "source-verified-formative",
-      "variantPolicy": {
-        "allowedDisplayNames": [
-          "Joshua Walker"
-        ],
-        "ageRange": {
-          "min": 52,
-          "max": 52
-        },
-        "allowedComplaintPhrasings": [
-          "A lump in my right groin that comes out when I cough."
-        ],
-        "difficultyOptions": [
-          "intermediate"
-        ]
-      }
-    },
-    {
-      "caseId": "gs-004",
-      "caseVersion": "1.1.0",
-      "rubricVersion": "1.1.0",
-      "specialtyId": "general-surgery",
-      "displayName": "Sandra King",
-      "age": 48,
-      "gender": "F",
-      "severity": "stable",
-      "arrivalBlurb": "Walk-in with intermittent RUQ pain.",
-      "publicComplaint": "Episodes of right upper quadrant pain after fatty meals.",
-      "vitalSigns": {
-        "hr": 74,
-        "bp": "128/78",
-        "spo2": 99,
-        "temp": 36.7,
-        "rr": 14
-      },
-      "historyQuestions": [
-        {
-          "id": "trigger",
-          "question": "Trigger?"
-        },
-        {
-          "id": "radiation",
-          "question": "Radiation?"
-        },
-        {
-          "id": "nausea",
-          "question": "Nausea?"
-        },
-        {
-          "id": "jaundice",
-          "question": "Jaundice?"
-        },
-        {
-          "id": "fever",
-          "question": "Fever?"
-        },
-        {
-          "id": "travel",
-          "question": "Travel?"
-        }
-      ],
-      "diagnosisOptions": [
-        {
-          "diagnosisId": "gallstones-cholelithiasis",
-          "label": "Cholelithiasis"
-        },
-        {
-          "diagnosisId": "gallstones-biliary-colic",
-          "label": "Biliary Colic"
-        },
-        {
-          "diagnosisId": "peptic-ulcer-disease",
-          "label": "Peptic Ulcer Disease"
-        },
-        {
-          "diagnosisId": "gerd",
-          "label": "Gastroesophageal Reflux Disease"
-        },
-        {
-          "diagnosisId": "pancreatitis",
-          "label": "Acute Pancreatitis"
-        }
-      ],
-      "difficulty": "intermediate",
-      "learnerLevel": "undergraduate-clinical-years",
-      "reviewStatus": "source-verified-formative",
-      "variantPolicy": {
-        "allowedDisplayNames": [
-          "Sandra King"
-        ],
-        "ageRange": {
-          "min": 48,
-          "max": 48
-        },
-        "allowedComplaintPhrasings": [
-          "Episodes of right upper quadrant pain after fatty meals."
-        ],
-        "difficultyOptions": [
-          "intermediate"
-        ]
-      }
-    },
-    {
-      "caseId": "gs-007",
-      "caseVersion": "1.1.0",
-      "rubricVersion": "1.1.0",
-      "specialtyId": "general-surgery",
-      "displayName": "George Torres",
-      "age": 34,
-      "gender": "M",
-      "severity": "stable",
-      "arrivalBlurb": "Walk-in with painful defecation.",
-      "publicComplaint": "Severe pain and bright blood with bowel movements.",
-      "vitalSigns": {
-        "hr": 80,
-        "bp": "124/76",
-        "spo2": 99,
-        "temp": 36.7,
-        "rr": 14
-      },
-      "historyQuestions": [
-        {
-          "id": "constipation",
-          "question": "Constipation?"
-        },
-        {
-          "id": "pain",
-          "question": "Pain?"
-        },
-        {
-          "id": "blood",
-          "question": "Blood?"
-        },
-        {
-          "id": "spasm",
-          "question": "Spasm?"
-        },
-        {
-          "id": "prior",
-          "question": "Prior?"
-        },
-        {
-          "id": "travel",
-          "question": "Travel?"
-        }
-      ],
-      "diagnosisOptions": [
-        {
-          "diagnosisId": "anal-fissure",
-          "label": "Anal Fissure"
-        },
-        {
-          "diagnosisId": "hemorrhoids",
-          "label": "Hemorrhoids"
-        },
-        {
-          "diagnosisId": "hemorrhoids-grade2",
-          "label": "Grade II Hemorrhoids"
-        },
-        {
-          "diagnosisId": "perianal-abscess",
-          "label": "Perianal Abscess"
-        },
-        {
-          "diagnosisId": "anal-fistula",
-          "label": "Anal Fistula"
-        }
-      ],
-      "difficulty": "intermediate",
-      "learnerLevel": "undergraduate-clinical-years",
-      "reviewStatus": "source-verified-formative",
-      "variantPolicy": {
-        "allowedDisplayNames": [
-          "George Torres"
-        ],
-        "ageRange": {
-          "min": 34,
-          "max": 34
-        },
-        "allowedComplaintPhrasings": [
-          "Severe pain and bright blood with bowel movements."
-        ],
-        "difficultyOptions": [
-          "intermediate"
-        ]
-      }
-    },
-    {
-      "caseId": "ctv-002",
-      "caseVersion": "1.1.0",
-      "rubricVersion": "1.1.0",
-      "specialtyId": "cardiothoracic-vascular-surgery",
-      "displayName": "Margaret Foster",
-      "age": 62,
-      "gender": "F",
-      "severity": "stable",
-      "arrivalBlurb": "Referral for incidental pulmonary nodule on screening CT.",
-      "publicComplaint": "A small spot was found on my lung scan and my doctor sent me here.",
-      "vitalSigns": {
-        "hr": 76,
-        "bp": "128/78",
-        "spo2": 97,
-        "temp": 36.7,
-        "rr": 14
-      },
-      "historyQuestions": [
-        {
-          "id": "smoking",
-          "question": "Smoking history?"
-        },
-        {
-          "id": "sx",
-          "question": "Any cough or weight loss?"
-        },
-        {
-          "id": "hemoptysis",
-          "question": "Any blood in sputum?"
-        },
-        {
-          "id": "family",
-          "question": "Family cancer history?"
-        },
-        {
-          "id": "exposure",
-          "question": "Asbestos or radon exposure?"
-        },
-        {
-          "id": "travel",
-          "question": "Travel?"
-        }
-      ],
-      "diagnosisOptions": [
-        {
-          "diagnosisId": "pulmonary-nodule-incidental",
-          "label": "Incidental Pulmonary Nodule"
-        },
-        {
-          "diagnosisId": "lung-cancer",
-          "label": "Lung Cancer"
-        },
-        {
-          "diagnosisId": "latent-tb",
-          "label": "Latent Tuberculosis"
-        },
-        {
-          "diagnosisId": "sarcoidosis-stage2",
-          "label": "Sarcoidosis (Stage II)"
-        },
-        {
-          "diagnosisId": "community-acquired-pna",
-          "label": "Community-acquired Pneumonia"
-        }
-      ],
-      "difficulty": "intermediate",
-      "learnerLevel": "undergraduate-clinical-years",
-      "reviewStatus": "source-verified-formative",
-      "variantPolicy": {
-        "allowedDisplayNames": [
-          "Margaret Foster"
-        ],
-        "ageRange": {
-          "min": 62,
-          "max": 62
-        },
-        "allowedComplaintPhrasings": [
-          "A small spot was found on my lung scan and my doctor sent me here."
-        ],
-        "difficultyOptions": [
-          "intermediate"
-        ]
-      }
-    },
-    {
-      "caseId": "ctv-003",
-      "caseVersion": "1.1.0",
-      "rubricVersion": "1.1.0",
-      "specialtyId": "cardiothoracic-vascular-surgery",
-      "displayName": "Tyler Bennett",
-      "age": 26,
-      "gender": "M",
-      "severity": "stable",
-      "arrivalBlurb": "Follow-up after second spontaneous pneumothorax, considering pleurodesis.",
-      "publicComplaint": "My lung collapsed for the second time and the surgeon wants me to think about pleurodesis.",
-      "vitalSigns": {
-        "hr": 78,
-        "bp": "124/74",
-        "spo2": 97,
-        "temp": 36.7,
-        "rr": 14
-      },
-      "historyQuestions": [
-        {
-          "id": "episodes",
-          "question": "How many pneumothoraces?"
-        },
-        {
-          "id": "tube",
-          "question": "Did you need a chest tube?"
-        },
-        {
-          "id": "pain",
-          "question": "Any residual pain?"
-        },
-        {
-          "id": "smoking",
-          "question": "Smoking?"
-        },
-        {
-          "id": "family",
-          "question": "Family history of pneumothorax?"
-        },
-        {
-          "id": "travel",
-          "question": "Travel or flying soon?"
-        }
-      ],
-      "diagnosisOptions": [
-        {
-          "diagnosisId": "pneumothorax",
-          "label": "Pneumothorax"
-        },
-        {
-          "diagnosisId": "pleural-effusion-parapneumonic",
-          "label": "Parapneumonic Pleural Effusion"
-        },
-        {
-          "diagnosisId": "pulmonary-nodule-incidental",
-          "label": "Incidental Pulmonary Nodule"
-        },
-        {
-          "diagnosisId": "lung-cancer",
-          "label": "Lung Cancer"
-        },
-        {
-          "diagnosisId": "community-acquired-pna",
-          "label": "Community-acquired Pneumonia"
-        }
-      ],
-      "difficulty": "intermediate",
-      "learnerLevel": "undergraduate-clinical-years",
-      "reviewStatus": "source-verified-formative",
-      "variantPolicy": {
-        "allowedDisplayNames": [
-          "Tyler Bennett"
-        ],
-        "ageRange": {
-          "min": 26,
-          "max": 26
-        },
-        "allowedComplaintPhrasings": [
-          "My lung collapsed for the second time and the surgeon wants me to think about pleurodesis."
         ],
         "difficultyOptions": [
           "intermediate"

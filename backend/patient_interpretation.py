@@ -8,7 +8,7 @@ import json
 import os
 from dataclasses import dataclass
 from typing import Any
-from local_ai import SAFE_UNKNOWN_RESPONSE, sanitize_patient_response
+from local_ai import sanitize_patient_response
 from patient_memory import FactState, PatientFact, PatientMemory, ResolvedTurn, TurnPart, compose_fact, normalize
 
 MAX_FACTS = 64
@@ -46,7 +46,8 @@ def selectable_facts(memory: PatientMemory) -> tuple[PatientFact, ...]:
 def interpretation_prompt(memory: PatientMemory, context: dict[str, Any] | None) -> str:
     facts = selectable_facts(memory)
     payload = {'facts': [{'id':f.fact_id,'question':f.question,'value':f.patient_safe_value,
-                         'domains':list(f.domains),'review':f.review_status} for f in facts], 'previous_fact_ids':[]}
+                         'domains':list(f.domains),'subject':f.subject,'requires_subject':f.requires_subject,
+                         'review':f.review_status} for f in facts], 'previous_fact_ids':[]}
     if context and context.get('caseId') == memory.case_id and context.get('caseVersion') == memory.case_version:
         allowed = {f.fact_id for f in facts}
         payload['previous_fact_ids'] = [id for id in context.get('factIds',[])[:4] if id in allowed]
@@ -60,7 +61,8 @@ def interpretation_prompt(memory: PatientMemory, context: dict[str, Any] | None)
         'Use previous_fact_ids only to resolve a follow-up, never to create facts. '
         'Do not infer rash onset from tick-removal time, a negative finding from missing data, the patient illness from family history, '
         'medicine names from a diagnosis, or one symptom/location from another. '
-        'Marriage, current partnership and sexual activity are separate facts: never infer one from another, age, or pregnancy. '
+        'Marriage, partnership, living arrangements, sexual activity, contraception, pregnancy possibility and obstetric history are separate facts. '
+        'Never infer one from another, age, or pregnancy. A scoped timeline describes only its named subject; clarify when requires_subject is true and the referent is absent. '
         'Avoid broad sources when a more focused source answers the question. Select at most four nonduplicate IDs. '
         'If only part is supported select its IDs and set partial=true. If none is supported use status=unknown. '
         'For an ambiguous referent or meaning use status=clarify. Never answer diagnosis, treatment advice, hidden test results, '
@@ -111,7 +113,7 @@ def validate_interpretation(text: str, memory: PatientMemory, case: dict[str, An
         if ids or partial:
             return Interpretation(None,'invalid-semantic-status')
         response = ("Could you clarify which symptom or part of my child's history you mean, doctor?" if is_parent else
-                    'Could you clarify which symptom or part of my history you mean, doctor?') if status == 'clarify' else SAFE_UNKNOWN_RESPONSE
+                    'Could you clarify which symptom or part of my history you mean, doctor?') if status == 'clarify' else 'That detail is not documented in this scenario.'
         return Interpretation(ResolvedTurn((TurnPart('semantic-'+status,response,status='unresolved' if status=='clarify' else FactState.UNDOCUMENTED.value,reason=status),)),'valid-semantic-'+status)
     if not ids:
         return Interpretation(None,'empty-semantic-answer')

@@ -1,5 +1,6 @@
 import type { ClinicalReference } from './types';
 import { PRIMARY_REFERENCE_BY_CASE_ID } from './curation.ts';
+import contentSources from './content-sources.json' with { type: 'json' };
 
 // Source metadata was checked against the linked official NICE pages on
 // 2026-09-10. "source-verified" records provenance only; it is not a clinical
@@ -37,6 +38,7 @@ export const CLINICAL_REFERENCES: ClinicalReference[] = [
     verificationStatus: 'source-verified', notes: 'Educational design reference; does not validate clinical content.',
   },
   ...buildCurationReferences(),
+  ...contentSources as ClinicalReference[],
 ];
 
 export const CLINICAL_REFERENCE_BY_ID = new Map(CLINICAL_REFERENCES.map((r) => [r.referenceId, r]));

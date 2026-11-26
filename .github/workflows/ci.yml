@@ -79,6 +79,7 @@ jobs:
           npm run clinical:verify-curation
           npm run clinical:validate-investigations
           npm run clinical:verify-generated
+          python scripts/clinical/export-content-coverage.py --check
 
       - name: Security and runtime-artifact scan
         run: npm run security:scan

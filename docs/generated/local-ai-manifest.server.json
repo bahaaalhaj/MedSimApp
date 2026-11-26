@@ -3,8 +3,8 @@
     "notice": "AUTO-GENERATED. DO NOT EDIT.",
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
-    "canonicalSourceChecksum": "sha256:fd51706dd42b85eb38ed3561d01576dac1ed0f931859edec584d8a73b08f5df6",
-    "semanticChecksum": "sha256:9857ca3dc6176ba230fcebaaf858602b33fe80f87fbc1c3c74a018f19800577f"
+    "canonicalSourceChecksum": "sha256:15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827",
+    "semanticChecksum": "sha256:3db5978e0dc69ef69a6172a414819a75ee1c88f70ee064c88785b096138d7d67"
   },
   "schemaVersion": "1.0.0",
   "intendedUse": "server-only-local-ai-context",
@@ -866,6 +866,34 @@
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
       "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+    },
+    {
+      "referenceId": "CF-NICE-CG150",
+      "organization": "National Institute for Health and Care Excellence",
+      "title": "Headaches in over 12s: diagnosis and management",
+      "publicationYear": 2012,
+      "version": "NICE-CG150; published 2012-09-19; updated 2025-06-03",
+      "region": "United Kingdom",
+      "sourceType": "clinical-practice-guideline",
+      "url": "https://www.nice.org.uk/guidance/cg150/chapter/Recommendations",
+      "accessedAt": "2026-11-26",
+      "section": "1.1.1–1.1.2; 1.3.3",
+      "verificationStatus": "source-verified",
+      "notes": "Relevant recommendation text opened and read. Source verification is not clinician approval. Sources support selection/context, never fictional patient values."
+    },
+    {
+      "referenceId": "CF-NICE-NG84",
+      "organization": "National Institute for Health and Care Excellence",
+      "title": "Sore throat (acute): antimicrobial prescribing",
+      "publicationYear": 2018,
+      "version": "NICE-NG84; published 2018-01-26",
+      "region": "United Kingdom",
+      "sourceType": "clinical-practice-guideline",
+      "url": "https://www.nice.org.uk/guidance/ng84/chapter/Recommendations",
+      "accessedAt": "2026-11-26",
+      "section": "1.1.3; 1.1.5",
+      "verificationStatus": "source-verified",
+      "notes": "Relevant recommendation text opened and read. Source verification is not clinician approval. Sources support selection/context, never fictional patient values."
     }
   ],
   "cases": [
@@ -1736,7 +1764,7 @@
     },
     {
       "caseId": "card-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "William Hernandez",
@@ -1762,7 +1790,12 @@
             "id": "duration",
             "question": "How long does each episode last?",
             "answer": "A few minutes.",
-            "relevant": true
+            "relevant": true,
+            "intentDomains": [
+              "duration"
+            ],
+            "subject": "individual chest-pain episode",
+            "requiresSubject": true
           },
           {
             "id": "hx",
@@ -2003,7 +2036,7 @@
     },
     {
       "caseId": "card-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Barbara Lopez",
@@ -2126,6 +2159,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "card-002",
+            "id": "timeline-palpitations-episode",
+            "domain": "duration",
+            "subject": "palpitations",
+            "question": "How long did yesterday's racing-heart episode last?",
+            "answer": "Yesterday's racing and irregular heartbeat lasted 2 hours.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "racing and irregular for 2 hours yesterday",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -2270,7 +2323,7 @@
     },
     {
       "caseId": "card-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Thomas Gonzalez",
@@ -2409,6 +2462,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "card-003",
+            "id": "timeline-breathlessness-progression",
+            "domain": "progression",
+            "subject": "breathlessness and ankle swelling",
+            "question": "Is the breathlessness and swelling getting worse?",
+            "answer": "The breathlessness and leg swelling have been worsening.",
+            "sourceField": "patient.arrivalBlurb",
+            "sourceExcerpt": "worsening leg swelling and exertional dyspnea",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "progression"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -3071,7 +3144,7 @@
     },
     {
       "caseId": "ctv-009",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Walter Greenfield",
@@ -3178,6 +3251,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "ctv-009",
+            "id": "timeline-walking-pain-progression",
+            "domain": "progression",
+            "subject": "calf pain on walking",
+            "question": "Has the calf pain on walking been getting worse?",
+            "answer": "The calf pain on walking has been worsening.",
+            "sourceField": "patient.arrivalBlurb",
+            "sourceExcerpt": "worsening calf pain on walking",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "progression"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -3605,7 +3698,7 @@
     },
     {
       "caseId": "derm-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Joshua Allen",
@@ -3760,6 +3853,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "derm-003",
+            "id": "timeline-skin-duration",
+            "domain": "duration",
+            "subject": "facial breakouts",
+            "question": "How long have you had the breakouts?",
+            "answer": "The facial breakouts have been going on for a year.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "My face has been breaking out badly for a year.",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -5068,7 +5181,7 @@
     },
     {
       "caseId": "ent-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "David Williams",
@@ -5323,7 +5436,8 @@
           }
         ],
         "allowedReferenceIds": [
-          "NICE-NG84"
+          "NICE-NG84",
+          "CF-NICE-NG84"
         ],
         "medicationScoring": {
           "enabled": false,
@@ -5351,7 +5465,7 @@
     },
     {
       "caseId": "ent-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Mary Brown",
@@ -5371,7 +5485,12 @@
             "id": "duration",
             "question": "How long each?",
             "answer": "Seconds.",
-            "relevant": true
+            "relevant": true,
+            "intentDomains": [
+              "duration"
+            ],
+            "subject": "individual spinning episode",
+            "requiresSubject": true
           },
           {
             "id": "hearing",
@@ -6224,7 +6343,7 @@
     },
     {
       "caseId": "gi-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Ryan Wilson",
@@ -6363,6 +6482,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "gi-004",
+            "id": "timeline-gastrointestinal-duration",
+            "domain": "duration",
+            "subject": "diarrhoea and weight loss",
+            "question": "How long have you had the diarrhoea and weight loss?",
+            "answer": "The diarrhea and weight loss have been going on for a year.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "Diarrhea and weight loss for a year",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -9991,7 +10130,7 @@
     },
     {
       "caseId": "im-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "David Jones",
@@ -10130,6 +10269,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "im-005",
+            "id": "timeline-cough-duration",
+            "domain": "duration",
+            "subject": "cough and fever",
+            "question": "How long have you had the cough and fever?",
+            "answer": "I have had the cough with yellow phlegm and fever for 5 days.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "cough with yellow phlegm and fever for 5 days",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -10274,7 +10433,7 @@
     },
     {
       "caseId": "neph-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Benjamin Walker",
@@ -10397,6 +10556,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "neph-001",
+            "id": "timeline-renal-progression",
+            "domain": "progression",
+            "subject": "reported kidney function",
+            "question": "Has your kidney function been getting worse?",
+            "answer": "I was told that my kidney function has been getting worse.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "My doctor said my kidney function is getting worse.",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "progression"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -10832,7 +11011,7 @@
     },
     {
       "caseId": "neph-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Brenda Nguyen",
@@ -10971,6 +11150,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "neph-008",
+            "id": "timeline-vomiting-duration",
+            "domain": "duration",
+            "subject": "vomiting",
+            "question": "How long have you been vomiting?",
+            "answer": "I have been vomiting for 3 days.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "vomiting for 3 days",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -11123,7 +11322,7 @@
     },
     {
       "caseId": "neuro-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Nancy Lee",
@@ -11394,7 +11593,8 @@
           }
         ],
         "allowedReferenceIds": [
-          "NICE-CG150"
+          "NICE-CG150",
+          "CF-NICE-CG150"
         ],
         "medicationScoring": {
           "enabled": false,
@@ -11996,7 +12196,7 @@
     },
     {
       "caseId": "nsg-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Patricia Holland",
@@ -12141,6 +12341,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "nsg-002",
+            "id": "timeline-arm-pain-progression",
+            "domain": "progression",
+            "subject": "neck and right arm pain",
+            "question": "Has the neck and arm pain been getting worse?",
+            "answer": "The neck pain shooting down my right arm has been getting worse over months.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "Neck pain shooting down my right arm to the thumb, getting worse over months.",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "progression"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -12574,7 +12794,7 @@
     },
     {
       "caseId": "nsg-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Ruth Blackwood",
@@ -12600,7 +12820,12 @@
             "id": "cognition",
             "question": "Memory?",
             "answer": "Slow thinking and forgetfulness over the past year.",
-            "relevant": true
+            "relevant": true,
+            "intentDomains": [
+              "duration"
+            ],
+            "subject": "memory changes",
+            "requiresSubject": true
           },
           {
             "id": "tremor",
@@ -13186,7 +13411,7 @@
     },
     {
       "caseId": "obgyn-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Deborah Gonzalez",
@@ -13206,7 +13431,12 @@
             "id": "duration",
             "question": "Duration?",
             "answer": "10 days.",
-            "relevant": true
+            "relevant": true,
+            "intentDomains": [
+              "duration"
+            ],
+            "subject": "individual menstrual period",
+            "requiresSubject": true
           },
           {
             "id": "clots",
@@ -13341,6 +13571,27 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "obgyn-003",
+            "id": "timeline-heavy-periods-course",
+            "domain": "duration",
+            "subject": "heavy periods over time",
+            "requiresSubject": true,
+            "question": "For how long have heavy periods been a problem?",
+            "answer": "I have had heavy periods for a year.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "heavy periods for a year",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -13768,7 +14019,7 @@
     },
     {
       "caseId": "onc-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Walter Bennett",
@@ -13907,6 +14158,27 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "onc-001",
+            "id": "timeline-weight-loss-duration",
+            "domain": "duration",
+            "subject": "weight loss",
+            "requiresSubject": true,
+            "question": "Over how long have you lost weight?",
+            "answer": "I have lost 8 kg in three months.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "dropped 8 kg in three months",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -14900,7 +15172,7 @@
     },
     {
       "caseId": "oph-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Anna Young",
@@ -15039,6 +15311,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "oph-002",
+            "id": "timeline-vision-duration",
+            "domain": "duration",
+            "subject": "blurred vision and glare",
+            "question": "How long have you had blurred vision and glare?",
+            "answer": "The blurry vision and glare at night have been present for a year.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "Vision has been blurry with glare at night for a year.",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -15466,7 +15758,7 @@
     },
     {
       "caseId": "ortho-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Elizabeth Hernandez",
@@ -15621,6 +15913,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "ortho-001",
+            "id": "timeline-stiffness-progression",
+            "domain": "progression",
+            "subject": "shoulder stiffness",
+            "question": "Has the shoulder stiffness been getting worse?",
+            "answer": "My shoulder stiffness has been progressive.",
+            "sourceField": "patient.arrivalBlurb",
+            "sourceExcerpt": "progressive shoulder stiffness",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "progression"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -16347,7 +16659,7 @@
     },
     {
       "caseId": "peds-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Donald Lee",
@@ -16486,6 +16798,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "peds-001",
+            "id": "timeline-ear-duration",
+            "domain": "duration",
+            "subject": "fever and ear symptoms",
+            "question": "How long has he had the fever and ear symptoms?",
+            "answer": "He has had fever and has been pulling his right ear for 2 days.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "Fever, fussy, pulling right ear for 2 days.",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -16630,7 +16962,7 @@
     },
     {
       "caseId": "peds-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Sarah Perez",
@@ -16769,6 +17101,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "peds-002",
+            "id": "timeline-wheeze-onset",
+            "domain": "onset",
+            "subject": "current wheeze and breathlessness",
+            "question": "When did the current wheezing start?",
+            "answer": "She has been wheezing and struggling to catch her breath since yesterday.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "She's wheezing and can't catch her breath since yesterday.",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "onset"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -16921,7 +17273,7 @@
     },
     {
       "caseId": "peds-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Paul Harris",
@@ -16935,7 +17287,12 @@
             "id": "duration",
             "question": "Duration?",
             "answer": "2 minutes.",
-            "relevant": true
+            "relevant": true,
+            "intentDomains": [
+              "duration"
+            ],
+            "subject": "convulsion",
+            "requiresSubject": true
           },
           {
             "id": "character",
@@ -17212,7 +17569,7 @@
     },
     {
       "caseId": "pmr-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Robert Johnson",
@@ -17369,6 +17726,27 @@
             "reviewEvidence": "project-owner-attestation",
             "scoreable": false,
             "predefined": false
+          },
+          {
+            "caseId": "pmr-001",
+            "id": "timeline-stroke-interval",
+            "domain": "duration",
+            "subject": "time since stroke",
+            "question": "How long ago was the stroke?",
+            "answer": "The stroke was 8 weeks ago.",
+            "sourceField": "patient.arrivalBlurb",
+            "sourceExcerpt": "left MCA stroke 8 weeks ago",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "requiresSubject": true,
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
+            "scoreable": false,
+            "predefined": false
           }
         ],
         "variantPolicy": {
@@ -17511,7 +17889,7 @@
     },
     {
       "caseId": "pmr-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "George Davis",
@@ -17668,6 +18046,26 @@
             "reviewEvidence": "project-owner-attestation",
             "scoreable": false,
             "predefined": false
+          },
+          {
+            "caseId": "pmr-003",
+            "id": "timeline-walking-progression",
+            "domain": "progression",
+            "subject": "walking limitation",
+            "question": "Has your walking limitation been getting worse?",
+            "answer": "My walking limitation has been progressive.",
+            "sourceField": "patient.arrivalBlurb",
+            "sourceExcerpt": "progressive walking limitation",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "progression"
+            ],
+            "relevant": false,
+            "scoreable": false,
+            "predefined": false
           }
         ],
         "variantPolicy": {
@@ -17810,7 +18208,7 @@
     },
     {
       "caseId": "pmr-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Dorothy Brown",
@@ -17949,6 +18347,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "pmr-005",
+            "id": "timeline-back-pain-duration",
+            "domain": "duration",
+            "subject": "mid-back pain",
+            "question": "How long have you had the mid-back pain?",
+            "answer": "The mid-back pain started after lifting a grocery bag two weeks ago.",
+            "sourceField": "patient.chiefComplaint",
+            "sourceExcerpt": "Sharp mid-back pain since I lifted a grocery bag two weeks ago",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }
@@ -21302,7 +21720,7 @@
     },
     {
       "caseId": "uro-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.2.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Larry Sanchez",
@@ -21457,6 +21875,26 @@
             "reviewerId": null,
             "reviewedAt": null,
             "reviewEvidence": "project-owner-attestation",
+            "scoreable": false,
+            "predefined": false
+          },
+          {
+            "caseId": "uro-006",
+            "id": "timeline-testicular-pain-duration",
+            "domain": "duration",
+            "subject": "current testicular pain",
+            "question": "How long has the current testicular pain been present?",
+            "answer": "The testicular pain started 12 hours ago.",
+            "sourceField": "patient.history[onset].answer",
+            "sourceExcerpt": "12 hours ago.",
+            "provenance": "existing-authored-fact",
+            "reviewStatus": "source-reuse-not-new-clinical-approval",
+            "runtimeEligibility": "source-reuse",
+            "origin": "existing-authored-fact",
+            "intentDomains": [
+              "duration"
+            ],
+            "relevant": false,
             "scoreable": false,
             "predefined": false
           }

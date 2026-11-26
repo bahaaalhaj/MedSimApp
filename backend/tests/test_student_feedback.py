@@ -90,7 +90,7 @@ class InvestigationFeedbackTests(unittest.TestCase):
     def test_ryan_states_pending_report_idempotency_and_source_rejection(self):
         with TestClient(server.app) as client:
             headers = {'Origin': 'http://localhost:5173', 'User-Agent': 'student-feedback-offline'}
-            attempt = client.post('/api/attempts', headers=headers, json={'caseId': 'gi-004', 'caseVersion': '1.1.0'}).json()
+            attempt = client.post('/api/attempts', headers=headers, json={'caseId': 'gi-004', 'caseVersion': LOCAL_AI_CASES['gi-004']['caseVersion']}).json()
             attempt_id = attempt['attemptId']
             base = f'/api/attempts/{attempt_id}/investigations'
             for test_id, indication, reason in [('glucose', '', 'not-modeled'), ('ana', '', 'not-indicated'), ('lft', '', 'indication-required')]:
@@ -110,7 +110,11 @@ class InvestigationFeedbackTests(unittest.TestCase):
             source = copy.deepcopy(server._INVESTIGATION_CASES['gi-004'])
             source['investigations'][1]['structuredResult'] = {'kind': 'numeric', 'value': None, 'unit': 'g/L'}
             with patch.dict(server._INVESTIGATION_CASES, {'gi-004': source}):
-                invalid = client.post(base + '/orders', headers=headers, json={'investigationId': 'bmp'})
+                # Existing attempts retain the immutable definition they received.
+                preserved = client.post(base + '/orders', headers=headers, json={'investigationId': 'bmp'})
+                self.assertEqual(preserved.status_code, 201)
+                fresh = client.post('/api/attempts', headers=headers, json={'caseId': 'gi-004', 'caseVersion': source['caseVersion']}).json()
+                invalid = client.post(f"/api/attempts/{fresh['attemptId']}/investigations/orders", headers=headers, json={'investigationId': 'bmp'})
             self.assertEqual(invalid.status_code, 503)
 
     def test_generated_manifest_results_have_no_invalid_values(self):

@@ -20,6 +20,16 @@ class InvestigationService:
         self.investigation_cases = investigation_cases
 
     @staticmethod
+    def case_for_attempt(attempt: dict[str, Any], cases: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        snapshot = attempt.get('investigationCase')
+        current = cases.get(attempt['caseId'])
+        selected = snapshot or (current if current and current['caseVersion'] == attempt['caseVersion']
+                                else (current or {}).get('previousVersions', {}).get(attempt['caseVersion']))
+        if not selected or (selected['caseId'], selected['caseVersion']) != (attempt['caseId'], attempt['caseVersion']):
+            raise HTTPException(409, 'The assigned case version is no longer available.')
+        return selected
+
+    @staticmethod
     def public_order(order: dict[str, Any], include_result: bool) -> dict[str, Any]:
         if order["status"] == "pending" and order["availableAt"] <= time.time():
             order["status"] = "available"
@@ -45,9 +55,7 @@ class InvestigationService:
             if existing_id:
                 return self.public_order(attempt["orders"][existing_id], include_result=False)
             self.store.assert_mutable(attempt)
-            clinical_case = self.investigation_cases.get(attempt["caseId"])
-            if not clinical_case or clinical_case["caseVersion"] != attempt["caseVersion"]:
-                raise HTTPException(status_code=409, detail="assigned case version is no longer available")
+            clinical_case = self.case_for_attempt(attempt, self.investigation_cases)
             investigation = next((item for item in clinical_case["investigations"] if item["testId"] == payload.investigationId), None)
             if not investigation:
                 raise HTTPException(status_code=404, detail="investigation is not available for this case")

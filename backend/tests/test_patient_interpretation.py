@@ -14,7 +14,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import httpx
 from test_support import TestClient
 import server
-from local_ai import LOCAL_AI_CASES, SAFE_UNKNOWN_RESPONSE
+from local_ai import LOCAL_AI_CASES
 from local_llm import ChatCompletion, ChatRequest, LocalLLMSettings, OpenRouterLLMProvider
 from patient_memory import derive_memory, retrieve
 from patient_interpretation import interpretation_prompt, selectable_facts, validate_interpretation
@@ -65,7 +65,7 @@ class InterpretationValidationTests(unittest.TestCase):
         partial=validate_interpretation(selection(['history:rash'],partial=True),self.memory,self.case,is_parent=False)
         self.assertIn("don't know about the other part",partial.turn.text)
         unknown=validate_interpretation(selection(status='unknown'),self.memory,self.case,is_parent=False)
-        self.assertEqual(unknown.turn.text,SAFE_UNKNOWN_RESPONSE)
+        self.assertEqual(unknown.turn.text,'That detail is not documented in this scenario.')
         clarify=validate_interpretation(selection(status='clarify'),self.memory,self.case,is_parent=True)
         self.assertIn("my child's history",clarify.turn.text)
         self.assertFalse(clarify.turn.facts)

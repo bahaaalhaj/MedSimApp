@@ -3,6 +3,7 @@ import { INVESTIGATION_CATEGORIES } from '../../src/clinical/types.ts';
 import { TESTS } from '../../src/data/tests.ts';
 import { validInvestigationResult } from '../../src/clinical/investigationResultValidation.ts';
 import { CURATED_CASE_IDS_BY_SPECIALTY, TIME_CRITICAL_CASE_IDS } from '../../src/clinical/curation.ts';
+import { selectionOverridesFor } from '../../src/clinical/content-revisions.ts';
 
 const errors: string[] = [];
 const categories = new Set<string>(INVESTIGATION_CATEGORIES);
@@ -14,7 +15,10 @@ for (const clinicalCase of CLINICAL_CASES) {
   if (clinicalCase.investigations.length === 0) errors.push(`${clinicalCase.caseId}: no modeled investigations`);
   const ids = new Set<string>();
   const roles = new Set(clinicalCase.investigations.map((item) => item.role));
-  for (const requiredRole of ['essential', 'conditional', 'optional', 'not-indicated']) if (!roles.has(requiredRole as never)) errors.push(`${clinicalCase.caseId}: missing ${requiredRole} investigation classification`);
+  // Do not invent an essential test to retain a placeholder classification.
+  const requiredRoles = selectionOverridesFor(clinicalCase.caseId).length
+    ? ['conditional', 'optional', 'not-indicated'] : ['essential', 'conditional', 'optional', 'not-indicated'];
+  for (const requiredRole of requiredRoles) if (!roles.has(requiredRole as never)) errors.push(`${clinicalCase.caseId}: missing ${requiredRole} investigation classification`);
   if (urgentIds.has(clinicalCase.caseId) && !clinicalCase.investigations.some((item) => item.role === 'potentially-harmful' && item.prerequisite)) errors.push(`${clinicalCase.caseId}: urgent case lacks explicit dangerous-delay protection`);
   for (const investigation of clinicalCase.investigations) {
     const prefix = `${clinicalCase.caseId}/${investigation.testId}`;

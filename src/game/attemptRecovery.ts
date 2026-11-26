@@ -1,6 +1,7 @@
 import type { ActivePatient, LearnerPatientCase } from './types.ts';
 import { runAttemptOperation } from '../clinical/attemptQueue.ts';
 import { AttemptRequestError } from '../clinical/investigationApi.ts';
+import { getPatientCaseVersion } from '../data/cases.ts';
 
 export interface RecoveryView {
   attemptId: string; caseId: string; caseVersion: string; variantSeed: string; clientAttemptId: string;
@@ -29,9 +30,14 @@ export async function recoverAttempt(attemptId: string, signal?: AbortSignal): P
   }, signal);
 }
 export function restorePatient(view: RecoveryView, base: ActivePatient, clinicalCase: LearnerPatientCase): ActivePatient {
-  if (view.caseId !== clinicalCase.id || view.caseVersion !== base.caseVersion) throw new Error('This encounter uses an unavailable case version. Open saved history or select a new case.');
+  if (view.caseId !== clinicalCase.id) throw new Error('This encounter uses an unavailable case version. Open saved history or select a new case.');
+  if (view.caseVersion !== base.caseVersion) {
+    const original = getPatientCaseVersion(view.caseId, view.caseVersion);
+    if (!original) throw new Error('This encounter uses an unavailable case version. Open saved history or select a new case.');
+    clinicalCase = original;
+  }
   const checks = view.completionChecks;
-  return { ...base, case: { ...clinicalCase, name: view.patientProfile.displayName, age: view.patientProfile.age,
+  return { ...base, caseVersion: view.caseVersion, case: { ...clinicalCase, name: view.patientProfile.displayName, age: view.patientProfile.age,
     chiefComplaint: view.patientProfile.chiefComplaint,
     anamnesis: clinicalCase.anamnesis.map((row) => ({ ...row, ...view.visibleAnswers[row.id] })) },
     investigationAttemptId: view.attemptId, investigationAttemptStatus: 'ready',

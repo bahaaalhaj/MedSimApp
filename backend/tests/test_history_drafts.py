@@ -39,13 +39,18 @@ class HistoryDraftTests(unittest.TestCase):
                          '07abe40d00cb9e833a9ec71b7765b636d5db5560174b335b9efdc073dfbc95ec')
         for old in baseline['cases']:
             current = LOCAL_AI_CASES[old['caseId']]
-            self.assertEqual(current['evaluation'], old['evaluation'])
-            self.assertEqual([h for h in current['patient']['history'] if h.get('scoreable', True)], old['history'])
+            evaluation = copy.deepcopy(current['evaluation'])
+            evaluation['allowedReferenceIds'] = [rid for rid in evaluation['allowedReferenceIds'] if not rid.startswith('CF-')]
+            self.assertEqual(evaluation, old['evaluation'])
+            scope_keys = {'intentDomains', 'subject', 'requiresSubject'}
+            original = [{key: value for key, value in h.items() if key not in scope_keys}
+                        for h in current['patient']['history'] if h.get('scoreable', True)]
+            self.assertEqual(original, old['history'])
             self.assertEqual(len(current['patient']['history']), len({h['id'] for h in current['patient']['history']}))
 
     def test_coverage_and_approval_are_independent(self):
         report = coverage_report()
-        self.assertEqual((report['caseCount'], report['authoredQuestionCount']), (72, 881))
+        self.assertEqual((report['caseCount'], report['authoredQuestionCount']), (72, 900))
         self.assertEqual(report['coreHistoryGapCount'], 0)
         self.assertEqual(report['pendingClinicalReviewCount'], 0)
         self.assertEqual(report['approvedClinicalReviewCount'], 446)
@@ -106,7 +111,7 @@ class HistoryDraftTests(unittest.TestCase):
         memory = derive_memory(LOCAL_AI_CASES['card-003'])
         for q, fact in [('Do you get short of breath lying flat?', 'orthopnea'), ('Do you wake up gasping at night?', 'pnd'),
                         ('Have you gained weight?', 'weight'), ('Have you ever had a heart attack?', 'hx'),
-                        ('Are your symptoms getting worse?', 'onset')]:
+                        ('Are your symptoms getting worse?', 'timeline-breathlessness-progression')]:
             result = retrieve(memory, q)
             self.assertTrue(result.immediate)
             self.assertEqual(result.candidates[0].source_question_id, fact)

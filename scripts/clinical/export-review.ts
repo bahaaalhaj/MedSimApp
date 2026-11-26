@@ -31,7 +31,7 @@ const EXPECTED_SHEETS = [
   'Case_Investigation_Matrix','Laboratory_Results','Imaging_Results','Investigation_Reference_Matrix',
   'Image_Provenance','Investigation_Issues','Investigation_Audit_Summary',
   'Differential_Diagnoses','Management','Medications','Rubric_Criteria','Learning_Objectives','References',
-  'Case_Reference_Matrix','Review_Records','Legacy_Migration','Issues','Export_Summary',
+  'Case_Reference_Matrix','Review_Records','Legacy_Migration','Issues','Content_Changes','Content_Source_Map','Content_Review_Queue','Export_Summary',
 ] as const;
 const TEAL = '#075E5B';
 const LIGHT_TEAL = '#DCEFED';
@@ -201,6 +201,11 @@ function reviewClinicalPayload(model: ExportModel) {
     reviewRecords: model.reviewRecords,
     legacyMappings: model.legacyMappings,
     issues: model.issues,
+    contentReview: {
+      changes: model.sheets.Content_Changes,
+      sourceMap: model.sheets.Content_Source_Map,
+      queue: model.sheets.Content_Review_Queue,
+    },
   };
 }
 
@@ -249,6 +254,18 @@ async function createWorkbook(model: ExportModel, artifact: any): Promise<any> {
     table.style = 'TableStyleMedium2';
     table.showFilterButton = true;
     styleTableSheet(sheet, headers, rows.length);
+    if (sheetName.startsWith('Content_')) {
+      // Keep long review text readable without changing established sheets.
+      const widths: Record<string, number> = { changed_field: 42, previous_state: 48, new_content: 90,
+        provenance: 34, source_section: 38, supported_content: 46, organization: 42, title: 65, version: 48,
+        url: 65, applicability: 85, pathway_comparison: 72, required_action: 85,
+        history_drafts: 18, investigation_drafts: 22, current_case_version: 25, proposed_case_version: 25 };
+      headers.forEach((name, index) => {
+        if (widths[name]) sheet.getRange(`${columnName(index)}:${columnName(index)}`).format.columnWidth = widths[name];
+      });
+      sheet.freezePanes.freezeColumns(1);
+      sheet.getRange(`A1:${columnName(headers.length - 1)}${rows.length + 1}`).format.autofitRows();
+    }
     addStatusFormatting(sheet, headers, rows.length);
     if (sheetName === 'Issues') addSeverityFormatting(sheet, headers, rows.length);
   }

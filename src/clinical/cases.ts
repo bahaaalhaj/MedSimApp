@@ -9,6 +9,7 @@ import {
 } from './curation.ts';
 import { CURATION_REQUIREMENTS } from './curationRequirements.ts';
 import { buildCaseInvestigations } from './investigations.ts';
+import { activeHistoryFor, contentVersionFor, historyScopesFor, selectionOverridesFor } from './content-revisions.ts';
 import type {
   CaseReviewRecord,
   ClinicalCase,
@@ -300,8 +301,25 @@ function rebuiltCase(caseId: string, specialtyId: ClinicalCase['specialtyId']): 
   };
 }
 
-export const CLINICAL_CASES: ClinicalCase[] = Object.entries(CURATED_CASE_IDS_BY_SPECIALTY)
+export const CONTENT_BASE_CASES: ClinicalCase[] = Object.entries(CURATED_CASE_IDS_BY_SPECIALTY)
   .flatMap(([specialtyId, ids]) => ids.map((caseId) => rebuiltCase(caseId, specialtyId as ClinicalCase['specialtyId'])));
+// Retain the complete previous clinical definitions for old attempts/reviews.
+HISTORICAL_CLINICAL_CASE_VERSIONS.push(...CONTENT_BASE_CASES.filter((item) => contentVersionFor(item.caseId) !== item.caseVersion));
+export const CLINICAL_CASES: ClinicalCase[] = CONTENT_BASE_CASES.map((item) => {
+  const history = activeHistoryFor(item.caseId);
+  const scopes = historyScopesFor(item.caseId);
+  const selections = selectionOverridesFor(item.caseId);
+  return history.length || scopes.length || selections.length ? { ...item, caseVersion: contentVersionFor(item.caseId), dialogueHistory: history, dialogueHistoryScopes: scopes,
+    investigations: item.investigations.map((investigation) => {
+      const override = selections.find((row) => row.testId === investigation.testId);
+      return override ? { ...investigation, role: 'conditional', availability: 'conditional', classification: 'useful',
+        reason: override.reason, prerequisite: override.prerequisite, referenceIds: [...investigation.referenceIds, override.referenceId] } : investigation;
+    }),
+    references: [...item.references, ...new Set(selections.map((row) => row.referenceId))],
+    evidenceMappings: [...item.evidenceMappings, ...selections.map((row) => ({ fieldPath: `investigations[${row.testId}].role,availability,reason,prerequisite`, referenceId: row.referenceId, jurisdiction: item.clinicalRegion, accessedAt: '2026-11-26', verificationMethod: 'publisher-page-reviewed' as const }))],
+    referenceSetVersion: selections.length ? '1.2.0' : item.referenceSetVersion,
+    changeSummary: 'Version 1.2.0: focused chronology, explicit temporal scopes and/or cited conditional investigation selection; no new clinical results, diagnosis, rubric weights or human approval.' } : item;
+});
 export const CLINICAL_CASE_BY_ID = new Map(CLINICAL_CASES.map((c) => [c.caseId, c]));
 
 /** Server-manifest build helper. Never use this object as a browser DTO. */

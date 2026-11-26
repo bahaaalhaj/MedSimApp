@@ -12,6 +12,7 @@ import { CLINIC_LABELS, type ClinicId } from '../../src/game/clinic.ts';
 import type { CaseRubric, PatientCase, RubricCriterion } from '../../src/game/types.ts';
 import type { ClinicalCase } from '../../src/clinical/types.ts';
 import { semanticSha256, stableStringify } from './generation-metadata.ts';
+import { buildContentReviewRows } from './content-review-model.ts';
 
 export { stableStringify } from './generation-metadata.ts';
 
@@ -49,6 +50,9 @@ export const SHEET_COLUMNS = {
   Review_Records: ['export_case_key','case_id','case_version','review_status','reviewer_id','reviewer_role','reviewer_specialty','institution','review_date','next_review_due','approval_statement','diagnosis_review','history_review','examination_review','investigation_review','differential_review','management_review','medication_review','safety_review','reference_review','learner_level_review','rubric_review','unresolved_comments','unresolved_critical_comments','review_evidence_present','source_file'],
   Legacy_Migration: ['legacy_case_id','canonical_case_id','canonical_version','migration_status','legacy_review_status','canonical_review_status','historical_compatibility_preserved','migration_notes','legacy_source_file','canonical_source_file'],
   Issues: ['issue_id','severity','category','export_case_key','case_id','case_version','field_or_section','issue_code','issue_description','observed_value','expected_requirement','source_file','automatic_or_manual','blocks_publication','recommended_reviewer'],
+  Content_Changes: ['case_id','changed_field','previous_state','new_content','provenance','reference_ids','source_section','review_status','runtime_eligibility','previous_case_version','current_case_version','proposed_case_version','scoreable'],
+  Content_Source_Map: ['case_id','changed_field','reference_id','source_section','supported_content','organization','title','version','url','accessed_at','source_status','applicability'],
+  Content_Review_Queue: ['case_id','current_case_version','proposed_case_version','history_drafts','investigation_drafts','pathway_comparison','reference_ids','source_section','required_action','runtime_eligibility','reviewer_id','reviewer_name','reviewed_at','review_status'],
 } as const;
 
 export type SheetName = keyof typeof SHEET_COLUMNS;
@@ -277,6 +281,10 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
   ].sort((a, b) => a.exportCaseKey.localeCompare(b.exportCaseKey));
 
   const sheets = Object.fromEntries(Object.keys(SHEET_COLUMNS).map((name) => [name, []])) as Record<SheetName, Row[]>;
+  const content = buildContentReviewRows();
+  sheets.Content_Changes = content.changes;
+  sheets.Content_Source_Map = content.sourceMap;
+  sheets.Content_Review_Queue = content.queue;
   const issues: Array<Record<string, unknown>> = [];
   const addIssue = (issue: Omit<Row, 'issue_id'>) => {
     const issueId = `ISS-${sha256(issue).slice(0, 16).toUpperCase()}`;
@@ -499,7 +507,7 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
   for (const reference of CLINICAL_REFERENCES.slice().sort((a, b) => a.referenceId.localeCompare(b.referenceId))) {
     const cases = [...new Set(casesByReference.get(reference.referenceId) ?? [])].sort();
     sheets.References.push({ reference_id: reference.referenceId, organization: reference.organization, title: reference.title,
-      publication_year: reference.publicationYear, version: reference.version ?? null, region: reference.region,
+      publication_year: reference.publicationYear ?? null, version: reference.version ?? null, region: reference.region,
       source_type: reference.sourceType, url: reference.url, doi: reference.doi ?? null, pubmed_id: reference.pubmedId ?? null,
       section: reference.section ?? null, recommendation_id: reference.recommendationId ?? null, page: reference.page ?? null,
       accessed_at: reference.accessedAt, verification_status: reference.verificationStatus, superseded_by: reference.supersededBy ?? null,

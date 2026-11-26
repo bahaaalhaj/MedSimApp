@@ -3,12 +3,12 @@
     "notice": "AUTO-GENERATED. DO NOT EDIT.",
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
-    "canonicalSourceChecksum": "sha256:fd51706dd42b85eb38ed3561d01576dac1ed0f931859edec584d8a73b08f5df6",
-    "semanticChecksum": "sha256:578feb0d0cb925933eeb18f82372ecc85d2372c354cd32e444c52b42df7b1ee1"
+    "canonicalSourceChecksum": "sha256:15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827",
+    "semanticChecksum": "sha256:30af258273c9f5df68089eceebe8a1bef39b3bbf8528ef0ecdb49afc4da36ae9"
   },
   "schemaVersion": "1.0.0",
   "canonicalSource": "src/clinical/cases.ts",
-  "canonicalSourceChecksum": "sha256:fd51706dd42b85eb38ed3561d01576dac1ed0f931859edec584d8a73b08f5df6",
+  "canonicalSourceChecksum": "sha256:15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827",
   "generatorCommand": "npm run clinical:generate",
   "counts": {
     "assignableCases": 72,
@@ -18,35 +18,35 @@
   "artifacts": [
     {
       "path": "src/generated/learner-case-manifest.json",
-      "semanticChecksum": "sha256:915fbcea03a6b24c8e741bb3b7ad430aec232b28f0ed256bd3ef253c4760575c"
+      "semanticChecksum": "sha256:1b8f1448330de207c1996118a984a3828fd40b1a2ac56b697bb5b86d873e090b"
     },
     {
       "path": "docs/generated/curation-manifest.json",
-      "semanticChecksum": "sha256:dd0c950d93902852277c81bce63e134a3e4bece78ee9a60269810edbba8ec661"
+      "semanticChecksum": "sha256:bbfb6c9c070ac09018334fb494755ce500be6754d4db59ffe88da431eb005fc1"
     },
     {
       "path": "docs/generated/investigation-manifest.server.json",
-      "semanticChecksum": "sha256:30b0a2d021dd133a3d7d8cb81b7ab5297951f2db87d6c1663ede964fc0d7a1ca"
+      "semanticChecksum": "sha256:4785e0133070893caac293641c0e2a2d9a8f277da1fbd305d571fd95b9286a2f"
     },
     {
       "path": "docs/generated/local-ai-manifest.server.json",
-      "semanticChecksum": "sha256:9857ca3dc6176ba230fcebaaf858602b33fe80f87fbc1c3c74a018f19800577f"
+      "semanticChecksum": "sha256:3db5978e0dc69ef69a6172a414819a75ee1c88f70ee064c88785b096138d7d67"
     },
     {
       "path": "docs/generated/case-reference-matrix.csv",
-      "semanticChecksum": "sha256:7e7f07de5334d9ed793a475d224ac319dde4ffebe45f98e96695122a1187281b"
+      "semanticChecksum": "sha256:0c5ba534e0bc09b04af0d49a772df0be601d7f537d997e11e8ea063c9e22219d"
     },
     {
       "path": "docs/generated/clinical-references.md",
-      "semanticChecksum": "sha256:96213aefca2f6b9218f2df000c52dd9474b39cc4a34bf688c13ba12b266bee6d"
+      "semanticChecksum": "sha256:cbffef2a58a8c38ffdd772b147d4a38542c5d89c6eb0c954a74ea2cf4dac285f"
     },
     {
       "path": "docs/generated/medsim-medical-cases-review.json",
-      "semanticChecksum": "sha256:cffd9be44e0c7c7566f04c090ea3482b2a3cdf79ad5cc364aac6158112e3bba5"
+      "semanticChecksum": "sha256:cc37bcaef0601e10b1f521814349e1393e0f686d055b5409666c0b738374fcef"
     },
     {
       "path": "docs/generated/medsim-medical-cases-review.xlsx",
-      "semanticChecksum": "sha256:6a38fcacebf168a303a5bc7752f26661b612fc8e0f517c12dbce51c0e8d3976c"
+      "semanticChecksum": "sha256:a58eb9f824fe8f7b8fb7b9a1cf3142e8f816dc00771aed13118eb56913a3e8b1"
     }
   ]
 }

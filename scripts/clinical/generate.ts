@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { exportContentReview } from './export-content-review.ts';
 import {
   GENERATED_PATHS,
   buildArtifactManifest,
@@ -34,11 +35,12 @@ function expectedTextArtifacts(reviewChecksums = reviewArtifactChecksums(buildRe
 export async function verifyGeneratedClinicalArtifacts(): Promise<string[]> {
   const staleText = await findStaleTextArtifacts(expectedTextArtifacts());
   const staleReview = await verifyClinicalReviewArtifacts();
-  return [...new Set([...staleText, ...staleReview])].sort();
+  return [...new Set([...staleText, ...staleReview, ...await exportContentReview(true)])].sort();
 }
 
 export async function generateClinicalArtifacts(): Promise<void> {
   await writeGeneratedTextArtifacts();
+  await exportContentReview();
   const { model } = await exportClinicalReview();
   const metadata = buildArtifactManifest(reviewArtifactChecksums(model));
   await mkdir(dirname(GENERATED_PATHS.metadata), { recursive: true });

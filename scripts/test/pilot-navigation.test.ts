@@ -106,6 +106,33 @@ test('real Store restores the selected tab across Back/Forward and refresh witho
   restored.stopNavigation();
 });
 
+test('real Store recovers a retained case version instead of silently upgrading its encounter', async () => {
+  const browser = surface();
+  let view: RecoveryView;
+  let creates = 0;
+  const fetcher: typeof fetch = async (url) => {
+    if (String(url).endsWith('/recovery')) return Response.json(view);
+    creates++;
+    return Response.json({ attemptId: 'retained-version-fixture', investigations: [] });
+  };
+  const first = loadStore(browser, fetcher);
+  first.startNavigation('user:version-test'); first.acceptNextPatient('gi-004'); await flush();
+  const p = first.getState().polyclinic.patient!;
+  assert.equal(p.caseVersion, '1.2.0');
+  view = { attemptId: p.investigationAttemptId!, caseId: p.case.id, caseVersion: '1.1.0',
+    variantSeed: p.variantSeed, clientAttemptId: p.encounterAttemptId, createdAt: p.arrivedAt / 1000, expiresAt: Date.now() / 1000 + 100,
+    patientProfile: { displayName: p.case.name, age: p.case.age, chiefComplaint: p.case.chiefComplaint },
+    transcript: [], visibleAnswers: {}, askedQuestionIds: [], examinations: [], prescriptions: [],
+    submittedDiagnosisId: null, completionChecks: null, investigations: [], orders: [], evaluationActive: false, evaluationResult: null };
+  first.stopNavigation();
+  const restored = loadStore(browser, fetcher); restored.startNavigation('user:version-test'); await flush();
+  const recovered = restored.getState().polyclinic.patient!;
+  assert.equal(recovered.caseVersion, '1.1.0');
+  assert.equal(recovered.investigationAttemptId, view.attemptId);
+  assert.equal(creates, 1, 'Recovery must not create a replacement attempt');
+  restored.stopNavigation();
+});
+
 test('real Store recovers active, pending and completed routes on refresh without creating another attempt', async () => {
   for (const stage of ['active', 'pending', 'completed'] as const) {
     const browser = surface();
