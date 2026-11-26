@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles/global.css';
+import './components/examine/image-viewer.css';
 import { clearAllConversationStorage } from './voice/conversationStore';
 import { AuthProvider } from './auth/AuthProvider';
 import { loadCapabilities } from './deploymentCapabilities';

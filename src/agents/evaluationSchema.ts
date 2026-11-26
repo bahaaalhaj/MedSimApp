@@ -21,11 +21,24 @@ const generation = z.object({
   actual_model: z.string().nullable(),
   request_id: z.string(),
 });
+export const imageAssistanceSummary = z.object({
+  policy: z.literal('image-explanation-assistance-v1'), base_score: z.number().finite().min(0).max(85),
+  explanation_count: z.number().int().nonnegative(), deduction: z.number().min(0).max(3),
+  final_score: z.number().finite().nonnegative(), maximum: z.literal(85),
+  events: z.array(z.object({ schemaVersion: z.literal('1.0.0'), policy: z.literal('image-explanation-assistance-v1'),
+    requestId: z.string().min(12), caseId: z.string(), caseVersion: z.string(), investigationId: z.string(),
+    requestedAt: z.number().finite(), deliveryState: z.literal('accepted'), acceptedAt: z.number().finite(), chargeable: z.boolean(),
+  }).strict()),
+}).strict().superRefine((value, context) => {
+  const keys = new Set(value.events.filter((event) => event.chargeable).map((event) => `${event.caseVersion}:${event.investigationId}`));
+  if (value.explanation_count !== keys.size || value.deduction !== Math.min(3, .5 * keys.size)
+    || value.final_score !== Math.max(0, value.base_score - value.deduction)) context.addIssue({ code: 'custom', message: 'Inconsistent image assistance adjustment' });
+});
 const postSubmissionReference = z.object({
   referenceId: z.string(),
   organization: z.string(),
   title: z.string(),
-  publicationYear: z.number(),
+  publicationYear: z.number().optional(),
   version: z.string().optional(),
   url: z.string(),
   accessedAt: z.string(),
@@ -71,6 +84,7 @@ export const caseEvaluationInput = z.object({
   improvements: z.array(z.string()),
   narrative: z.string().min(1),
   generation,
+  image_assistance: imageAssistanceSummary.optional(),
   consultation_management: consultationManagementAssessment.optional(),
   consultation_timing: z.object({
     elapsed_ms: z.number().finite().nonnegative(),
@@ -87,6 +101,12 @@ export const caseEvaluationInput = z.object({
     correct_diagnosis_id: z.string(),
     diagnosis_was_correct: z.boolean(),
   }).optional(),
+}).superRefine((value, context) => {
+  if (!value.image_assistance) return;
+  const scores = Object.values(value.domain_scores);
+  if (scores.reduce((sum, score) => sum + score.raw, 0) !== value.image_assistance.base_score
+    || scores.reduce((sum, score) => sum + score.max, 0) !== 85
+    || value.image_assistance.events.some((event) => event.caseId !== value.case_id)) context.addIssue({ code: 'custom', message: 'Assistance adjustment does not match the stored base assessment' });
 });
 
 export type CaseEvaluationInput = z.infer<typeof caseEvaluationInput>;

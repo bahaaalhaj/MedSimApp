@@ -199,6 +199,7 @@ class Store {
     this.recoveryController = controller;
     this.applyingRoute = true;
     let pendingDelivery: { attemptId: string; requestIds: string[] } | null = null;
+    let pendingImageAssistance = false;
     try {
       if (!this.owner && !['splash', 'onboarding', 'auth'].includes(route.screen)) {
         this.set({ screen: 'auth', recoveryStatus: 'ready', navigationNotice: 'Sign in or choose guest mode before opening a training page.' });
@@ -218,12 +219,17 @@ class Store {
           if (!getAssignableCases(this.state.trainingMode).some((item) => item.id === view.caseId)) throw new Error('This case is no longer assignable. Open saved history or choose a new case.');
           const base = toActivePatient(getCase(view.caseId), view.variantSeed);
           const patient = restorePatient(view, base, base.case);
+          if (view.pendingAssistanceRequestIds?.length) {
+            pendingImageAssistance = true;
+            screen = 'encounter';
+            this.set({ navigationNotice: 'Resume the pending image explanation in Results before finishing. Its existing request will be reconciled once.' });
+          }
           if (view.pendingDialogueRequestIds?.length) {
             pendingDelivery = { attemptId: view.attemptId, requestIds: view.pendingDialogueRequestIds };
             screen = 'encounter';
             this.set({ navigationNotice: 'A patient reply was recovered. Review its text in Chat before finishing.' });
           }
-          const finished = !pendingDelivery && (view.evaluationActive || view.evaluationResult || route.screen === 'debrief'
+          const finished = !pendingDelivery && !pendingImageAssistance && (view.evaluationActive || view.evaluationResult || route.screen === 'debrief'
             || (!this.state.polyclinic.patient && existing?.investigationAttemptId === reference));
           if (finished && screen !== 'debrief') {
             screen = 'debrief';
@@ -239,8 +245,8 @@ class Store {
         }
       }
       this.set({ screen, selectedCaseId: route.caseId && getAssignableCases(this.state.trainingMode).some((item) => item.id === route.caseId) ? route.caseId : this.state.selectedCaseId,
-        viewedEvalHistoryId: route.reviewId ?? null, examineOpen: screen === 'encounter' && (Boolean(pendingDelivery) || Boolean(route.examine)), recoveryStatus: 'ready',
-        examineTab: pendingDelivery ? 'chat' : normalizeExamineTab(route.examineTab), onboardingStep: route.onboardingStep ?? this.state.onboardingStep });
+        viewedEvalHistoryId: route.reviewId ?? null, examineOpen: screen === 'encounter' && (Boolean(pendingDelivery) || pendingImageAssistance || Boolean(route.examine)), recoveryStatus: 'ready',
+        examineTab: pendingDelivery ? 'chat' : pendingImageAssistance ? 'results' : normalizeExamineTab(route.examineTab), onboardingStep: route.onboardingStep ?? this.state.onboardingStep });
       // The client has accepted/restored the complete text into this encounter.
       // This receipt is not proof of paint, reading, audio, or understanding.
       if (pendingDelivery) for (const requestId of pendingDelivery.requestIds) {
@@ -617,6 +623,11 @@ class Store {
     }).catch(() => {
       if (!signal.aborted) this.set({ navigationNotice: 'A saved investigation result could not be retrieved. Reopen this encounter to retry; no order was repeated.' });
     });
+  };
+
+  acceptImageInvestigationOrder = (attemptId: string, order: ActivePatient['investigationOrders'][number]) => {
+    this.updatePolyclinicPatient((current) => current.investigationAttemptId === attemptId
+      ? replaceInvestigationOrder(current, order.investigationId, order) : current);
   };
 
   orderPolyclinicTest = async (testId: string, indication = '') => {

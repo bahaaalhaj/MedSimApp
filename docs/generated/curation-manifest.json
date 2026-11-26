@@ -3,8 +3,8 @@
     "notice": "AUTO-GENERATED. DO NOT EDIT.",
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
-    "canonicalSourceChecksum": "sha256:15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827",
-    "semanticChecksum": "sha256:bbfb6c9c070ac09018334fb494755ce500be6754d4db59ffe88da431eb005fc1"
+    "canonicalSourceChecksum": "sha256:e47a09ece4120e4d836762afd5046a61a7015b828597ff8666a795d9dc3c0b59",
+    "semanticChecksum": "sha256:5440116d06cdd97f4344e400aaf1705fafe112d65cc0152eb717325db179327b"
   },
   "schemaVersion": "1.0.0",
   "publicLabel": "Educational case / Source-backed formative case",
@@ -383,7 +383,7 @@
   "safeCases": [
     {
       "caseId": "allergy-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "allergy-immunology",
       "displayName": "Lisa Walker",
       "age": 22,
@@ -395,7 +395,7 @@
     },
     {
       "caseId": "allergy-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "allergy-immunology",
       "displayName": "Margaret King",
       "age": 40,
@@ -407,7 +407,7 @@
     },
     {
       "caseId": "allergy-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "allergy-immunology",
       "displayName": "Betty Scott",
       "age": 30,
@@ -419,7 +419,7 @@
     },
     {
       "caseId": "card-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "cardiology",
       "displayName": "William Hernandez",
       "age": 64,
@@ -431,7 +431,7 @@
     },
     {
       "caseId": "card-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "cardiology",
       "displayName": "Barbara Lopez",
       "age": 71,
@@ -443,7 +443,7 @@
     },
     {
       "caseId": "card-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "cardiology",
       "displayName": "Thomas Gonzalez",
       "age": 68,
@@ -455,7 +455,7 @@
     },
     {
       "caseId": "ctv-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "cardiothoracic-vascular-surgery",
       "displayName": "Margaret Foster",
       "age": 62,
@@ -467,7 +467,7 @@
     },
     {
       "caseId": "ctv-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "cardiothoracic-vascular-surgery",
       "displayName": "Tyler Bennett",
       "age": 26,
@@ -479,7 +479,7 @@
     },
     {
       "caseId": "ctv-009",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "cardiothoracic-vascular-surgery",
       "displayName": "Walter Greenfield",
       "age": 69,
@@ -491,7 +491,7 @@
     },
     {
       "caseId": "derm-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "dermatology",
       "displayName": "Kenneth Walker",
       "age": 36,
@@ -503,7 +503,7 @@
     },
     {
       "caseId": "derm-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "dermatology",
       "displayName": "Joshua Allen",
       "age": 17,
@@ -515,7 +515,7 @@
     },
     {
       "caseId": "derm-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "dermatology",
       "displayName": "George Nguyen",
       "age": 54,
@@ -527,7 +527,7 @@
     },
     {
       "caseId": "endo-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "endocrinology",
       "displayName": "Michelle Smith",
       "age": 33,
@@ -539,7 +539,7 @@
     },
     {
       "caseId": "endo-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "endocrinology",
       "displayName": "Carol Johnson",
       "age": 29,
@@ -551,7 +551,7 @@
     },
     {
       "caseId": "endo-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "endocrinology",
       "displayName": "Amanda Brown",
       "age": 25,
@@ -563,7 +563,7 @@
     },
     {
       "caseId": "ent-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "ent",
       "displayName": "David Williams",
       "age": 17,
@@ -575,7 +575,7 @@
     },
     {
       "caseId": "ent-004",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "ent",
       "displayName": "Mary Brown",
       "age": 55,
@@ -587,7 +587,7 @@
     },
     {
       "caseId": "ent-010",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "ent",
       "displayName": "Linda Martinez",
       "age": 55,
@@ -599,7 +599,7 @@
     },
     {
       "caseId": "gi-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "gastroenterology",
       "displayName": "Laura Gonzalez",
       "age": 45,
@@ -611,7 +611,7 @@
     },
     {
       "caseId": "gi-004",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "gastroenterology",
       "displayName": "Ryan Wilson",
       "age": 37,
@@ -623,7 +623,7 @@
     },
     {
       "caseId": "gi-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "gastroenterology",
       "displayName": "Jacob Anderson",
       "age": 26,
@@ -635,7 +635,7 @@
     },
     {
       "caseId": "gs-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "general-surgery",
       "displayName": "Joshua Walker",
       "age": 52,
@@ -647,7 +647,7 @@
     },
     {
       "caseId": "gs-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "general-surgery",
       "displayName": "Sandra King",
       "age": 48,
@@ -659,7 +659,7 @@
     },
     {
       "caseId": "gs-007",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "general-surgery",
       "displayName": "George Torres",
       "age": 34,
@@ -671,7 +671,7 @@
     },
     {
       "caseId": "heme-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "hematology",
       "displayName": "Elizabeth Hernandez",
       "age": 32,
@@ -683,7 +683,7 @@
     },
     {
       "caseId": "heme-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "hematology",
       "displayName": "Barbara Lopez",
       "age": 28,
@@ -695,7 +695,7 @@
     },
     {
       "caseId": "heme-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "hematology",
       "displayName": "Thomas Gonzalez",
       "age": 70,
@@ -707,7 +707,7 @@
     },
     {
       "caseId": "id-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "infectious-disease",
       "displayName": "Donald Lee",
       "age": 38,
@@ -719,7 +719,7 @@
     },
     {
       "caseId": "id-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "infectious-disease",
       "displayName": "Sarah White",
       "age": 42,
@@ -731,7 +731,7 @@
     },
     {
       "caseId": "id-010",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "infectious-disease",
       "displayName": "Kevin Robinson",
       "age": 48,
@@ -743,7 +743,7 @@
     },
     {
       "caseId": "im-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "internal-medicine",
       "displayName": "Michael Williams",
       "age": 52,
@@ -755,7 +755,7 @@
     },
     {
       "caseId": "im-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "internal-medicine",
       "displayName": "Patricia Brown",
       "age": 58,
@@ -767,7 +767,7 @@
     },
     {
       "caseId": "im-005",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "internal-medicine",
       "displayName": "David Jones",
       "age": 47,
@@ -779,7 +779,7 @@
     },
     {
       "caseId": "neph-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "nephrology",
       "displayName": "Benjamin Walker",
       "age": 68,
@@ -791,7 +791,7 @@
     },
     {
       "caseId": "neph-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "nephrology",
       "displayName": "Frank Young",
       "age": 44,
@@ -803,7 +803,7 @@
     },
     {
       "caseId": "neph-008",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "nephrology",
       "displayName": "Brenda Nguyen",
       "age": 56,
@@ -815,7 +815,7 @@
     },
     {
       "caseId": "neuro-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "neurology",
       "displayName": "Nancy Lee",
       "age": 31,
@@ -827,7 +827,7 @@
     },
     {
       "caseId": "neuro-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "neurology",
       "displayName": "Lisa Thompson",
       "age": 38,
@@ -839,7 +839,7 @@
     },
     {
       "caseId": "neuro-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "neurology",
       "displayName": "Donald Harris",
       "age": 67,
@@ -851,7 +851,7 @@
     },
     {
       "caseId": "nsg-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "neurosurgery",
       "displayName": "Patricia Holland",
       "age": 47,
@@ -863,7 +863,7 @@
     },
     {
       "caseId": "nsg-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "neurosurgery",
       "displayName": "Eleanor Whitfield",
       "age": 73,
@@ -875,7 +875,7 @@
     },
     {
       "caseId": "nsg-006",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "neurosurgery",
       "displayName": "Ruth Blackwood",
       "age": 76,
@@ -887,7 +887,7 @@
     },
     {
       "caseId": "obgyn-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "obgyn",
       "displayName": "Melissa Lopez",
       "age": 26,
@@ -899,7 +899,7 @@
     },
     {
       "caseId": "obgyn-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "obgyn",
       "displayName": "Deborah Gonzalez",
       "age": 41,
@@ -911,7 +911,7 @@
     },
     {
       "caseId": "obgyn-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "obgyn",
       "displayName": "Laura Thomas",
       "age": 33,
@@ -923,7 +923,7 @@
     },
     {
       "caseId": "onc-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "oncology",
       "displayName": "Walter Bennett",
       "age": 67,
@@ -935,7 +935,7 @@
     },
     {
       "caseId": "onc-007",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "oncology",
       "displayName": "Alicia Romero",
       "age": 44,
@@ -947,7 +947,7 @@
     },
     {
       "caseId": "onc-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "oncology",
       "displayName": "George Whitaker",
       "age": 61,
@@ -959,7 +959,7 @@
     },
     {
       "caseId": "oph-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "ophthalmology",
       "displayName": "Brandon Walker",
       "age": 66,
@@ -971,7 +971,7 @@
     },
     {
       "caseId": "oph-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "ophthalmology",
       "displayName": "Anna Young",
       "age": 74,
@@ -983,7 +983,7 @@
     },
     {
       "caseId": "oph-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "ophthalmology",
       "displayName": "Benjamin Allen",
       "age": 58,
@@ -995,7 +995,7 @@
     },
     {
       "caseId": "ortho-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "orthopedics",
       "displayName": "Elizabeth Hernandez",
       "age": 54,
@@ -1007,7 +1007,7 @@
     },
     {
       "caseId": "ortho-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "orthopedics",
       "displayName": "Daniel Wilson",
       "age": 34,
@@ -1019,7 +1019,7 @@
     },
     {
       "caseId": "ortho-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "orthopedics",
       "displayName": "Anthony Moore",
       "age": 25,
@@ -1031,7 +1031,7 @@
     },
     {
       "caseId": "peds-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pediatrics",
       "displayName": "Donald Lee",
       "age": 3,
@@ -1043,7 +1043,7 @@
     },
     {
       "caseId": "peds-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pediatrics",
       "displayName": "Sarah Perez",
       "age": 7,
@@ -1055,7 +1055,7 @@
     },
     {
       "caseId": "peds-005",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pediatrics",
       "displayName": "Paul Harris",
       "age": 1,
@@ -1067,7 +1067,7 @@
     },
     {
       "caseId": "pmr-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pmr",
       "displayName": "Robert Johnson",
       "age": 68,
@@ -1079,7 +1079,7 @@
     },
     {
       "caseId": "pmr-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pmr",
       "displayName": "George Davis",
       "age": 71,
@@ -1091,7 +1091,7 @@
     },
     {
       "caseId": "pmr-005",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pmr",
       "displayName": "Dorothy Brown",
       "age": 76,
@@ -1103,7 +1103,7 @@
     },
     {
       "caseId": "psych-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "psychiatry",
       "displayName": "Kimberly Smith",
       "age": 34,
@@ -1115,7 +1115,7 @@
     },
     {
       "caseId": "psych-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "psychiatry",
       "displayName": "Jason Johnson",
       "age": 42,
@@ -1127,7 +1127,7 @@
     },
     {
       "caseId": "psych-010",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "psychiatry",
       "displayName": "Gary Martinez",
       "age": 52,
@@ -1139,7 +1139,7 @@
     },
     {
       "caseId": "pulm-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pulmonology",
       "displayName": "Kathleen Lee",
       "age": 28,
@@ -1151,7 +1151,7 @@
     },
     {
       "caseId": "pulm-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pulmonology",
       "displayName": "Jonathan Perez",
       "age": 64,
@@ -1163,7 +1163,7 @@
     },
     {
       "caseId": "pulm-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "pulmonology",
       "displayName": "Stephen Thompson",
       "age": 53,
@@ -1175,7 +1175,7 @@
     },
     {
       "caseId": "rheum-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "rheumatology",
       "displayName": "Nicole Smith",
       "age": 42,
@@ -1187,7 +1187,7 @@
     },
     {
       "caseId": "rheum-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "rheumatology",
       "displayName": "Robert Williams",
       "age": 51,
@@ -1199,7 +1199,7 @@
     },
     {
       "caseId": "rheum-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "rheumatology",
       "displayName": "John Jones",
       "age": 30,
@@ -1211,7 +1211,7 @@
     },
     {
       "caseId": "uro-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "urology",
       "displayName": "Nicholas Lee",
       "age": 68,
@@ -1223,7 +1223,7 @@
     },
     {
       "caseId": "uro-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "urology",
       "displayName": "Jonathan Thompson",
       "age": 52,
@@ -1235,7 +1235,7 @@
     },
     {
       "caseId": "uro-006",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "specialtyId": "urology",
       "displayName": "Larry Sanchez",
       "age": 19,

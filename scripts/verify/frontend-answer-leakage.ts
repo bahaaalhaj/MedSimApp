@@ -34,6 +34,15 @@ for (const clinicalCase of serverManifest.cases) {
   for (const rule of clinicalCase.evaluation.criticalFailureRules) if (rule.trigger.length >= 20) hiddenStrings.add(rule.trigger);
 }
 
+const investigationManifest = JSON.parse(readFileSync(resolve(root, 'docs/generated/investigation-manifest.server.json'), 'utf8'));
+for (const clinicalCase of investigationManifest.cases) for (const investigation of clinicalCase.investigations) {
+  if (investigation.result?.length >= 20) hiddenStrings.add(investigation.result);
+}
+const imageManifest = JSON.parse(readFileSync(resolve(root, 'src/clinical/image-assets.json'), 'utf8'));
+for (const mapping of imageManifest.mappings) if (mapping.report?.length >= 20) hiddenStrings.add(mapping.report);
+for (const asset of imageManifest.assets) {
+  if (productionJavaScript.includes(asset.relative_path) || productionJavaScript.includes(asset.sha256)) throw new Error('Protected image authoring data is bundled in the frontend');
+}
 const exposed = [...hiddenStrings].filter((value) => productionJavaScript.includes(value));
 if (exposed.length > 0) {
   throw new Error(`Production frontend contains ${exposed.length} server-only clinical truth string(s).`);

@@ -1,0 +1,19 @@
+{
+  "_generated": {
+    "notice": "AUTO-GENERATED. DO NOT EDIT.",
+    "sourceFile": "src/clinical/cases.ts",
+    "generatorCommand": "npm run clinical:generate",
+    "canonicalSourceChecksum": "sha256:e47a09ece4120e4d836762afd5046a61a7015b828597ff8666a795d9dc3c0b59",
+    "semanticChecksum": "sha256:62e44eac00284c08465b5fb323633ed8725a8d4b814c36200e87d204726cb645"
+  },
+  "schemaVersion": "1.0.0",
+  "intendedUse": "server-only-protected-image-release",
+  "policy": {
+    "policy": "image-explanation-assistance-v1",
+    "pointsPerInvestigation": 0.5,
+    "maximumDeduction": 3,
+    "baseMaximum": 85,
+    "newAttemptsOnly": true
+  },
+  "mappings": []
+}

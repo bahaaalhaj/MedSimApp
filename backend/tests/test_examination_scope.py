@@ -79,6 +79,7 @@ class AssessmentScopeRoutes(unittest.TestCase):
         aid = self.create()
         attempt = self.runtime.attempt_store.attempts[aid]
         attempt.pop('gradingPolicy')  # Simulate an attempt created before the policy existed.
+        attempt.pop('assistancePolicy')  # Earlier attempts also predate image assistance.
         for action in ('general-observation', 'focused-examination'):
             self.assertEqual(self.one.post(f'/api/attempts/{aid}/examinations', json={'actionId': action, 'performedAt': 1000}).status_code, 201)
         self.assertEqual(self.create(), aid)

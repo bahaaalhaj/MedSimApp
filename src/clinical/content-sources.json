@@ -46,14 +46,14 @@
     "organization": "American Society of Hematology",
     "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia",
     "publicationYear": 2019,
-    "version": "2019 diagnosis guidance; 2026 therapy update exists",
+    "version": "2019 guideline; full text accessed via PMC. Retained diagnostic/care recommendations; 2026 therapy updates are separate.",
     "region": "United States",
     "sourceType": "clinical-practice-guideline",
-    "url": "https://ashpublications.org/bloodadvances/article/3/23/3829/428877",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6963252/",
     "accessedAt": "2026-11-26",
     "section": "2019 guideline Table 2: diagnostic recommendations retained from 2011; 2019 retained diagnostic recommendations; current 2026 therapy scope",
-    "verificationStatus": "unverified",
-    "notes": "Full 2019 recommendations inaccessible (403/timeouts). Current ASH index read: 2026 therapy update does not validate this diagnostic draft. Verify peripheral-film support before approval."
+    "verificationStatus": "source-verified",
+    "notes": "Primary full text accessed via PMC 2026-11-26. Recommendation 2a addresses admission in newly diagnosed adults below 20 x10^9/L. Source access is not approval of fictional values, blood film or therapy."
   },
   {
     "referenceId": "CF-BESS-SHOULDER",

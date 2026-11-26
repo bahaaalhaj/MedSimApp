@@ -10,7 +10,7 @@ import { calculateTrainingStats, sessionPercentage } from '../../src/profile/tra
 
 const require = createRequire(import.meta.url);
 const bundle = buildSync({ entryPoints: [resolve(import.meta.dirname, '../../src/components/debrief/EvaluationDetails.tsx')],
-  bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', external: ['react', 'react/jsx-runtime'], write: false,
+  bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', external: ['react', 'react-dom', 'react/jsx-runtime'], write: false,
 }).outputFiles[0].text;
 const module = { exports: {} as { EvaluationDetails: (props: unknown) => Parameters<typeof renderToStaticMarkup>[0] } };
 runInNewContext(bundle, { module, exports: module.exports, require });

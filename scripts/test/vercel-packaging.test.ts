@@ -20,7 +20,7 @@ const excluded = ['backend/medsim_backend/runtime.py', 'backend/medsim_backend/p
   'backend/medsim_backend/routes/diagnostics.py'];
 const modules = execFileSync('git', ['ls-files', 'backend/medsim_backend'], { cwd: root, encoding: 'utf8' })
   .trim().split(/\r?\n/).filter((path) => path.endsWith('.py') && !excluded.includes(path));
-const manifests = ['curation-manifest.json', 'investigation-manifest.server.json', 'local-ai-manifest.server.json']
+const manifests = ['curation-manifest.json', 'investigation-manifest.server.json', 'local-ai-manifest.server.json', 'image-release-manifest.server.json']
   .map((name) => `docs/generated/${name}`);
 const required = ['api/index.py', ...modules, 'backend/local_ai.py', 'backend/local_llm.py',
   'backend/patient_memory.py', 'backend/patient_interpretation.py', ...manifests];

@@ -5,6 +5,7 @@ import test from 'node:test';
 import {
   CLINICAL_CASES,
   CONTENT_BASE_CASES,
+  getServerPatientSource,
   toSafeCaseSummary,
   toSafeEncounterCase,
 } from '../../src/clinical/cases.ts';
@@ -28,6 +29,9 @@ import {
 import { buildReproducibleReviewModel, reviewArtifactChecksums } from '../clinical/export-review.ts';
 import { jsonSemanticSha256, sha256Text } from '../clinical/generation-metadata.ts';
 
+import workbookHashes from './fixtures/workbook-iteration-hashes.json' with { type: 'json' };
+import baselineReferences from './fixtures/pre-workbook-reference-metadata.json' with { type: 'json' };
+
 const sha256 = (value: unknown): string => createHash('sha256')
   .update(typeof value === 'string' ? value : stableStringify(value), 'utf8')
   .digest('hex');
@@ -38,10 +42,10 @@ const readJson = (path: string): Record<string, any> => JSON.parse(readFileSync(
 // metadata to keep the pre-iteration history and approval hashes meaningful.
 function preContentProjection(value: ReturnType<typeof buildLocalAiSemanticPayload>): ReturnType<typeof buildLocalAiSemanticPayload> {
   return {
-    ...value, references: value.references.filter((reference) => !reference.referenceId.startsWith('CF-')),
+    ...value, references: baselineReferences,
     cases: value.cases.map((item) => ({ ...item, caseVersion: '1.1.0',
-      evaluation: { ...item.evaluation, allowedReferenceIds: item.evaluation.allowedReferenceIds.filter((id) => !id.startsWith('CF-')) },
-      patient: { ...item.patient, history: item.patient.history.filter((row) => !('origin' in row && row.origin === 'existing-authored-fact')).map((row) => {
+      evaluation: { ...JSON.parse(JSON.stringify(item.evaluation).replaceAll('"CF-NICE-NG259"', '"NICE-CG146"')), allowedReferenceIds: CONTENT_BASE_CASES.find((row) => row.caseId === item.caseId)!.references },
+      patient: { ...item.patient, severity: getServerPatientSource(item.caseId)!.severity, history: item.patient.history.filter((row) => !('origin' in row && row.origin === 'existing-authored-fact')).map((row) => {
         const { intentDomains: _domains, subject: _subject, requiresSubject: _required, ...original } = row as typeof row & {
           intentDomains?: string[]; subject?: string; requiresSubject?: boolean };
         return original;
@@ -109,7 +113,7 @@ test('canonical clinical semantics match the documented investigation-conversion
 
 test('frontend catalogue is an exact projection of the pre-refactor 72 cases', () => {
   assert.equal(CASES.length, 72);
-  assert.equal(sha256(CASES.map((item) => ({ ...item, caseVersion: '1.1.0' }))), 'efab0fc166e662ad556e7ebc15bb86c5956658b397c170f6ad0479931b859d7b');
+  assert.equal(sha256(CASES.map((item) => ({ ...item, caseVersion: '1.1.0', ...(item.id === 'uro-006' ? { tags: ['urgent', ...item.tags.slice(-1)], mood: 'sick' } : item.id === 'heme-001' ? { tags: item.tags.filter((tag) => tag !== 'urgent'), mood: 'worried' } : {}) }))), 'efab0fc166e662ad556e7ebc15bb86c5956658b397c170f6ad0479931b859d7b');
   assert.deepEqual(new Set(CASES.map((item) => item.id)), new Set(CLINICAL_CASES.map((item) => item.caseId)));
 });
 
@@ -125,33 +129,34 @@ test('committed derived payloads retain scoring/history semantics and repaired r
     legacyMappings: review.legacyMappings,
     issues: review.issues,
     contentReview: review.contentReview,
+    imagingReview: review.imagingReview,
   };
 
-  assert.equal(sha256(withoutGeneratedMetadata(curation)), 'bbfb6c9c070ac09018334fb494755ce500be6754d4db59ffe88da431eb005fc1');
-  assert.equal(sha256(withoutGeneratedMetadata(investigations)), '4785e0133070893caac293641c0e2a2d9a8f277da1fbd305d571fd95b9286a2f');
-  assert.equal(sha256(withoutGeneratedMetadata(localAi)), '3db5978e0dc69ef69a6172a414819a75ee1c88f70ee064c88785b096138d7d67');
+  assert.equal(sha256(withoutGeneratedMetadata(curation)), workbookHashes.curation);
+  assert.equal(sha256(withoutGeneratedMetadata(investigations)), workbookHashes.investigations);
+  assert.equal(sha256(withoutGeneratedMetadata(localAi)), workbookHashes.localAi);
   assert.equal(sha256(preContentProjection(withoutGeneratedMetadata(localAi) as ReturnType<typeof buildLocalAiSemanticPayload>)), '9857ca3dc6176ba230fcebaaf858602b33fe80f87fbc1c3c74a018f19800577f');
   assert.equal(sha256(preSupplementalApprovalProjection(withoutGeneratedMetadata(localAi) as ReturnType<typeof buildLocalAiSemanticPayload>)), 'e1d4a60e99cc47475d780d89efa865382ff4704100ebad82b31deb0fc0f6d661');
   assert.equal(sha256(preTrustBoundaryLocalAiProjection(withoutGeneratedMetadata(localAi) as ReturnType<typeof buildLocalAiSemanticPayload>)), 'e72f06384ea0fcb26a964d045e3ce9855578d06262306d7794c94a752368be45');
-  assert.equal(sha256(reviewClinicalData), 'cc37bcaef0601e10b1f521814349e1393e0f686d055b5409666c0b738374fcef');
-  assert.equal(sha256(readFileSync('docs/generated/case-reference-matrix.csv', 'utf8')), '0c5ba534e0bc09b04af0d49a772df0be601d7f537d997e11e8ea063c9e22219d');
-  assert.equal(sha256(readFileSync('docs/generated/clinical-references.md', 'utf8')), 'cbffef2a58a8c38ffdd772b147d4a38542c5d89c6eb0c954a74ea2cf4dac285f');
+  assert.equal(sha256(reviewClinicalData), workbookHashes.review);
+  assert.equal(sha256(readFileSync('docs/generated/case-reference-matrix.csv', 'utf8')), workbookHashes.referenceCsv);
+  assert.equal(sha256(readFileSync('docs/generated/clinical-references.md', 'utf8')), workbookHashes.referenceMarkdown);
 });
 
 test('all generators are stable with documented result conversion and frozen scoring/history', () => {
   assert.deepEqual(buildGeneratedTextArtifacts(), buildGeneratedTextArtifacts());
-  assert.equal(CANONICAL_CLINICAL_CHECKSUM, '15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827');
-  assert.equal(jsonSemanticSha256(buildCurationSemanticPayload()), 'bbfb6c9c070ac09018334fb494755ce500be6754d4db59ffe88da431eb005fc1');
-  assert.equal(jsonSemanticSha256(buildInvestigationSemanticPayload()), '4785e0133070893caac293641c0e2a2d9a8f277da1fbd305d571fd95b9286a2f');
-  assert.equal(jsonSemanticSha256(buildLearnerCaseSemanticPayload()), '1b8f1448330de207c1996118a984a3828fd40b1a2ac56b697bb5b86d873e090b');
-  assert.equal(jsonSemanticSha256(buildLocalAiSemanticPayload()), '3db5978e0dc69ef69a6172a414819a75ee1c88f70ee064c88785b096138d7d67');
+  assert.equal(CANONICAL_CLINICAL_CHECKSUM, workbookHashes.canonical);
+  assert.equal(jsonSemanticSha256(buildCurationSemanticPayload()), workbookHashes.curation);
+  assert.equal(jsonSemanticSha256(buildInvestigationSemanticPayload()), workbookHashes.investigations);
+  assert.equal(jsonSemanticSha256(buildLearnerCaseSemanticPayload()), workbookHashes.learner);
+  assert.equal(jsonSemanticSha256(buildLocalAiSemanticPayload()), workbookHashes.localAi);
   assert.equal(jsonSemanticSha256(preSupplementalApprovalProjection(buildLocalAiSemanticPayload())), 'e1d4a60e99cc47475d780d89efa865382ff4704100ebad82b31deb0fc0f6d661');
   assert.equal(jsonSemanticSha256(preTrustBoundaryLocalAiProjection(buildLocalAiSemanticPayload())), 'e72f06384ea0fcb26a964d045e3ce9855578d06262306d7794c94a752368be45');
-  assert.equal(sha256Text(buildReferenceCsv()), '0c5ba534e0bc09b04af0d49a772df0be601d7f537d997e11e8ea063c9e22219d');
-  assert.equal(sha256Text(buildReferenceMarkdown()), 'cbffef2a58a8c38ffdd772b147d4a38542c5d89c6eb0c954a74ea2cf4dac285f');
+  assert.equal(sha256Text(buildReferenceCsv()), workbookHashes.referenceCsv);
+  assert.equal(sha256Text(buildReferenceMarkdown()), workbookHashes.referenceMarkdown);
 
   const reviewModel = buildReproducibleReviewModel();
-  assert.equal(reviewArtifactChecksums(reviewModel).jsonSemanticChecksum, 'cc37bcaef0601e10b1f521814349e1393e0f686d055b5409666c0b738374fcef');
+  assert.equal(reviewArtifactChecksums(reviewModel).jsonSemanticChecksum, workbookHashes.review);
 });
 
 test('canonical case/version keys and clinical relationships are unique and resolvable', () => {

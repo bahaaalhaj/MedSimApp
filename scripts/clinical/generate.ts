@@ -26,6 +26,7 @@ function expectedTextArtifacts(reviewChecksums = reviewArtifactChecksums(buildRe
     [GENERATED_PATHS.curation]: generated.curation,
     [GENERATED_PATHS.investigations]: generated.investigations,
     [GENERATED_PATHS.localAi]: generated.localAi,
+    [GENERATED_PATHS.imageReleases]: generated.imageReleases,
     [GENERATED_PATHS.referenceCsv]: generated.referenceCsv,
     [GENERATED_PATHS.referenceMarkdown]: generated.referenceMarkdown,
     [GENERATED_PATHS.metadata]: buildArtifactManifest(reviewChecksums),

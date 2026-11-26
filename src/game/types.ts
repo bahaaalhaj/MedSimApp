@@ -222,6 +222,7 @@ export interface ActivePatient {
     availability: InvestigationAvailability; reason: string; turnaroundSec: number; prerequisite?: string;
   }>;
   investigationOrders: Array<{
+    image?: { state: 'released' | 'fallback'; deliveryToken: string; deliveryState?: string | null; explanationRevealed: boolean; pendingRequestId?: string | null; disclosure: string; explanationCount?: number; deduction?: number };
     orderId: string; investigationId: string; orderedAt: number; availableAt: number;
     status: 'pending' | 'available' | 'unavailable' | 'error'; indication: string;
     statusDetail?: string | null;

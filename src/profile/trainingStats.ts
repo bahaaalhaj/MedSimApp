@@ -12,6 +12,7 @@ export interface TrainingHistoryEntry {
   caseId: string;
   evaluation: {
     domain_scores: Record<TrainingDomainKey, TrainingDomainScore>;
+    image_assistance?: { policy: 'image-explanation-assistance-v1'; final_score: number; maximum: 85 };
   };
 }
 
@@ -41,6 +42,9 @@ function isAssessed(score: TrainingDomainScore | undefined): score is TrainingDo
 }
 
 export function sessionPercentage(entry: TrainingHistoryEntry): number | null {
+  const adjustment = entry.evaluation.image_assistance;
+  if (adjustment?.policy === 'image-explanation-assistance-v1' && Number.isFinite(adjustment.final_score)
+    && adjustment.final_score >= 0 && adjustment.final_score <= adjustment.maximum) return adjustment.final_score / adjustment.maximum;
   let raw = 0;
   let max = 0;
   for (const key of TRAINING_DOMAIN_KEYS) {

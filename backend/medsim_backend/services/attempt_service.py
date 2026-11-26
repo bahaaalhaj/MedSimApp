@@ -15,6 +15,7 @@ from ..diagnostic_logging import log_event
 from .investigation_service import InvestigationService
 from ..grading_policy import EXAMINATION_EXCLUDED
 from ..dialogue_delivery import pending_dialogue
+from ..image_assistance import POLICY, pending_assistance
 from ..schemas import (
     AttemptCompletionRequest,
     AttemptDiagnosisRequest,
@@ -45,7 +46,21 @@ class AttemptService:
     @staticmethod
     def safe_investigation(investigation: dict[str, Any]) -> dict[str, Any]:
         allowed = ("testId", "name", "category", "role", "availability", "reason", "turnaroundSec", "prerequisite")
-        return {key: investigation[key] for key in allowed if key in investigation}
+        public = {key: investigation[key] for key in allowed if key in investigation}
+        # Authoring rationales may name the target condition. Keep indications
+        # and urgency visible without identifying the answer before assistance.
+        replacements = (
+            ('a typical BPPV presentation', 'the modeled brief positional symptoms'),
+            ('inconsistent with BPPV', 'atypical for these symptoms'),
+            ('A CBC does not diagnose glaucoma.', 'A CBC does not establish a diagnosis for this eye presentation.'),
+            ('not confirmation of glaucoma', 'not to establish the diagnosis for this eye presentation'),
+            ('typical seasonal allergic rhinitis', 'this seasonal symptom pattern'),
+        )
+        for field in ('reason', 'prerequisite'):
+            if isinstance(public.get(field), str):
+                for private, learner in replacements:
+                    public[field] = public[field].replace(private, learner)
+        return public
 
     def recover(self, attempt_id: str, request: Request) -> dict[str, Any]:
         """Owner-authorized learner view; never serialize an attempt/audit wholesale."""
@@ -65,10 +80,40 @@ class AttemptService:
                 result['pendingDialogueRequestIds'] = pending_dialogue(attempt)
             result['visibleAnswers'] = copy.deepcopy(attempt.get('visibleAnswers', {}))
             result['askedQuestionIds'] = list(result['visibleAnswers'])
+            result['assistancePolicy'] = attempt.get('assistancePolicy')
+            result['pendingAssistanceRequestIds'] = pending_assistance(attempt)
+            result['imageAssistance'] = copy.deepcopy(attempt.get('imageAssistance', []))
             result['investigations'] = [self.safe_investigation(item) for item in clinical_case['investigations']]
             result['orders'] = [InvestigationService.public_order(order, include_result=order.get('releasedAt') is not None)
                                 for order in attempt['orders'].values()]
             return result
+
+    def history_payload(self, request: Request, payload: dict[str, Any]) -> dict[str, Any]:
+        """Ordinary account writes persist the frozen server grade, never UI totals.
+
+        Read/list of existing SQLite history is unchanged. Retained older active
+        attempts keep their exact evaluation, including absence of new policy.
+        """
+        snapshot = payload.get('patientSnapshot', {})
+        attempt_id = snapshot.get('investigationAttemptId')
+        if not isinstance(attempt_id, str) or not attempt_id:
+            raise HTTPException(409, 'A completed owner-bound server encounter is required to save history.')
+        with self.store.transaction(request, attempt_id) as attempt:
+            if payload.get('caseId') != attempt['caseId'] or snapshot.get('caseVersion', attempt['caseVersion']) != attempt['caseVersion']:
+                raise HTTPException(409, 'Saved encounter provenance does not match the assigned case/version.')
+            if not attempt.get('evaluationResult') or attempt.get('evaluationActive') or pending_assistance(attempt):
+                raise HTTPException(409, 'Complete and reconcile the encounter before saving its review.')
+            record = copy.deepcopy(payload)
+            record['evaluation'] = copy.deepcopy(attempt['evaluationResult'])
+            record['verdict'] = record['evaluation']['global_rating']
+            profile = attempt['patientProfile']
+            record.update(caseName=profile['displayName'], caseAge=profile['age'], caseGender=profile['gender'])
+            diagnosis = record['evaluation'].get('post_submission', {}) or {}
+            if diagnosis.get('correctDiagnosis'):
+                record['diagnosisLabel'] = diagnosis['correctDiagnosis']['label']
+            if attempt.get('assistancePolicy') == POLICY:
+                record['patientSnapshot']['imageAssistance'] = copy.deepcopy(attempt.get('imageAssistance', []))
+            return record
 
     async def prepare_case_audio(self, local_ai_case: dict[str, Any], profile: dict[str, Any]) -> None:
         if self.tts_settings.provider != "kokoro":
@@ -134,6 +179,7 @@ class AttemptService:
             "patientMessages": [], "askedQuestionIds": [], "variantSeed": payload.variantSeed,
             "clientAttemptId": payload.clientAttemptId, "evidenceVersion": payload.evidenceVersion,
             "gradingPolicy": EXAMINATION_EXCLUDED,
+            "assistancePolicy": POLICY, "imageAssistance": [],
             "dialogueDeliveryVersion": payload.dialogueDeliveryVersion,
             "patientRequestActive": False, "patientResponses": {},
             "transcript": [{"role": "patient", "content": opening_greeting(profile), "timestampIso": str(now), "questionSource": None}],

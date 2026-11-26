@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import type { ClinicId } from '../../game/clinic';
 import type { ActivePatient } from '../../game/types';
+import { testById } from '../../data/tests';
 
 type Props = {
   patient: ActivePatient;
@@ -158,7 +159,7 @@ export function InvestigationsTab({ patient, currentClinic, onOrderTest, onOrder
                     >
                       <span>
                         {isOrdered ? '✓ ' : ''}
-                        {t.name}
+                        {testById(t.testId)?.name ?? t.name}
                       </span>
                       <span
                         style={{

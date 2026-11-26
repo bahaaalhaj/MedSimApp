@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { CLINICAL_CASES, CONTENT_BASE_CASES, HISTORICAL_CLINICAL_CASE_VERSIONS, getServerPatientSource } from '../../src/clinical/cases.ts';
+import { CLINICAL_CASES, PRE_REVIEW_CASES, CONTENT_BASE_CASES, HISTORICAL_CLINICAL_CASE_VERSIONS, getServerPatientSource } from '../../src/clinical/cases.ts';
 import { CONTENT_REVISIONS, contentVersionFor } from '../../src/clinical/content-revisions.ts';
 import { CLINICAL_REFERENCE_BY_ID } from '../../src/clinical/references.ts';
 import { validInvestigationResult } from '../../src/clinical/investigationResultValidation.ts';
@@ -10,9 +10,9 @@ import { getPatientCaseVersion } from '../../src/data/cases.ts';
 import sources from '../../src/clinical/content-sources.json' with { type: 'json' };
 
 test('every material revision retains its old definition and changes only the registered fields', () => {
-  const changed = CLINICAL_CASES.filter((item) => item.caseVersion !== '1.1.0');
+  const changed = PRE_REVIEW_CASES.filter((item) => item.caseVersion !== '1.1.0');
   assert.equal(changed.length, 25);
-  for (const current of CLINICAL_CASES) {
+  for (const current of PRE_REVIEW_CASES) {
     const previous = CONTENT_BASE_CASES.find((item) => item.caseId === current.caseId)!;
     const { caseVersion: _version, dialogueHistory: _history, dialogueHistoryScopes: _scopes,
       investigations: _investigations, references: _refs, evidenceMappings: _mappings,
@@ -92,7 +92,7 @@ test('72 case reviews, 407 history drafts and 30 results remain gated with exact
 
 test('current and old learner versions expose neither draft values nor hidden truth', () => {
   const safe = buildLearnerCaseSemanticPayload();
-  assert.equal(safe.historicalCases.length, 25);
+  assert.equal(safe.historicalCases.length, 100);
   for (const current of safe.cases) {
     const old = getPatientCaseVersion(current.caseId, '1.1.0');
     assert.ok(old);

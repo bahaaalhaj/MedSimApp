@@ -64,6 +64,9 @@ jobs:
       - name: Validate complete Vercel configuration
         run: npm run verify:vercel
 
+      - name: Verify actual protected image function packaging
+        run: node scripts/verify/image-packaging.ts
+
       - name: TypeScript validation
         run: node node_modules/typescript/bin/tsc -b
 

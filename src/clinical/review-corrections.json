@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "1.0.0",
+  "baselineCommit": "e88cfcc",
+  "workbookSha256": "aed3e58b9b8f7e5ae842879c852be9fcf9ba9c2498ea8565c4615b7925f2b011",
+  "clinicalApprovalGranted": false,
+  "investigations": {
+    "ent-004": {
+      "ct-head": {
+        "role": "conditional",
+        "availability": "conditional",
+        "reason": "Not routine for a typical BPPV presentation. Imaging requires additional atypical signs or another specific clinical indication.",
+        "prerequisite": "Additional signs inconsistent with BPPV, assessed by the appropriate clinician."
+      }
+    },
+    "oph-001": {
+      "cbc": {
+        "role": "conditional",
+        "availability": "conditional",
+        "reason": "A CBC does not diagnose glaucoma. Require a separate case-specific clinical indication.",
+        "prerequisite": "A documented independent indication, not confirmation of glaucoma."
+      }
+    },
+    "allergy-001": {
+      "cbc": {
+        "role": "conditional",
+        "availability": "conditional",
+        "reason": "Routine laboratory screening is usually unnecessary for typical seasonal allergic rhinitis.",
+        "prerequisite": "A specific concern from history/examination, such as suspected chronic infection or another differential."
+      }
+    },
+    "ent-010": {
+      "mri-brain": {
+        "role": "conditional",
+        "availability": "conditional",
+        "reason": "IAC/brain MRI may be a specialist investigation; it must not replace audiometry or delay immediate assessment of recent sudden hearing loss.",
+        "prerequisite": "ENT/audiovestibular indication; refer within 24 hours for the modeled recent sudden unexplained loss."
+      }
+    },
+    "peds-002": {
+      "peak-flow": {
+        "structuredResult": {
+          "kind": "report",
+          "report": "Peak flow is 60% of personal best. This value alone does not classify the attack. The recorded age-7 observations (SpO2 91%, pulse 132/min, respiratory rate 32/min) include acute-severe features under BTS/SIGN criteria and require immediate hospital assessment. Do not describe the overall attack as moderate solely from peak flow.",
+          "abnormality": "indeterminate"
+        }
+      }
+    },
+    "ortho-008": {
+      "xr-extrem": {
+        "structuredResult": {
+          "kind": "report",
+          "report": "No fracture is identified. Lateral soft-tissue swelling is described. Ottawa ankle/foot rules are clinical pre-imaging decision rules, not an imaging result. The radiograph does not establish the ligament injury grade.",
+          "abnormality": "indeterminate"
+        }
+      }
+    },
+    "card-003": {
+      "troponin": {
+        "structuredResult": {
+          "kind": "report",
+          "report": "High-sensitivity troponin: 12 ng/L. The assay-specific reference limit and serial measurements are not supplied. Chronic elevation cannot be established from this single value.",
+          "abnormality": "indeterminate"
+        }
+      },
+      "bnp": {
+        "name": "NT-proBNP (legacy catalogue ID: bnp)"
+      }
+    },
+    "endo-004": {
+      "us-pelvis": {
+        "structuredResult": {
+          "kind": "report",
+          "report": "The legacy scan describes multiple follicles in both ovaries, stating more than 12 follicles per ovary. The exact count, follicle sizes, ovarian volume and equipment/protocol are not supplied. This report alone does not establish contemporary polycystic ovarian morphology criteria; use the full diagnostic context.",
+          "abnormality": "indeterminate"
+        }
+      }
+    },
+    "uro-006": {
+      "us-pelvis": {
+        "name": "Scrotal Doppler ultrasound (legacy ID: us-pelvis)"
+      }
+    },
+    "rheum-005": {
+      "mri-lspine": {
+        "name": "Inflammatory back-pain MRI including sacroiliac joints (legacy ID: mri-lspine)"
+      }
+    }
+  },
+  "management": {
+    "peds-002": {
+      "nonPharmacologicalReplacement": "Explain and arrange the immediate or expedited assessment pathway. Self-care advice does not replace escalation.",
+      "summary": "Current observations include acute-severe asthma features in a child over 5. Arrange immediate hospital assessment and the applicable acute paediatric asthma pathway. Do not delay escalation for routine investigations or grade severity from peak flow alone. Exact prescribing remains outside this workbook review."
+    },
+    "obgyn-002": {
+      "nonPharmacologicalReplacement": "Explain and arrange the immediate or expedited assessment pathway. Self-care advice does not replace escalation.",
+      "summary": "Severe pelvic pain with tachycardia and low blood pressure in a possible early pregnancy requires direct emergency assessment for ectopic pregnancy and haemodynamic compromise. Do not delay transfer for routine outpatient investigation or serial testing. Further diagnosis and treatment belong to the emergency gynaecology pathway."
+    },
+    "uro-006": {
+      "nonPharmacologicalReplacement": "Explain and arrange the immediate or expedited assessment pathway. Self-care advice does not replace escalation.",
+      "summary": "Suspected testicular torsion is a time-critical surgical emergency. Arrange immediate surgical/urology assessment. Doppler, if used in an appropriate pathway, must not delay definitive assessment or be used alone to exclude torsion. No routine outpatient observation plan applies to this presentation."
+    },
+    "heme-001": {
+      "nonPharmacologicalReplacement": "Explain and arrange the immediate or expedited assessment pathway. Self-care advice does not replace escalation.",
+      "summary": "Marked thrombocytopenia with mucosal bleeding requires prompt specialist assessment of bleeding severity, count units, trend, and whether ITP is newly diagnosed. ASH 2019 recommendation 2a conditionally suggests hospital admission for newly diagnosed adults below 20 ×10^9/L even with minor mucocutaneous bleeding. The legacy value 18,000 lacks an explicit unit, which must be reconciled. Do not infer safe routine outpatient care from otherwise stable observations."
+    },
+    "ent-010": {
+      "nonPharmacologicalReplacement": "Explain and arrange the immediate or expedited assessment pathway. Self-care advice does not replace escalation.",
+      "summary": "Recent sudden unexplained hearing loss requires immediate ENT/emergency referral to be seen within 24 hours under NICE NG98 1.1.2. Assess external/middle-ear causes and neurological red flags. Audiometry and any indicated imaging must not delay referral."
+    }
+  },
+  "severity": {
+    "uro-006": "critical",
+    "heme-001": "urgent"
+  },
+  "references": {
+    "AAO-BPPV": {
+      "publicationYear": 2017,
+      "version": "2017 guideline update; distinguish later performance measures from the guideline publication year"
+    },
+    "ASCRS-FISSURE": {
+      "publicationYear": 2023,
+      "version": "Diseases of the Colon & Rectum 66(2):190–199; online publication 2022",
+      "doi": "10.1097/DCR.0000000000002664"
+    },
+    "BESS-SHOULDER": {
+      "publicationYear": 2025,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12018368/",
+      "doi": "10.1177/17585732251335955",
+      "version": "2025 BESS pathway; bibliography verified; full clinical applicability still requires review"
+    },
+    "NPH-GUIDELINE": {
+      "publicationYear": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905302/",
+      "doi": "10.2176/nmc.st.2020-0292",
+      "pubmedId": "33455998",
+      "version": "Third edition, 2021; Japanese guideline. Record UK applicability separately."
+    },
+    "NICE-CG146": {
+      "publicationYear": 2012,
+      "version": "Last updated 2017; replaced by NG259 in 2026",
+      "verificationStatus": "superseded",
+      "supersededBy": "CF-NICE-NG259"
+    },
+    "NICE-NG81": {
+      "publicationYear": 2017,
+      "version": "Original publication 2017; current recommendations include subsequent updates"
+    },
+    "NICE-NG239": {
+      "publicationYear": 2024,
+      "version": "Original publication 2024; verify subsequent updates separately"
+    },
+    "CF-ASH-ITP": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6963252/",
+      "verificationStatus": "source-verified",
+      "version": "2019 guideline; full text accessed via PMC. Retained diagnostic/care recommendations; 2026 therapy updates are separate."
+    }
+  },
+  "reviewQueue": {
+    "ent-010": "Review urgent audiometry and ensure it never delays the immediate referral pathway. Workbook correction: Recent sudden unexplained hearing loss requires immediate ENT/emergency referral to be seen within 24 hours under NICE NG98 1.1.2. Assess external/middle-ear causes and neurological red flags. Audiometry and any indicated imaging must not delay referral. [CL-04] Make the within-24-hour referral explicit; specialist MRI must not delay it.",
+    "heme-001": "Verify the complete diagnostic source and the drafted blood film; obtain adult haematology sign-off before publication. No new therapy is introduced. Workbook correction: Marked thrombocytopenia with mucosal bleeding requires prompt specialist assessment of bleeding severity, count units, trend, and whether ITP is newly diagnosed. ASH 2019 recommendation 2a conditionally suggests hospital admission for newly diagnosed adults below 20 ×10^9/L even with minor mucocutaneous bleeding. The legacy value 18,000 lacks an explicit unit, which must be reconciled. Do not infer safe routine outpatient care from otherwise stable observations. [CL-14] Apply the qualified summary and urgent triage. Verify count units and diagnosis status before an admission rule. [REF-02] Use the accessible route and exact adult sections. Source access is not clinical approval.",
+    "neph-008": "Verify the date, units and provenance of the existing 0.9 baseline before staging AKI. Do not author a second baseline or assume chronicity from an undated value. [CL-15] Correct queue. Verify baseline date/units rather than creating another value.",
+    "obgyn-002": "Review instability and early-pregnancy assessment first. Do not create a reassuring isolated hCG result or delay urgent care for serial tests. Workbook correction: Severe pelvic pain with tachycardia and low blood pressure in a possible early pregnancy requires direct emergency assessment for ectopic pregnancy and haemodynamic compromise. Do not delay transfer for routine outpatient investigation or serial testing. Further diagnosis and treatment belong to the emergency gynaecology pathway. [CL-13] Apply the emergency pathway summary; do not delay escalation for routine tests.",
+    "oph-001": "Review the two proposed reports together with corneal thickness, angle and optic-nerve findings; do not diagnose from IOP alone. CBC is now conditional in this workbook. Review tonometry, fields, optic nerve, angle and corneal thickness together before activating new diagnostic claims. [CL-02] Apply conditional CBC and remove the identified unsupported links. Keep new eye-test drafts gated.",
+    "peds-002": "An appropriate current UK acute paediatric asthma pathway is still needed before authoring further acute test values. Existing escalation remains unchanged. Workbook correction: Current observations include acute-severe asthma features in a child over 5. Arrange immediate hospital assessment and the applicable acute paediatric asthma pathway. Do not delay escalation for routine investigations or grade severity from peak flow alone. Exact prescribing remains outside this workbook review. [CL-05] Preserve values, correct the narrative and escalation. Review project triage mapping; do not label life-threatening solely from these values.",
+    "pulm-002": "Review technical quality and longitudinal severity; do not apply guessed ABG units or predicted lung volumes. The GOLD 2 label cannot be verified from absolute FEV1 or FEV1/FVC alone; obtain a justified percent-predicted value or qualify the airflow grade. [CL-16] Keep numeric draft; obtain a justified percent-predicted value or qualify the grade during clinical review.",
+    "uro-006": "Doppler must not delay surgical assessment or falsely exclude torsion. Reconcile the approximate yesterday/12-hour wording without changing the urgent pathway. Workbook correction: Suspected testicular torsion is a time-critical surgical emergency. Arrange immediate surgical/urology assessment. Doppler, if used in an appropriate pathway, must not delay definitive assessment or be used alone to exclude torsion. No routine outpatient observation plan applies to this presentation. [CL-11] Apply corrected triage/display wording; reconcile adult age-19 applicability and a dedicated scrotal-Doppler ID without delaying surgery.",
+    "ent-004": "UK applicability of the international pathway and the unmodeled positional findings require clinical review; do not reintroduce an Examination tab. [CL-01] Apply conditional selection and test that typical BPPV does not imply routine imaging.",
+    "allergy-001": "Review the proposed grass-specific IgE and social context; keep total IgE alone outside this selection. [CL-03] Apply case-specific conditional laboratory selection.",
+    "ortho-008": "Record the actual bony tenderness and four-step assessment under clinical review before changing imaging eligibility. [CL-06] Keep clinical decision rules separate from the radiograph report.",
+    "card-003": "Reconcile the case-specific assay label and review renal/thyroid/urine context without inventing missing values. [CL-07] Use the corrected limited report; do not guess the assay threshold. [CL-10] Apply case-specific assay naming; version any master-catalogue migration and preserve old snapshots.",
+    "endo-004": "Review OGTT preparation, androgen testing and the old follicle-count report; personal reproductive choices remain separate synthetic facts. [CL-08] Keep the historical observation but qualify its diagnostic sufficiency.",
+    "gi-004": "Review gluten exposure, paired serology, local tTG interpretation and conditional EMA together. Do not infer the CBC unit or automatically score these additions. [CL-09] Remove the identified unsupported exclusion links; audit the shared automatic-link generator.",
+    "rheum-005": "Review a dedicated sacroiliac/inflammatory-back-pain protocol and catalogue correction without copying a generic normal HLA-B27 result. [CL-12] Add the appropriate inflammatory-back-pain protocol/ID with backward compatibility."
+  },
+  "evidence": [
+    {
+      "correctionId": "CL-01",
+      "caseId": "ent-004",
+      "priority": "high",
+      "requiredAction": "Apply conditional selection and test that typical BPPV does not imply routine imaging.",
+      "source": "https://www.entnet.org/resource/aao32-2026/",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-02",
+      "caseId": "oph-001",
+      "priority": "high",
+      "requiredAction": "Apply conditional CBC and remove the identified unsupported links. Keep new eye-test drafts gated.",
+      "source": "https://www.nice.org.uk/guidance/ng81/chapter/recommendations",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-03",
+      "caseId": "allergy-001",
+      "priority": "medium",
+      "requiredAction": "Apply case-specific conditional laboratory selection.",
+      "source": "https://www.bsaci.org/wp-content/uploads/2020/01/Scadding_et_al-2017-Clinical_amp_Experimental_Allergy.pdf",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-04",
+      "caseId": "ent-010",
+      "priority": "high",
+      "requiredAction": "Make the within-24-hour referral explicit; specialist MRI must not delay it.",
+      "source": "https://www.nice.org.uk/guidance/ng98/chapter/recommendations",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-05",
+      "caseId": "peds-002",
+      "priority": "critical",
+      "requiredAction": "Preserve values, correct the narrative and escalation. Review project triage mapping; do not label life-threatening solely from these values.",
+      "source": "https://www.brit-thoracic.org.uk/document-library/guidelines/asthma/btssign-asthma-guideline-quick-reference-guide-2019/",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-06",
+      "caseId": "ortho-008",
+      "priority": "medium",
+      "requiredAction": "Keep clinical decision rules separate from the radiograph report.",
+      "source": "https://www.nice.org.uk/guidance/ng38/chapter/Recommendations",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-07",
+      "caseId": "card-003",
+      "priority": "high",
+      "requiredAction": "Use the corrected limited report; do not guess the assay threshold.",
+      "source": "https://www.nice.org.uk/guidance/cg95/chapter/recommendations",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-08",
+      "caseId": "endo-004",
+      "priority": "medium",
+      "requiredAction": "Keep the historical observation but qualify its diagnostic sufficiency.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505534/",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-09",
+      "caseId": "gi-004",
+      "priority": "high",
+      "requiredAction": "Remove the identified unsupported exclusion links; audit the shared automatic-link generator.",
+      "source": "Workbook evidence; no case-specific source supports the exclusion",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-10",
+      "caseId": "card-003",
+      "priority": "medium",
+      "requiredAction": "Apply case-specific assay naming; version any master-catalogue migration and preserve old snapshots.",
+      "source": "https://www.nice.org.uk/guidance/cg187/chapter/recommendations",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-11",
+      "caseId": "uro-006",
+      "priority": "critical",
+      "requiredAction": "Apply corrected triage/display wording; reconcile adult age-19 applicability and a dedicated scrotal-Doppler ID without delaying surgery.",
+      "source": "https://www.rcseng.ac.uk/-/media/files/rcs/standards-and-research/commissioning/management-of-paediatric-torsion.pdf",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-12",
+      "caseId": "rheum-005",
+      "priority": "medium",
+      "requiredAction": "Add the appropriate inflammatory-back-pain protocol/ID with backward compatibility.",
+      "source": "https://www.nice.org.uk/guidance/ng65/chapter/recommendations",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-13",
+      "caseId": "obgyn-002",
+      "priority": "critical",
+      "requiredAction": "Apply the emergency pathway summary; do not delay escalation for routine tests.",
+      "source": "https://www.nice.org.uk/guidance/qs69/chapter/Quality-statement-1-Timely-referral-to-early-pregnancy-assessment-services",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-14",
+      "caseId": "heme-001",
+      "priority": "high",
+      "requiredAction": "Apply the qualified summary and urgent triage. Verify count units and diagnosis status before an admission rule.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6963252/",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-15",
+      "caseId": "neph-008",
+      "priority": "medium",
+      "requiredAction": "Correct queue. Verify baseline date/units rather than creating another value.",
+      "source": "Investigations row 211",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "correctionId": "CL-16",
+      "caseId": "pulm-002",
+      "priority": "medium",
+      "requiredAction": "Keep numeric draft; obtain a justified percent-predicted value or qualify the grade during clinical review.",
+      "source": "https://www.nice.org.uk/guidance/NG115/chapter/recommendations",
+      "clinicalApprovalGranted": false
+    }
+  ]
+}

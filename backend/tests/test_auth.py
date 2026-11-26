@@ -164,10 +164,15 @@ class AuthenticationTests(unittest.TestCase):
 
     def test_one_user_cannot_read_another_users_encounter(self) -> None:
         self.assertEqual(self.register("one@example.com", "One Doctor").status_code, 201)
+        case = server._INVESTIGATION_CASES['im-003']
+        created_attempt = self.client.post('/api/attempts', headers=self.write_headers, json={'caseId': case['caseId'], 'caseVersion': case['caseVersion']})
+        self.assertEqual(created_attempt.status_code, 201)
+        attempt_id = created_attempt.json()['attemptId']
+        server._INVESTIGATION_ATTEMPTS[attempt_id]['evaluationResult'] = {'global_rating': 'good'}
         payload = {
-            "caseId": "im-001", "caseName": "Synthetic Patient", "caseAge": 35,
+            "caseId": "im-003", "caseName": "Synthetic Patient", "caseAge": 35,
             "caseGender": "F", "diagnosisLabel": "Training diagnosis", "verdict": "good",
-            "evaluation": {"global_rating": "good"}, "patientSnapshot": {"arrivedAt": 1000},
+            "evaluation": {"global_rating": "good"}, "patientSnapshot": {"arrivedAt": 1000, "investigationAttemptId": attempt_id},
         }
         created = self.client.post("/api/progress/encounters", headers=self.write_headers, json=payload)
         self.assertEqual(created.status_code, 201, created.text)

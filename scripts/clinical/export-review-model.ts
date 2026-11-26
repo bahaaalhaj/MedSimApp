@@ -13,16 +13,19 @@ import type { CaseRubric, PatientCase, RubricCriterion } from '../../src/game/ty
 import type { ClinicalCase } from '../../src/clinical/types.ts';
 import { semanticSha256, stableStringify } from './generation-metadata.ts';
 import { buildContentReviewRows } from './content-review-model.ts';
+import { buildImageReviewSheets } from './image-review-model.ts';
+import { correctedSeverity, REVIEW_CORRECTIONS } from '../../src/clinical/review-corrections.ts';
+import historyDrafts from '../../src/clinical/history-drafts.json' with { type: 'json' };
 
 export { stableStringify } from './generation-metadata.ts';
 
 export const EXPORT_SCRIPT_VERSION = '1.0.0';
 
 export const SHEET_COLUMNS = {
-  Case_Index: ['export_case_key','case_id','canonical_case_id','legacy_case_id','case_version','schema_version','case_system','migration_status','review_status','publication_eligibility','specialty_id','specialty_name','case_title','patient_name','age','gender','difficulty','target_learner_level','severity','chief_complaint','arrival_blurb','correct_diagnosis_id','correct_diagnosis_name','number_of_diagnosis_options','number_of_history_items','number_of_investigations','number_of_medications','number_of_rubric_criteria','number_of_references','variant_policy_present','source_file','source_export_name','record_hash'],
+  Case_Index: ['export_case_key','case_id','canonical_case_id','legacy_case_id','case_version','schema_version','case_system','migration_status','review_status','publication_eligibility','specialty_id','specialty_name','case_title','patient_name','age','gender','difficulty','target_learner_level','severity','chief_complaint','arrival_blurb','correct_diagnosis_id','correct_diagnosis_name','number_of_diagnosis_options','number_of_history_items','number_of_investigations','number_of_medications','number_of_rubric_criteria','number_of_references','variant_policy_present','source_file','source_export_name','record_hash','publication_basis','clinical_approval_granted','workbook_review_state','clinical_urgency_note'],
   Patient_Profile: ['export_case_key','case_id','case_version','patient_name','age','gender','occupation','social_context','chief_complaint','symptom_onset','symptom_duration','symptom_character','associated_symptoms','negative_symptoms','past_medical_history','past_surgical_history','medications','allergies','family_history','social_history','smoking_history','alcohol_history','pregnancy_context','other_profile_information','source_file'],
   Vital_Signs: ['export_case_key','case_id','case_version','stage','heart_rate','heart_rate_unit','blood_pressure','systolic_bp','diastolic_bp','blood_pressure_unit','respiratory_rate','respiratory_rate_unit','spo2','spo2_unit','temperature','temperature_unit','weight','weight_unit','height','height_unit','bmi','consciousness','pain_score','other_vitals','source_file'],
-  History_Questions: ['export_case_key','case_id','case_version','history_item_id','category','question','patient_answer','relevant_flag','essential_flag','information_release_condition','learning_objective_ids','rubric_criterion_ids','reference_ids','source_file'],
+  History_Questions: ['export_case_key','case_id','case_version','history_item_id','category','question','patient_answer','relevant_flag','essential_flag','information_release_condition','learning_objective_ids','rubric_criterion_ids','reference_ids','source_file','record_review_status','record_provenance','scoreable','predefined','prior_reviewer_name','prior_reviewer_id','prior_reviewed_at','prior_review_evidence','workbook_note'],
   Physical_Examination: ['export_case_key','case_id','case_version','examination_id','system','examination_name','finding','normal_or_abnormal','essential_flag','learning_objective_ids','rubric_criterion_ids','reference_ids','source_file'],
   Investigations: ['export_case_key','case_id','case_version','test_id','test_name','test_category','reason_for_test','result','unit','reference_range','abnormal_flag','essential_or_optional','appropriateness_classification','result_source','result_is_case_specific','result_is_default','result_is_unavailable','imaging_present','imaging_id','imaging_url','imaging_source','imaging_license','image_is_patient_specific','interpretation','learning_objective_ids','rubric_criterion_ids','reference_ids','source_file'],
   Investigation_Catalogue: ['export_case_key','case_id','case_version','investigation_id','name','category','role','availability','reason','turnaround_seconds','prerequisite','verification_status','scoreable'],
@@ -43,9 +46,9 @@ export const SHEET_COLUMNS = {
   Differential_Diagnoses: ['export_case_key','case_id','case_version','diagnosis_option_id','diagnosis_name','display_order_if_fixed','is_correct','supporting_findings','findings_against','differential_rationale','same_diagnostic_level_flag','reference_ids','source_file'],
   Management: ['export_case_key','case_id','case_version','management_action_id','management_category','action_name','acceptable_flag','critical_flag','contraindicated_flag','timing','indication','monitoring','referral_requirement','escalation_requirement','safety_netting','acceptable_alternatives','learning_objective_ids','rubric_criterion_ids','reference_ids','source_file'],
   Medications: ['export_case_key','case_id','case_version','medication_id','generic_name','brand_name_if_present','indication_in_case','expected_status','dose','dose_min','dose_max','dose_unit','route','frequency','duration','acceptable_alternatives','contraindications','allergy_considerations','renal_adjustment','hepatic_adjustment','pregnancy_considerations','age_restrictions','monitoring','case_specific_expectation','review_sufficiency','reference_ids','source_file'],
-  Rubric_Criteria: ['export_case_key','case_id','case_version','rubric_version','criterion_id','domain','description','observable_evidence','weight','maximum_points','critical_flag','critical_failure_consequence','learning_objective_ids','reference_ids','rubric_origin','source_file'],
+  Rubric_Criteria: ['export_case_key','case_id','case_version','rubric_version','criterion_id','domain','description','observable_evidence','weight','maximum_points','critical_flag','critical_failure_consequence','learning_objective_ids','reference_ids','rubric_origin','source_file','current_effective_weight','current_effective_maximum','assessment_policy_note'],
   Learning_Objectives: ['export_case_key','case_id','case_version','learning_objective_id','objective','measurable_flag','mapped_rubric_criterion_ids','reference_ids','source_file'],
-  References: ['reference_id','organization','title','publication_year','version','region','source_type','url','doi','pubmed_id','section','recommendation_id','page','accessed_at','verification_status','superseded_by','notes','cases_using_reference','number_of_cases_using_reference','source_file'],
+  References: ['reference_id','organization','title','publication_year','version','region','source_type','url','doi','pubmed_id','section','recommendation_id','page','accessed_at','verification_status','superseded_by','notes','cases_using_reference','number_of_cases_using_reference','source_file','workbook_reference_review','workbook_review_date'],
   Case_Reference_Matrix: ['export_case_key','case_id','case_version','specialty_id','case_topic','reference_id','reference_role','rubric_criterion_ids','management_action_ids','medication_ids','investigation_ids','verification_status','review_status'],
   Review_Records: ['export_case_key','case_id','case_version','review_status','reviewer_id','reviewer_role','reviewer_specialty','institution','review_date','next_review_due','approval_statement','diagnosis_review','history_review','examination_review','investigation_review','differential_review','management_review','medication_review','safety_review','reference_review','learner_level_review','rubric_review','unresolved_comments','unresolved_critical_comments','review_evidence_present','source_file'],
   Legacy_Migration: ['legacy_case_id','canonical_case_id','canonical_version','migration_status','legacy_review_status','canonical_review_status','historical_compatibility_preserved','migration_notes','legacy_source_file','canonical_source_file'],
@@ -53,6 +56,13 @@ export const SHEET_COLUMNS = {
   Content_Changes: ['case_id','changed_field','previous_state','new_content','provenance','reference_ids','source_section','review_status','runtime_eligibility','previous_case_version','current_case_version','proposed_case_version','scoreable'],
   Content_Source_Map: ['case_id','changed_field','reference_id','source_section','supported_content','organization','title','version','url','accessed_at','source_status','applicability'],
   Content_Review_Queue: ['case_id','current_case_version','proposed_case_version','history_drafts','investigation_drafts','pathway_comparison','reference_ids','source_section','required_action','runtime_eligibility','reviewer_id','reviewer_name','reviewed_at','review_status'],
+  Codex_Handoff: ['field', 'value'],
+  Review_Corrections: ['case_or_reference_id', 'field', 'canonical_content', 'clinical_approval_granted'],
+  Image_Workflow: ['field', 'value'],
+  Image_Assets: ['asset_id', 'sha256', 'bytes', 'width', 'height', 'source_scope', 'review_status', 'owner_reported_approval', 'reviewer_name', 'reviewer_credentials', 'clinical_release_decision', 'technical_check', 'clinical_limit'],
+  Image_Requests: ['case_id', 'source_case_version', 'current_case_version', 'investigation_id', 'legacy_investigation_id', 'asset_id', 'image_sha256', 'original_report', 'current_report_sha256', 'report_state', 'reason', 'release_state', 'report_changed_since_handoff'],
+  Image_Case_Coverage: ['case_id', 'patient_name', 'current_mapped_images', 'inactive_draft_images', 'unavailable_records', 'coverage_note'],
+  Image_Gallery: ['asset_id', 'private_original', 'sha256', 'disclosure', 'review_state'],
 } as const;
 
 export type SheetName = keyof typeof SHEET_COLUMNS;
@@ -217,14 +227,14 @@ function investigationRows(rep: Representation): Row[] {
     const modeledInterpretation = canonicalImaging.get(test.id)?.interpretation;
     return {
       export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion,
-      test_id: test.id, test_name: test.name, test_category: test.category,
+      test_id: test.id, test_name: canonicalResult?.name ?? test.name, test_category: test.category,
       reason_for_test: canonicalResult?.reason ?? null, result: result?.result ?? null,
       unit: canonicalResult?.units ?? null, reference_range: canonicalResult?.referenceRange ?? null,
       abnormal_flag: result ? Boolean(result.abnormal) : null,
-      essential_or_optional: canonicalResult?.classification === 'essential' ? 'essential' : canonicalResult ? 'optional' : null,
+      essential_or_optional: canonicalResult?.role ?? null,
       appropriateness_classification: canonicalResult?.classification ?? null,
       result_source: result ? (rep.caseSystem === 'canonical' ? 'canonical-case-specific' : 'legacy-case-specific') : 'UNAVAILABLE / NOT MODELED',
-      result_is_case_specific: Boolean(result), result_is_default: false, result_is_unavailable: !result,
+      result_is_case_specific: Boolean(result?.result?.trim()), result_is_default: false, result_is_unavailable: !result?.result?.trim(),
       imaging_present: false, imaging_id: null, imaging_url: null, imaging_source: null,
       imaging_license: null, image_is_patient_specific: null,
       interpretation: modeledInterpretation ?? canonicalResult?.postSubmissionExplanation ?? null,
@@ -285,6 +295,15 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
   sheets.Content_Changes = content.changes;
   sheets.Content_Source_Map = content.sourceMap;
   sheets.Content_Review_Queue = content.queue;
+  Object.assign(sheets, buildImageReviewSheets());
+  sheets.Codex_Handoff = [
+    { field: 'baseline', value: REVIEW_CORRECTIONS.baselineCommit },
+    { field: 'source_workbook_sha256', value: REVIEW_CORRECTIONS.workbookSha256 },
+    { field: 'governance', value: 'Canonical-source implementation of the supplied corrections. Source checking and formative assignment are separate from qualified clinical approval. All 407 history and 30 result drafts remain gated.' },
+    { field: 'policy', value: 'New attempts: examination excluded, maximum 85; image assistance 0.5 points per investigation, capped at 3. Historical policies and frozen results retained.' },
+  ];
+  sheets.Review_Corrections = Object.entries(REVIEW_CORRECTIONS).filter(([key]) => ['investigations','management','severity','references','reviewQueue'].includes(key)).flatMap(([field, records]) => Object.entries(records as Record<string, unknown>).map(([id, value]) => ({ case_or_reference_id: id, field, canonical_content: j(value), clinical_approval_granted: false })));
+
   const issues: Array<Record<string, unknown>> = [];
   const addIssue = (issue: Omit<Row, 'issue_id'>) => {
     const issueId = `ISS-${sha256(issue).slice(0, 16).toUpperCase()}`;
@@ -338,17 +357,17 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
       specialty_name: CLINIC_LABELS[rep.specialtyId], case_title: c?.title ?? null,
       patient_name: c?.patientProfile.displayName ?? rep.legacy.name, age: c?.patientProfile.age ?? rep.legacy.age,
       gender: c?.patientProfile.gender ?? rep.legacy.gender, difficulty: c?.difficulty ?? 'intermediate',
-      target_learner_level: c?.targetLearnerLevel ?? 'undergraduate-clinical-years', severity: rep.legacy.severity,
+      target_learner_level: c?.targetLearnerLevel ?? 'undergraduate-clinical-years', severity: c ? correctedSeverity(c.caseId, rep.legacy.severity) : rep.legacy.severity,
       chief_complaint: c?.presentingComplaint.publicSummary ?? rep.legacy.chiefComplaint,
       arrival_blurb: c?.presentingComplaint.fullClinicalDescription ?? rep.legacy.arrivalBlurb,
       correct_diagnosis_id: correctId, correct_diagnosis_name: c?.correctDiagnosis.label ?? diagnosisName(correctId),
       number_of_diagnosis_options: diagnosisOptions.length,
-      number_of_history_items: c?.history.length ?? rep.legacy.anamnesis.length,
+      number_of_history_items: c ? c.history.length + historyDrafts.additions.filter((row) => row.caseId === c.caseId).length + (c.dialogueHistory?.length ?? 0) : rep.legacy.anamnesis.length,
       number_of_investigations: c?.investigations.length ?? rep.legacy.testResults.length,
       number_of_medications: meds.filter((row) => row.medication_id !== null).length,
       number_of_rubric_criteria: rubricRows.length, number_of_references: refs.length,
       variant_policy_present: Boolean(c?.variantPolicy), source_file: rep.sourceFile,
-      source_export_name: rep.sourceExportName, record_hash: rawRecordHash,
+      source_export_name: rep.sourceExportName, record_hash: rawRecordHash, publication_basis: c?.approvalBasis ?? 'legacy-unreviewed', clinical_approval_granted: c?.reviewStatus === 'approved-formative', workbook_review_state: 'AI-assisted source review; qualified clinical review remains required', clinical_urgency_note: c && REVIEW_CORRECTIONS.management[c.caseId as keyof typeof REVIEW_CORRECTIONS.management]?.summary || null,
     });
 
     sheets.Patient_Profile.push({
@@ -365,10 +384,10 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
     const vitals = c?.vitalSigns ?? rep.legacy.vitals;
     sheets.Vital_Signs.push({
       export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion, stage: 'initial',
-      heart_rate: vitals.hr, heart_rate_unit: null, blood_pressure: vitals.bp, systolic_bp: systolic,
-      diastolic_bp: diastolic, blood_pressure_unit: null, respiratory_rate: vitals.rr,
-      respiratory_rate_unit: null, spo2: vitals.spo2, spo2_unit: null, temperature: vitals.temp,
-      temperature_unit: null, weight: null, weight_unit: null, height: null, height_unit: null, bmi: null,
+      heart_rate: vitals.hr, heart_rate_unit: 'beats/min', blood_pressure: vitals.bp, systolic_bp: systolic,
+      diastolic_bp: diastolic, blood_pressure_unit: 'mmHg', respiratory_rate: vitals.rr,
+      respiratory_rate_unit: 'breaths/min', spo2: vitals.spo2, spo2_unit: '%', temperature: vitals.temp,
+      temperature_unit: '\u00b0C', weight: null, weight_unit: null, height: null, height_unit: null, bmi: null,
       consciousness: null, pain_score: null, other_vitals: null, source_file: rep.sourceFile,
     });
     const histories = c?.history.map((item) => ({ id: item.itemId, question: item.question, answer: item.answer, relevant: null }))
@@ -377,8 +396,24 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
       export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion,
       history_item_id: item.id, category: null, question: item.question, patient_answer: item.answer,
       relevant_flag: item.relevant, essential_flag: null, information_release_condition: null,
-      learning_objective_ids: j([]), rubric_criterion_ids: j([]), reference_ids: j([]), source_file: rep.sourceFile,
+      learning_objective_ids: j([]), rubric_criterion_ids: j([]), reference_ids: j([]), source_file: rep.sourceFile, record_review_status: 'existing-authored-formative', record_provenance: 'existing-case-history', scoreable: true, predefined: true, prior_reviewer_name: null, prior_reviewer_id: null, prior_reviewed_at: null, prior_review_evidence: null, workbook_note: 'Original authored history; no new qualified approval asserted.',
     }));
+    if (c) {
+      const additions = historyDrafts.additions.filter((row) => row.caseId === c.caseId).map((row) => ({
+        id: row.id, question: row.question, answer: row.answer, relevant: row.relevant, reviewStatus: row.reviewStatus,
+        provenance: row.origin, reviewerName: row.reviewerName, reviewerId: row.reviewerId, reviewedAt: row.reviewedAt, evidence: row.reviewEvidence, source: 'src/clinical/history-drafts.json',
+      }));
+      const focused = (c.dialogueHistory ?? []).map((row) => ({ id: row.id, question: row.question, answer: row.answer, relevant: false,
+        reviewStatus: row.reviewStatus, provenance: row.provenance, reviewerName: null, reviewerId: null, reviewedAt: null, evidence: null, source: 'src/clinical/content-revisions.json' }));
+      for (const row of [...additions, ...focused]) sheets.History_Questions.push({
+        export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion, history_item_id: row.id,
+        category: null, question: row.question, patient_answer: row.answer, relevant_flag: row.relevant, essential_flag: false,
+        information_release_condition: 'Case-local patient dialogue; not a predefined question or grading addition.', learning_objective_ids: j([]), rubric_criterion_ids: j([]), reference_ids: j([]), source_file: row.source,
+        record_review_status: row.reviewStatus, record_provenance: row.provenance, scoreable: false, predefined: false,
+        prior_reviewer_name: row.reviewerName, prior_reviewer_id: row.reviewerId, prior_reviewed_at: row.reviewedAt,
+        prior_review_evidence: typeof row.evidence === 'string' ? row.evidence : row.evidence ? j(row.evidence) : null, workbook_note: 'Preserved original provenance; no new approval granted.',
+      });
+    }
     c?.physicalExamination.forEach((finding) => sheets.Physical_Examination.push({
       export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion,
       examination_id: finding.findingId, system: null, examination_name: null, finding: finding.description,
@@ -431,7 +466,7 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
     });
     const review = c?.reviewRecord;
     const reviewers = review ? [...review.clinicalReviewers, ...(review.educationalReviewer ? [review.educationalReviewer] : []), ...(review.authoredBy ? [review.authoredBy] : [])] : [];
-    const reviewEvidence = Boolean(reviewers.length || review?.approvalStatement);
+    const reviewEvidence = Boolean(review?.clinicalReviewers.some((person) => person.reviewerId && person.reviewedAt));
     const checklist = review?.checklist;
     const reviewRow = {
       export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion, review_status: reviewStatus,
@@ -536,6 +571,12 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
     const bKey = String(b.export_case_key ?? b.legacy_case_id ?? b.reference_id ?? b.issue_id ?? '');
     return aKey.localeCompare(bKey) || stableStringify(a).localeCompare(stableStringify(b));
   });
+  for (const row of sheets.Rubric_Criteria) {
+    row.current_effective_weight = row.case_version !== 'legacy-1' ? row.domain === 'examination' ? 0 : row.weight : null;
+    row.current_effective_maximum = row.case_version !== 'legacy-1' ? 85 : null;
+    row.assessment_policy_note = row.case_version !== 'legacy-1' ? 'Current new-attempt scope excludes examination; original weights retained. Historical attempts retain their stored policy.' : 'Legacy rubric retained; no historical regrading.';
+  }
+  for (const row of sheets.References) { row.workbook_reference_review = 'Bibliographic/source review is not clinical approval. See source access and applicability notes.'; row.workbook_review_date = '2026-11-26'; }
   const legacyConceptIds = [...new Set(legacy.map(({ patientCase }) => patientCase.id))].sort();
   const statuses = new Map<string, number>();
   const specialtyStatuses = new Map<string, number>();

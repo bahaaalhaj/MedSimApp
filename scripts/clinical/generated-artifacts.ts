@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { CLINICAL_CASES, CONTENT_BASE_CASES, getServerPatientSource, toSafeCaseSummary } from '../../src/clinical/cases.ts';
+import { CLINICAL_CASES, HISTORICAL_CLINICAL_CASE_VERSIONS, getServerPatientSource, toSafeCaseSummary } from '../../src/clinical/cases.ts';
+import { correctedSeverity } from '../../src/clinical/review-corrections.ts';
+import { buildImageReleasePayload } from './image-review-model.ts';
 import { POLYCLINIC_CASES } from '../../src/data/polyclinicPatients.ts';
 import historyDrafts from '../../src/clinical/history-drafts.json' with { type: 'json' };
 import { investigationResultSchema } from '../../src/clinical/investigationResultValidation.ts';
@@ -27,6 +29,7 @@ export const GENERATED_PATHS = {
   curation: resolve(GENERATED_OUTPUT_DIR, 'curation-manifest.json'),
   investigations: resolve(GENERATED_OUTPUT_DIR, 'investigation-manifest.server.json'),
   localAi: resolve(GENERATED_OUTPUT_DIR, 'local-ai-manifest.server.json'),
+  imageReleases: resolve(GENERATED_OUTPUT_DIR, 'image-release-manifest.server.json'),
   referenceCsv: resolve(GENERATED_OUTPUT_DIR, 'case-reference-matrix.csv'),
   referenceMarkdown: resolve(GENERATED_OUTPUT_DIR, 'clinical-references.md'),
   metadata: resolve(GENERATED_OUTPUT_DIR, 'clinical-artifacts.manifest.json'),
@@ -34,7 +37,7 @@ export const GENERATED_PATHS = {
   reviewXlsx: resolve(GENERATED_OUTPUT_DIR, 'medsim-medical-cases-review.xlsx'),
 } as const;
 
-export type GeneratedTextArtifactKey = 'learnerCases' | 'curation' | 'investigations' | 'localAi' | 'referenceCsv' | 'referenceMarkdown';
+export type GeneratedTextArtifactKey = 'learnerCases' | 'curation' | 'investigations' | 'localAi' | 'imageReleases' | 'referenceCsv' | 'referenceMarkdown';
 
 export const CANONICAL_CLINICAL_CHECKSUM = semanticSha256(CLINICAL_CASES);
 
@@ -73,10 +76,9 @@ export function buildInvestigationSemanticPayload() {
       caseId: clinicalCase.caseId,
       caseVersion: clinicalCase.caseVersion,
       investigations: clinicalCase.investigations,
-      ...(clinicalCase.caseVersion !== '1.1.0' ? { previousVersions: { '1.1.0': {
-        caseId: clinicalCase.caseId, caseVersion: '1.1.0',
-        investigations: CONTENT_BASE_CASES.find((item) => item.caseId === clinicalCase.caseId)!.investigations,
-      } } } : {}),
+      previousVersions: Object.fromEntries(HISTORICAL_CLINICAL_CASE_VERSIONS.filter((item) => item.caseId === clinicalCase.caseId).map((item) => [item.caseVersion, {
+        caseId: item.caseId, caseVersion: item.caseVersion, investigations: item.investigations,
+      }])),
     })),
   };
 }
@@ -106,7 +108,7 @@ export function buildLearnerCaseSemanticPayload() {
         displayName: patient.name,
         age: patient.age,
         gender: patient.gender,
-        severity: patient.severity,
+        severity: correctedSeverity(patient.id, patient.severity),
         arrivalBlurb: patient.arrivalBlurb,
         publicComplaint: patient.chiefComplaint,
         vitalSigns: patient.vitals,
@@ -123,7 +125,15 @@ export function buildLearnerCaseSemanticPayload() {
     });
   return {
     schemaVersion: '1.0.0', intendedUse: 'learner-safe-browser-runtime', cases,
-    historicalCases: cases.filter((item) => item.caseVersion !== '1.1.0').map((item) => ({ ...item, caseVersion: '1.1.0' })),
+    historicalCases: [...new Map(HISTORICAL_CLINICAL_CASE_VERSIONS.map((item) => [`${item.caseId}@${item.caseVersion}`, item])).values()].map((item) => ({
+      ...cases.find((current) => current.caseId === item.caseId)!, ...toSafeCaseSummary(item),
+      rubricVersion: item.rubricVersion, severity: getServerPatientSource(item.caseId)!.severity,
+      arrivalBlurb: item.presentingComplaint.fullClinicalDescription,
+      vitalSigns: getServerPatientSource(item.caseId)!.vitals,
+      historyQuestions: item.history.map((row) => ({ id: row.itemId, question: row.question })),
+      diagnosisOptions: item.differentialDiagnoses.map(({ diagnosisId, label }) => ({ diagnosisId, label })),
+      variantPolicy: item.variantPolicy,
+    })),
   };
 }
 
@@ -144,7 +154,7 @@ export function buildLocalAiSemanticPayload() {
           displayName: patient.name,
           age: patient.age,
           gender: patient.gender,
-          severity: patient.severity,
+          severity: correctedSeverity(patient.id, patient.severity),
           chiefComplaint: patient.chiefComplaint,
           arrivalBlurb: patient.arrivalBlurb,
           // Supplemental facts are server-only. Do not add them to learner
@@ -235,6 +245,7 @@ export function buildGeneratedTextArtifacts(): Record<GeneratedTextArtifactKey, 
     curation: jsonArtifact(buildCurationSemanticPayload(), true),
     investigations: jsonArtifact(buildInvestigationSemanticPayload(), true),
     localAi: jsonArtifact(buildLocalAiSemanticPayload()),
+    imageReleases: jsonArtifact(buildImageReleasePayload()),
     referenceCsv: buildReferenceCsv(),
     referenceMarkdown: buildReferenceMarkdown(),
   };
@@ -262,6 +273,7 @@ export function buildArtifactManifest(review: ReviewArtifactChecksums): string {
     { path: 'docs/generated/curation-manifest.json', semanticChecksum: jsonSemanticSha256(buildCurationSemanticPayload()) },
     { path: 'docs/generated/investigation-manifest.server.json', semanticChecksum: jsonSemanticSha256(buildInvestigationSemanticPayload()) },
     { path: 'docs/generated/local-ai-manifest.server.json', semanticChecksum: jsonSemanticSha256(buildLocalAiSemanticPayload()) },
+    { path: 'docs/generated/image-release-manifest.server.json', semanticChecksum: jsonSemanticSha256(buildImageReleasePayload()) },
     { path: 'docs/generated/case-reference-matrix.csv', semanticChecksum: sha256Text(artifacts.referenceCsv) },
     { path: 'docs/generated/clinical-references.md', semanticChecksum: sha256Text(artifacts.referenceMarkdown) },
     { path: 'docs/generated/medsim-medical-cases-review.json', semanticChecksum: review.jsonSemanticChecksum },

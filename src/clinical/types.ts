@@ -122,6 +122,7 @@ export interface DifferentialDiagnosis {
 }
 
 export interface CaseInvestigation {
+  aliases?: string[];
   testId: string;
   name: string;
   category: InvestigationCategory;

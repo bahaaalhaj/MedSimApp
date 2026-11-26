@@ -39,7 +39,7 @@ class HistoryDraftTests(unittest.TestCase):
                          '07abe40d00cb9e833a9ec71b7765b636d5db5560174b335b9efdc073dfbc95ec')
         for old in baseline['cases']:
             current = LOCAL_AI_CASES[old['caseId']]
-            evaluation = copy.deepcopy(current['evaluation'])
+            evaluation = json.loads(json.dumps(current['evaluation']), object_hook=lambda row: {key: ['NICE-CG146' if value == 'CF-NICE-NG259' else value for value in values] if isinstance(values, list) else values for key, values in row.items()})
             evaluation['allowedReferenceIds'] = [rid for rid in evaluation['allowedReferenceIds'] if not rid.startswith('CF-')]
             self.assertEqual(evaluation, old['evaluation'])
             scope_keys = {'intentDomains', 'subject', 'requiresSubject'}

@@ -105,6 +105,10 @@ export const TESTS: Test[] = [
   { id: 'spirometry', name: 'Pulmonary Function (PFT)',  category: 'bedside', turnaroundSec: 50 },
   { id: 'pap-smear',  name: 'Pap / HPV Co-test',         category: 'bedside', turnaroundSec: 60 },
   { id: 'skin-biopsy',name: 'Skin Biopsy',               category: 'bedside', turnaroundSec: 90 },
+  { id: 'nt-probnp', name: 'NT-proBNP', category: 'lab', turnaroundSec: 35 },
+  { id: 'us-scrotum-doppler', name: 'Scrotal Doppler ultrasound', category: 'imaging', turnaroundSec: 60 },
+  { id: 'mri-inflammatory-back-pain', name: 'Inflammatory back-pain MRI including sacroiliac joints', category: 'imaging', turnaroundSec: 60 },
+
 ];
 
 export const testById = (id: string) => TESTS.find((t) => t.id === id);

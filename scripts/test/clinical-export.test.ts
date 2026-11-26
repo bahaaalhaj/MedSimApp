@@ -44,12 +44,12 @@ test('all child case and reference relationships resolve', () => {
   const referenceIds = new Set(model.sheets.References.map((row) => row.reference_id));
   const caseIds = new Set(model.sheets.Case_Index.map((row) => row.case_id));
   for (const [sheetName, rows] of Object.entries(model.sheets)) {
-    if (['Case_Index', 'References', 'Legacy_Migration', 'Issues'].includes(sheetName)) continue;
+    if (['Case_Index', 'References', 'Legacy_Migration', 'Issues', 'Codex_Handoff', 'Review_Corrections', 'Image_Workflow', 'Image_Assets', 'Image_Gallery'].includes(sheetName)) continue;
     for (const row of rows) {
       if ('export_case_key' in row) {
         if (row.export_case_key !== null) assert.ok(caseKeys.has(row.export_case_key), `${sheetName}: ${row.export_case_key}`);
       } else {
-        assert.ok(sheetName.startsWith('Content_'), sheetName);
+        assert.ok(sheetName.startsWith('Content_') || ['Image_Requests', 'Image_Case_Coverage'].includes(sheetName), sheetName);
         assert.ok(caseIds.has(row.case_id), `${sheetName}: ${row.case_id}`);
       }
     }

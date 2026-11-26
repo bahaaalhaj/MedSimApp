@@ -3,8 +3,8 @@
     "notice": "AUTO-GENERATED. DO NOT EDIT.",
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
-    "canonicalSourceChecksum": "sha256:15e0ff3c4053ad7a6cb3c287e3441736bf9715708f821feb8b602c3afd6af827",
-    "semanticChecksum": "sha256:3db5978e0dc69ef69a6172a414819a75ee1c88f70ee064c88785b096138d7d67"
+    "canonicalSourceChecksum": "sha256:e47a09ece4120e4d836762afd5046a61a7015b828597ff8666a795d9dc3c0b59",
+    "semanticChecksum": "sha256:51f80b2f53ae7464b4f32ad47a1234850013e462e606f10fcba604206afe1d54"
   },
   "schemaVersion": "1.0.0",
   "intendedUse": "server-only-local-ai-context",
@@ -13,170 +13,169 @@
       "referenceId": "BSACI-RHINITIS",
       "organization": "BSACI",
       "title": "Rhinitis guideline",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2017,
+      "version": "2017 revision; published 2017",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.bsaci.org/guidelines/bsaci-guidelines/rhinitis/",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-BSACI-RHINITIS; publication, update and access dates are separate."
     },
     {
       "referenceId": "EAACI-URTICARIA",
       "organization": "EAACI/GA²LEN/EuroGuiDerm/APAAACI",
       "title": "International urticaria guideline",
       "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "version": "2026 guideline",
       "region": "International",
       "sourceType": "clinical-practice-guideline",
       "url": "https://onlinelibrary.wiley.com/doi/10.1111/all.15090",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-EAACI-URTICARIA; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG245",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG245",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2024,
+      "version": "NICE-NG245; published 2024-11-27",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng245",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG245; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG126",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG126",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "version": "Publication/update year not independently verified; access date is recorded separately.",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg126",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. The former blanket 2026 publication year was an access-year placeholder and has been removed pending source reconciliation."
     },
     {
       "referenceId": "NICE-NG196",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG196",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2021,
+      "version": "NICE-NG196; published 2021-04-27; updated 2021-06-30",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng196",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG196; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG106",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG106",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG106; published 2018-09-12; updated 2025-09-03",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng106",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG106; publication, update and access dates are separate."
     },
     {
       "referenceId": "BTS-NODULE",
       "organization": "British Thoracic Society",
       "title": "Pulmonary nodules guideline",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2015,
+      "version": "2015; Thorax 70 Suppl 2",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pulmonary-nodules/",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-BTS-NODULE; publication, update and access dates are separate."
     },
     {
       "referenceId": "BTS-PLEURAL",
       "organization": "British Thoracic Society",
       "title": "Pleural disease guideline",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2023,
+      "version": "2023; Thorax",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease/",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-BTS-PLEURAL; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG147",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG147",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2012,
+      "version": "NICE-CG147; published 2012-08-08; updated 2020-12-11",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg147",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG147; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG153",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG153",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2012,
+      "version": "NICE-CG153; published 2012-10-24; updated 2017-09-01",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg153",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG153; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG198",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG198",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2021,
+      "version": "NICE-NG198; published 2021-06-25; updated 2026-08-03",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng198",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG198; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG14",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG14",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2015,
+      "version": "NICE-NG14; published 2015-07-29; updated 2022-07-27",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng14",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG14; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG145",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG145",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG145; published 2019-11-20; updated 2023-10-12",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng145",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG145; publication, update and access dates are separate."
     },
     {
       "referenceId": "PCOS-2023",
@@ -195,21 +194,21 @@
       "referenceId": "NICE-NG84",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG84",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG84; published 2018-01-26",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng84",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG84; publication, update and access dates are separate."
     },
     {
       "referenceId": "AAO-BPPV",
       "organization": "AAO-HNSF",
       "title": "Clinical Practice Guideline: BPPV (Update)",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2017,
+      "version": "2017 guideline update; distinguish later performance measures from the guideline publication year",
       "region": "International",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/bppv/",
@@ -221,125 +220,125 @@
       "referenceId": "NICE-NG98",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG98",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG98; published 2018-06-21; updated 2023-10-02",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng98",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG98; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG184",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG184",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "version": "Publication/update year not independently verified; access date is recorded separately.",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg184",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. The former blanket 2026 publication year was an access-year placeholder and has been removed pending source reconciliation."
     },
     {
       "referenceId": "NICE-NG20",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG20",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2015,
+      "version": "NICE-NG20; published 2015-09-02",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng20",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG20; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG129",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG129",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG129; published 2019-05-03",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng129",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG129; publication, update and access dates are separate."
     },
     {
       "referenceId": "HERNIASURGE",
       "organization": "HerniaSurge Group",
       "title": "International guidelines for groin hernia management",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "2018; doi:10.1007/s10029-017-1668-x",
       "region": "International",
       "sourceType": "clinical-practice-guideline",
       "url": "https://doi.org/10.1007/s10029-017-1668-x",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-HERNIASURGE; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG188",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG188",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2014,
+      "version": "NICE-CG188; published 2014-10-29",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg188",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG188; publication, update and access dates are separate."
     },
     {
       "referenceId": "ASCRS-FISSURE",
       "organization": "American Society of Colon and Rectal Surgeons",
       "title": "Anal fissure clinical practice guideline",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2023,
+      "version": "Diseases of the Colon & Rectum 66(2):190–199; online publication 2022",
       "region": "International",
       "sourceType": "clinical-practice-guideline",
       "url": "https://fascrs.org/ascrs/media/files/2023-Anal-Fissures-CPG.pdf",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review.",
+      "doi": "10.1097/DCR.0000000000002664"
     },
     {
       "referenceId": "ASH-ITP",
       "organization": "American Society of Hematology",
       "title": "ASH guideline for immune thrombocytopenia",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "2019 guideline; full text accessed via PMC. Retained diagnostic/care recommendations; 2026 therapy updates are separate.",
       "region": "International",
       "sourceType": "clinical-practice-guideline",
       "url": "https://ashpublications.org/bloodadvances/article/3/23/3829/428877",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-ASH-ITP; publication, update and access dates are separate."
     },
     {
       "referenceId": "BSG-IDA",
       "organization": "British Society of Gastroenterology",
       "title": "Iron deficiency anaemia guideline",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2021,
+      "version": "2021; Gut 70:2030-2051",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://gut.bmj.com/content/70/11/2030",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-BSG-IDA; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG239",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG239",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2024,
+      "version": "Original publication 2024; verify subsequent updates separately",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng239",
@@ -351,268 +350,269 @@
       "referenceId": "NICE-NG33",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG33",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2016,
+      "version": "NICE-NG33; published 2016-01-13; updated 2024-02-16",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng33",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG33; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG95",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG95",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG95; published 2018-04-11; updated 2018-10-17",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng95",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG95; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG141",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG141",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG141; published 2019-09-27",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng141",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG141; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG136",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG136",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG136; published 2019-08-28; updated 2026-02-26",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng136",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG136; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG28",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG28",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2015,
+      "version": "NICE-NG28; published 2015-12-02; updated 2026-02-18",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng28",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG28; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG250",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG250",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2025,
+      "version": "NICE-NG250; published 2025-09-02",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng250",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG250; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG203",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG203",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2021,
+      "version": "NICE-NG203; published 2021-08-25; updated 2021-11-24",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng203",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG203; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG118",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG118",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG118; published 2019-01-08",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng118",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG118; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG148",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG148",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG148; published 2019-12-18; updated 2024-10-16",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng148",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG148; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG150",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG150",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2012,
+      "version": "NICE-CG150; published 2012-09-19; updated 2025-06-03",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg150",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG150; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-BELLS",
       "organization": "NICE CKS",
       "title": "Bell’s palsy",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "version": "Publication/update year not independently verified; access date is recorded separately.",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://cks.nice.org.uk/topics/bells-palsy/",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. The former blanket 2026 publication year was an access-year placeholder and has been removed pending source reconciliation."
     },
     {
       "referenceId": "NICE-NG71",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG71",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2017,
+      "version": "NICE-NG71; published 2017-07-19",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng71",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG71; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG59",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG59",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2016,
+      "version": "NICE-NG59; published 2016-11-30; updated 2026-07-29",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng59",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG59; publication, update and access dates are separate."
     },
     {
       "referenceId": "NPH-GUIDELINE",
       "organization": "Japanese Society of Normal Pressure Hydrocephalus",
       "title": "Idiopathic normal pressure hydrocephalus guidelines, third edition",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2021,
+      "version": "Third edition, 2021; Japanese guideline. Record UK applicability separately.",
       "region": "International",
       "sourceType": "clinical-practice-guideline",
-      "url": "https://doi.org/10.1111/cen3.12759",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905302/",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review.",
+      "doi": "10.2176/nmc.st.2020-0292",
+      "pubmedId": "33455998"
     },
     {
       "referenceId": "NICE-NG126",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG126",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG126; published 2019-04-17; updated 2026-06-17",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng126",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG126; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG88",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG88",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG88; published 2018-03-14; updated 2026-07-07",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng88",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG88; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG73",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG73",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2017,
+      "version": "NICE-NG73; published 2017-09-06; updated 2024-11-11",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng73",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG73; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG122",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG122",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NICE-NG122; published 2019-03-28; updated 2024-03-08",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng122",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG122; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG101",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG101",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG101; published 2018-07-18; updated 2025-04-14",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng101",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG101; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG151",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG151",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2020,
+      "version": "NICE-NG151; published 2020-01-29; updated 2021-12-15",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng151",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG151; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG81",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG81",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2017,
+      "version": "Original publication 2017; current recommendations include subsequent updates",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng81",
@@ -624,248 +624,234 @@
       "referenceId": "NICE-NG77",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG77",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2017,
+      "version": "NICE-NG77; published 2017-10-26",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng77",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG77; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG242",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG242",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2024,
+      "version": "NICE-NG242; published 2024-08-13",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng242",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG242; publication, update and access dates are separate."
     },
     {
       "referenceId": "BESS-SHOULDER",
       "organization": "British Elbow and Shoulder Society",
       "title": "Frozen shoulder patient care pathway",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2025,
+      "version": "2025 BESS pathway; bibliography verified; full clinical applicability still requires review",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
-      "url": "https://bess.ac.uk/standards-guidelines/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12018368/",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review.",
+      "doi": "10.1177/17585732251335955"
     },
     {
       "referenceId": "BASK-MENISCUS",
       "organization": "British Association for Surgery of the Knee",
       "title": "Meniscal surgery guideline",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "version": "Publication/update year not independently verified; access date is recorded separately.",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://baskonline.com/professional/clinical-guidelines",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. The former blanket 2026 publication year was an access-year placeholder and has been removed pending source reconciliation."
     },
     {
       "referenceId": "NICE-ANKLE",
       "organization": "NICE CKS",
       "title": "Sprains and strains",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "version": "Publication/update year not independently verified; access date is recorded separately.",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://cks.nice.org.uk/topics/sprains-strains/",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. The former blanket 2026 publication year was an access-year placeholder and has been removed pending source reconciliation."
     },
     {
       "referenceId": "NICE-NG91",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG91",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG91; published 2018-03-28; updated 2022-03-11",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng91",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG91; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG160",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG160",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2019,
+      "version": "NG143 (replaces CG160); published 2019-11-07; updated 2021-11-26",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng143",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG160; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG236",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG236",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2023,
+      "version": "NICE-NG236; published 2023-10-18",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng236",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
-    },
-    {
-      "referenceId": "NICE-CG146",
-      "organization": "National Institute for Health and Care Excellence",
-      "title": "NICE guidance CG146",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
-      "region": "United Kingdom",
-      "sourceType": "clinical-practice-guideline",
-      "url": "https://www.nice.org.uk/guidance/cg146",
-      "accessedAt": "2026-09-10",
-      "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG236; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG222",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG222",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2022,
+      "version": "NICE-NG222; published 2022-06-29",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng222",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG222; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG113",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG113",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2011,
+      "version": "NICE-CG113; published 2011-01-26; updated 2020-06-15",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg113",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG113; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG115",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG115",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2011,
+      "version": "NICE-CG115; published 2011-02-23; updated 2014-10-21",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg115",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG115; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG115",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG115",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG115; published 2018-12-05; updated 2019-07-26",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng115",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG115; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG202",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG202",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2021,
+      "version": "NICE-NG202; published 2021-08-20",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng202",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG202; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG100",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG100",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2018,
+      "version": "NICE-NG100; published 2018-07-11; updated 2020-10-12",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng100",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG100; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG219",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG219",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2022,
+      "version": "NICE-NG219; published 2022-06-09",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng219",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG219; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-NG65",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance NG65",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2017,
+      "version": "NICE-NG65; published 2017-02-28; updated 2017-06-02",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/ng65",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-NG65; publication, update and access dates are separate."
     },
     {
       "referenceId": "NICE-CG97",
       "organization": "National Institute for Health and Care Excellence",
       "title": "NICE guidance CG97",
-      "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "publicationYear": 2010,
+      "version": "NICE-CG97; published 2010-05-23; updated 2015-06-03",
       "region": "United Kingdom",
       "sourceType": "clinical-practice-guideline",
       "url": "https://www.nice.org.uk/guidance/cg97",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-NICE-CG97; publication, update and access dates are separate."
     },
     {
       "referenceId": "EAU-UROTRAUMA",
       "organization": "European Association of Urology",
       "title": "Paediatric urology: acute scrotum and testicular torsion",
       "publicationYear": 2026,
-      "version": "Live publisher version at access date; recommendation-level reconciliation remains required",
+      "version": "2026 live guideline chapter",
       "region": "International",
       "sourceType": "clinical-practice-guideline",
       "url": "https://uroweb.org/guidelines/paediatric-urology/chapter/the-guideline",
       "accessedAt": "2026-09-10",
       "verificationStatus": "source-verified",
-      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review."
+      "notes": "Publisher target and applicability were source-checked for formative provenance. This is not clinician approval; exact prescribing details remain non-scoreable pending BNF and local-formulary review. Bibliographic dates reconciled with CF-EAU-UROTRAUMA; publication, update and access dates are separate."
     },
     {
       "referenceId": "CF-NICE-CG150",
@@ -880,6 +866,20 @@
       "section": "1.1.1–1.1.2; 1.3.3",
       "verificationStatus": "source-verified",
       "notes": "Relevant recommendation text opened and read. Source verification is not clinician approval. Sources support selection/context, never fictional patient values."
+    },
+    {
+      "referenceId": "CF-NICE-NG259",
+      "organization": "National Institute for Health and Care Excellence",
+      "title": "Osteoporosis: risk assessment",
+      "publicationYear": 2026,
+      "version": "NICE-NG259; published 2026-07-29",
+      "region": "United Kingdom",
+      "sourceType": "clinical-practice-guideline",
+      "url": "https://www.nice.org.uk/guidance/ng259/chapter/Identifying-vertebral-fragility-fractures",
+      "accessedAt": "2026-11-26",
+      "section": "1.5.1–1.5.4",
+      "verificationStatus": "source-verified",
+      "notes": "Relevant recommendation text opened and read. Source verification is not clinician approval. Sources support selection/context, never fictional patient values. Replaces CG146; existing PMR-005 source and glucocorticoid applicability require reconciliation."
     },
     {
       "referenceId": "CF-NICE-NG84",
@@ -899,7 +899,7 @@
   "cases": [
     {
       "caseId": "allergy-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Lisa Walker",
@@ -1166,7 +1166,7 @@
     },
     {
       "caseId": "allergy-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Margaret King",
@@ -1465,7 +1465,7 @@
     },
     {
       "caseId": "allergy-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Betty Scott",
@@ -1764,7 +1764,7 @@
     },
     {
       "caseId": "card-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "William Hernandez",
@@ -2036,7 +2036,7 @@
     },
     {
       "caseId": "card-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Barbara Lopez",
@@ -2323,7 +2323,7 @@
     },
     {
       "caseId": "card-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Thomas Gonzalez",
@@ -2626,7 +2626,7 @@
     },
     {
       "caseId": "ctv-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Margaret Foster",
@@ -2877,7 +2877,7 @@
     },
     {
       "caseId": "ctv-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Tyler Bennett",
@@ -3144,7 +3144,7 @@
     },
     {
       "caseId": "ctv-009",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Walter Greenfield",
@@ -3415,7 +3415,7 @@
     },
     {
       "caseId": "derm-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Kenneth Walker",
@@ -3698,7 +3698,7 @@
     },
     {
       "caseId": "derm-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Joshua Allen",
@@ -4017,7 +4017,7 @@
     },
     {
       "caseId": "derm-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "George Nguyen",
@@ -4292,7 +4292,7 @@
     },
     {
       "caseId": "endo-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Michelle Smith",
@@ -4575,7 +4575,7 @@
     },
     {
       "caseId": "endo-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Carol Johnson",
@@ -4882,7 +4882,7 @@
     },
     {
       "caseId": "endo-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Amanda Brown",
@@ -5181,7 +5181,7 @@
     },
     {
       "caseId": "ent-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "David Williams",
@@ -5465,7 +5465,7 @@
     },
     {
       "caseId": "ent-004",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Mary Brown",
@@ -5753,7 +5753,7 @@
     },
     {
       "caseId": "ent-010",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Linda Martinez",
@@ -6060,7 +6060,7 @@
     },
     {
       "caseId": "gi-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Laura Gonzalez",
@@ -6343,7 +6343,7 @@
     },
     {
       "caseId": "gi-004",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Ryan Wilson",
@@ -6646,7 +6646,7 @@
     },
     {
       "caseId": "gi-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Jacob Anderson",
@@ -6953,7 +6953,7 @@
     },
     {
       "caseId": "gs-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Joshua Walker",
@@ -7236,7 +7236,7 @@
     },
     {
       "caseId": "gs-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Sandra King",
@@ -7519,7 +7519,7 @@
     },
     {
       "caseId": "gs-007",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "George Torres",
@@ -7818,13 +7818,13 @@
     },
     {
       "caseId": "heme-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Elizabeth Hernandez",
         "age": 32,
         "gender": "F",
-        "severity": "stable",
+        "severity": "urgent",
         "chiefComplaint": "I have bruises all over and bleed from gums when brushing.",
         "arrivalBlurb": "Walk-in with easy bruising.",
         "history": [
@@ -8101,7 +8101,7 @@
     },
     {
       "caseId": "heme-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Barbara Lopez",
@@ -8400,7 +8400,7 @@
     },
     {
       "caseId": "heme-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Thomas Gonzalez",
@@ -8699,7 +8699,7 @@
     },
     {
       "caseId": "id-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Donald Lee",
@@ -8982,7 +8982,7 @@
     },
     {
       "caseId": "id-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Sarah White",
@@ -9281,7 +9281,7 @@
     },
     {
       "caseId": "id-010",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Kevin Robinson",
@@ -9580,7 +9580,7 @@
     },
     {
       "caseId": "im-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Michael Williams",
@@ -9847,7 +9847,7 @@
     },
     {
       "caseId": "im-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Patricia Brown",
@@ -10130,7 +10130,7 @@
     },
     {
       "caseId": "im-005",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "David Jones",
@@ -10433,7 +10433,7 @@
     },
     {
       "caseId": "neph-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Benjamin Walker",
@@ -10720,7 +10720,7 @@
     },
     {
       "caseId": "neph-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Frank Young",
@@ -11011,7 +11011,7 @@
     },
     {
       "caseId": "neph-008",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Brenda Nguyen",
@@ -11322,7 +11322,7 @@
     },
     {
       "caseId": "neuro-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Nancy Lee",
@@ -11622,7 +11622,7 @@
     },
     {
       "caseId": "neuro-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Lisa Thompson",
@@ -11913,7 +11913,7 @@
     },
     {
       "caseId": "neuro-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Donald Harris",
@@ -12196,7 +12196,7 @@
     },
     {
       "caseId": "nsg-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Patricia Holland",
@@ -12505,7 +12505,7 @@
     },
     {
       "caseId": "nsg-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Eleanor Whitfield",
@@ -12794,7 +12794,7 @@
     },
     {
       "caseId": "nsg-006",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Ruth Blackwood",
@@ -13104,7 +13104,7 @@
     },
     {
       "caseId": "obgyn-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Melissa Lopez",
@@ -13411,7 +13411,7 @@
     },
     {
       "caseId": "obgyn-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Deborah Gonzalez",
@@ -13736,7 +13736,7 @@
     },
     {
       "caseId": "obgyn-006",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Laura Thomas",
@@ -14019,7 +14019,7 @@
     },
     {
       "caseId": "onc-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Walter Bennett",
@@ -14331,7 +14331,7 @@
     },
     {
       "caseId": "onc-007",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Alicia Romero",
@@ -14614,7 +14614,7 @@
     },
     {
       "caseId": "onc-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "George Whitaker",
@@ -14905,7 +14905,7 @@
     },
     {
       "caseId": "oph-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Brandon Walker",
@@ -15172,7 +15172,7 @@
     },
     {
       "caseId": "oph-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Anna Young",
@@ -15475,7 +15475,7 @@
     },
     {
       "caseId": "oph-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Benjamin Allen",
@@ -15758,7 +15758,7 @@
     },
     {
       "caseId": "ortho-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Elizabeth Hernandez",
@@ -16077,7 +16077,7 @@
     },
     {
       "caseId": "ortho-004",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Daniel Wilson",
@@ -16360,7 +16360,7 @@
     },
     {
       "caseId": "ortho-008",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Anthony Moore",
@@ -16659,7 +16659,7 @@
     },
     {
       "caseId": "peds-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Donald Lee",
@@ -16962,7 +16962,7 @@
     },
     {
       "caseId": "peds-002",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Sarah Perez",
@@ -17273,7 +17273,7 @@
     },
     {
       "caseId": "peds-005",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Paul Harris",
@@ -17569,7 +17569,7 @@
     },
     {
       "caseId": "pmr-001",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Robert Johnson",
@@ -17889,7 +17889,7 @@
     },
     {
       "caseId": "pmr-003",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "George Davis",
@@ -18208,7 +18208,7 @@
     },
     {
       "caseId": "pmr-005",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Dorothy Brown",
@@ -18408,7 +18408,7 @@
             "weight": 20,
             "isCritical": false,
             "referenceIds": [
-              "NICE-CG146"
+              "CF-NICE-NG259"
             ]
           },
           {
@@ -18422,7 +18422,7 @@
             "weight": 15,
             "isCritical": true,
             "referenceIds": [
-              "NICE-CG146"
+              "CF-NICE-NG259"
             ]
           },
           {
@@ -18436,7 +18436,7 @@
             "weight": 15,
             "isCritical": false,
             "referenceIds": [
-              "NICE-CG146"
+              "CF-NICE-NG259"
             ]
           },
           {
@@ -18450,7 +18450,7 @@
             "weight": 15,
             "isCritical": false,
             "referenceIds": [
-              "NICE-CG146"
+              "CF-NICE-NG259"
             ]
           },
           {
@@ -18464,7 +18464,7 @@
             "weight": 15,
             "isCritical": false,
             "referenceIds": [
-              "NICE-CG146"
+              "CF-NICE-NG259"
             ]
           },
           {
@@ -18478,12 +18478,12 @@
             "weight": 20,
             "isCritical": true,
             "referenceIds": [
-              "NICE-CG146"
+              "CF-NICE-NG259"
             ]
           }
         ],
         "allowedReferenceIds": [
-          "NICE-CG146"
+          "CF-NICE-NG259"
         ],
         "medicationScoring": {
           "enabled": false,
@@ -18497,7 +18497,7 @@
             "trigger": "Fails to identify or act on the case safety/escalation requirement.",
             "consequence": "score-cap",
             "referenceIds": [
-              "NICE-CG146"
+              "CF-NICE-NG259"
             ]
           }
         ]
@@ -18511,7 +18511,7 @@
     },
     {
       "caseId": "psych-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Kimberly Smith",
@@ -18810,7 +18810,7 @@
     },
     {
       "caseId": "psych-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Jason Johnson",
@@ -19109,7 +19109,7 @@
     },
     {
       "caseId": "psych-010",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Gary Martinez",
@@ -19408,7 +19408,7 @@
     },
     {
       "caseId": "pulm-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Kathleen Lee",
@@ -19707,7 +19707,7 @@
     },
     {
       "caseId": "pulm-002",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Jonathan Perez",
@@ -19990,7 +19990,7 @@
     },
     {
       "caseId": "pulm-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Stephen Thompson",
@@ -20289,7 +20289,7 @@
     },
     {
       "caseId": "rheum-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Nicole Smith",
@@ -20572,7 +20572,7 @@
     },
     {
       "caseId": "rheum-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Robert Williams",
@@ -20879,7 +20879,7 @@
     },
     {
       "caseId": "rheum-005",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "John Jones",
@@ -21146,7 +21146,7 @@
     },
     {
       "caseId": "uro-001",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Nicholas Lee",
@@ -21413,7 +21413,7 @@
     },
     {
       "caseId": "uro-003",
-      "caseVersion": "1.1.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Jonathan Thompson",
@@ -21720,13 +21720,13 @@
     },
     {
       "caseId": "uro-006",
-      "caseVersion": "1.2.0",
+      "caseVersion": "1.3.0",
       "rubricVersion": "1.1.0",
       "patient": {
         "displayName": "Larry Sanchez",
         "age": 19,
         "gender": "M",
-        "severity": "urgent",
+        "severity": "critical",
         "chiefComplaint": "Dull then sharp right testicle pain since yesterday.",
         "arrivalBlurb": "Walk-in 12 hours after dull testicular pain.",
         "history": [

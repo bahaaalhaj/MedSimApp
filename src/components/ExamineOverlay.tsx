@@ -230,7 +230,7 @@ export function ExamineOverlay({ onClose, onFinish, finishError = '' }: Props) {
               onOrderPanel={(testIds) => testIds.forEach((id) => void store.orderPolyclinicTest(id))}
             />
           )}
-          {tab === 'results' && <ResultsBoundary><ResultsTab patient={patient} onRetry={(testId) => store.retryInvestigationResult(testId)} /></ResultsBoundary>}
+          {tab === 'results' && <ResultsBoundary><ResultsTab patient={patient} onRetry={(testId) => store.retryInvestigationResult(testId)} onOrder={(order) => store.acceptImageInvestigationOrder(patient.investigationAttemptId!, order)} /></ResultsBoundary>}
           {tab === 'diagnose' && (
             <DiagnosisTab
               caseId={c.id}

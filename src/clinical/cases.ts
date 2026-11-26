@@ -9,7 +9,8 @@ import {
 } from './curation.ts';
 import { CURATION_REQUIREMENTS } from './curationRequirements.ts';
 import { buildCaseInvestigations } from './investigations.ts';
-import { activeHistoryFor, contentVersionFor, historyScopesFor, selectionOverridesFor } from './content-revisions.ts';
+import { activeHistoryFor, preReviewContentVersionFor as contentVersionFor, historyScopesFor, selectionOverridesFor } from './content-revisions.ts';
+import { applyReviewCorrections } from './review-corrections.ts';
 import type {
   CaseReviewRecord,
   ClinicalCase,
@@ -305,7 +306,7 @@ export const CONTENT_BASE_CASES: ClinicalCase[] = Object.entries(CURATED_CASE_ID
   .flatMap(([specialtyId, ids]) => ids.map((caseId) => rebuiltCase(caseId, specialtyId as ClinicalCase['specialtyId'])));
 // Retain the complete previous clinical definitions for old attempts/reviews.
 HISTORICAL_CLINICAL_CASE_VERSIONS.push(...CONTENT_BASE_CASES.filter((item) => contentVersionFor(item.caseId) !== item.caseVersion));
-export const CLINICAL_CASES: ClinicalCase[] = CONTENT_BASE_CASES.map((item) => {
+export const PRE_REVIEW_CASES: ClinicalCase[] = CONTENT_BASE_CASES.map((item) => {
   const history = activeHistoryFor(item.caseId);
   const scopes = historyScopesFor(item.caseId);
   const selections = selectionOverridesFor(item.caseId);
@@ -320,6 +321,8 @@ export const CLINICAL_CASES: ClinicalCase[] = CONTENT_BASE_CASES.map((item) => {
     referenceSetVersion: selections.length ? '1.2.0' : item.referenceSetVersion,
     changeSummary: 'Version 1.2.0: focused chronology, explicit temporal scopes and/or cited conditional investigation selection; no new clinical results, diagnosis, rubric weights or human approval.' } : item;
 });
+HISTORICAL_CLINICAL_CASE_VERSIONS.push(...PRE_REVIEW_CASES);
+export const CLINICAL_CASES = PRE_REVIEW_CASES.map(applyReviewCorrections);
 export const CLINICAL_CASE_BY_ID = new Map(CLINICAL_CASES.map((c) => [c.caseId, c]));
 
 /** Server-manifest build helper. Never use this object as a browser DTO. */
@@ -346,7 +349,12 @@ export function toSafeCaseSummary(c: ClinicalCase): SafeCaseSummary {
 }
 
 export function toSafeEncounterCase(c: ClinicalCase): SafeEncounterCase {
-  return { ...toSafeCaseSummary(c), arrivalBlurb: c.presentingComplaint.fullClinicalDescription, vitalSigns: c.vitalSigns, availableQuestionIds: c.history.map((h) => h.itemId), investigations: c.investigations.map(({ testId, name, category, role, availability, reason, turnaroundSec, prerequisite }) => ({ testId, name, category, role, availability, reason, turnaroundSec, prerequisite })), diagnosisOptions: c.differentialDiagnoses.map(({ diagnosisId, label: diagnosisLabel }) => ({ diagnosisId, label: diagnosisLabel })) };
+  const learnerText = (value?: string) => value?.replace('a typical BPPV presentation', 'the modeled brief positional symptoms')
+    .replace('inconsistent with BPPV', 'atypical for these symptoms')
+    .replace('A CBC does not diagnose glaucoma.', 'A CBC does not establish a diagnosis for this eye presentation.')
+    .replace('not confirmation of glaucoma', 'not to establish the diagnosis for this eye presentation')
+    .replace('typical seasonal allergic rhinitis', 'this seasonal symptom pattern');
+  return { ...toSafeCaseSummary(c), arrivalBlurb: c.presentingComplaint.fullClinicalDescription, vitalSigns: c.vitalSigns, availableQuestionIds: c.history.map((h) => h.itemId), investigations: c.investigations.map(({ testId, name, category, role, availability, reason, turnaroundSec, prerequisite }) => ({ testId, name, category, role, availability, reason: learnerText(reason)!, turnaroundSec, prerequisite: learnerText(prerequisite) })), diagnosisOptions: c.differentialDiagnoses.map(({ diagnosisId, label: diagnosisLabel }) => ({ diagnosisId, label: diagnosisLabel })) };
 }
 
 export function toPostSubmissionReview(c: ClinicalCase): PostSubmissionReview {

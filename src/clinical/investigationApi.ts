@@ -11,6 +11,7 @@ const orderSchema = z.object({
   orderedAt: z.number().finite(), availableAt: z.number().finite(),
   status: z.enum(['pending', 'available', 'unavailable', 'error']), indication: z.string(),
   statusDetail: z.string().nullable().optional(),
+  image: z.object({ state: z.enum(['released', 'fallback']), deliveryToken: z.string().min(20), deliveryState: z.string().nullable().optional(), explanationRevealed: z.boolean(), pendingRequestId: z.string().nullable().optional(), disclosure: z.string(), explanationCount: z.number().int().nonnegative().optional(), deduction: z.number().min(0).max(3).optional() }).optional(),
   statusReason: z.enum(['not-modeled', 'not-indicated', 'indication-required', 'pending', 'technical-failure']).nullable().optional(),
   resultSnapshot: z.object({
     investigationId: z.string(), name: z.string(), category: z.string(),
@@ -62,6 +63,32 @@ export async function orderInvestigation(attemptId: string, investigationId: str
 
 export async function getInvestigationResult(attemptId: string, orderId: string, signal?: AbortSignal): Promise<AttemptOrder> {
   return runAttemptOperation(attemptId, async () => validateAttemptOrder(await parse<unknown>(await fetch(`/api/attempts/${encodeURIComponent(attemptId)}/investigations/${encodeURIComponent(orderId)}`, { credentials: 'include', signal })), undefined, orderId, true), signal);
+}
+
+export function imageUrl(attemptId: string, orderId: string): string {
+  return `/api/attempts/${encodeURIComponent(attemptId)}/investigations/${encodeURIComponent(orderId)}/image`;
+}
+
+export async function imageReceipt(attemptId: string, orderId: string, deliveryToken: string, state: 'ready' | 'load-failed' | 'decode-failed' | 'inaccessible', signal?: AbortSignal) {
+  return runAttemptOperation(attemptId, async () => validateAttemptOrder(await parse(await fetch(`${imageUrl(attemptId, orderId).replace(/\/image$/, '')}/image-receipt`, {
+    method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ deliveryToken, state }), signal,
+  })), undefined, orderId, true), signal);
+}
+
+/** One queue slot covers response consumption and receipt. Failed receipts are
+ * reconciled by request-ID replay, never a fresh charge or client-side count. */
+export async function revealImageExplanation(attemptId: string, orderId: string, requestId: string, signal?: AbortSignal): Promise<{ order?: AttemptOrder; explanation?: string }> {
+  return runAttemptOperation(attemptId, async () => {
+    const base = imageUrl(attemptId, orderId).replace(/\/image$/, '');
+    const reply = z.object({ requestId: z.string().min(12), explanation: z.string().min(1), learningOnly: z.boolean() }).parse(await parse(await fetch(`${base}/explanation`, {
+      method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requestId, confirmed: true }), signal,
+    })));
+    if (reply.learningOnly) return { explanation: reply.explanation };
+    const order = validateAttemptOrder(await parse(await fetch(`${base}/explanation-receipt`, {
+      method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requestId: reply.requestId }), signal,
+    })), undefined, orderId, true);
+    return { order };
+  }, signal);
 }
 
 export async function recordExamination(attemptId: string, actionId: string, performedAt: number, signal?: AbortSignal) {

@@ -1,9 +1,10 @@
-import { CLINICAL_CASES } from '../../src/clinical/cases.ts';
+import { CLINICAL_CASES, CONTENT_BASE_CASES } from '../../src/clinical/cases.ts';
 import { INVESTIGATION_CATEGORIES } from '../../src/clinical/types.ts';
 import { TESTS } from '../../src/data/tests.ts';
 import { validInvestigationResult } from '../../src/clinical/investigationResultValidation.ts';
 import { CURATED_CASE_IDS_BY_SPECIALTY, TIME_CRITICAL_CASE_IDS } from '../../src/clinical/curation.ts';
 import { selectionOverridesFor } from '../../src/clinical/content-revisions.ts';
+import { REVIEW_CORRECTIONS } from '../../src/clinical/review-corrections.ts';
 
 const errors: string[] = [];
 const categories = new Set<string>(INVESTIGATION_CATEGORIES);
@@ -16,7 +17,10 @@ for (const clinicalCase of CLINICAL_CASES) {
   const ids = new Set<string>();
   const roles = new Set(clinicalCase.investigations.map((item) => item.role));
   // Do not invent an essential test to retain a placeholder classification.
-  const requiredRoles = selectionOverridesFor(clinicalCase.caseId).length
+  const patches = (REVIEW_CORRECTIONS.investigations as Record<string, Record<string, { role?: string; prerequisite?: string }>>)[clinicalCase.caseId] ?? {};
+  const reclassifiedCore = Object.entries(patches).some(([id, patch]) => patch.role === 'conditional' && patch.prerequisite
+    && CONTENT_BASE_CASES.find((item) => item.caseId === clinicalCase.caseId)?.investigations.some((item) => item.testId === id && item.role === 'essential'));
+  const requiredRoles = selectionOverridesFor(clinicalCase.caseId).length || reclassifiedCore
     ? ['conditional', 'optional', 'not-indicated'] : ['essential', 'conditional', 'optional', 'not-indicated'];
   for (const requiredRole of requiredRoles) if (!roles.has(requiredRole as never)) errors.push(`${clinicalCase.caseId}: missing ${requiredRole} investigation classification`);
   if (urgentIds.has(clinicalCase.caseId) && !clinicalCase.investigations.some((item) => item.role === 'potentially-harmful' && item.prerequisite)) errors.push(`${clinicalCase.caseId}: urgent case lacks explicit dangerous-delay protection`);

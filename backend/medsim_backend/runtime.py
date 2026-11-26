@@ -54,11 +54,11 @@ def create_runtime() -> BackendRuntime:
     async def capabilities():
         return {'deploymentMode': 'ordinary', 'accounts': True, 'audio': True}
     auth_api = AuthApi(AuthSettings.from_env())
-    app.include_router(build_auth_router(auth_api, limiter))
     safe_curated_cases = _load_safe_curated_cases()
     investigation_cases = _load_investigation_cases()
     attempt_store = AttemptStore(auth_api)
     attempt_service = AttemptService(attempt_store, investigation_cases, LOCAL_AI_CASES, tts_settings)
+    app.include_router(build_auth_router(auth_api, limiter, encounter_authority=attempt_service.history_payload))
     investigation_service = InvestigationService(attempt_store, investigation_cases)
     patient_dialogue_service = PatientDialogueService(attempt_store)
     evaluation_service = EvaluationService(attempt_store, investigation_cases, investigation_service)

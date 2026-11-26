@@ -9,6 +9,7 @@ export interface RecoveryView {
   patientProfile: { displayName: string; age: number; chiefComplaint: string };
   transcript: Array<{ role: 'patient' | 'trainee'; content: string; timestampIso: string; questionSource: 'typed' | 'predefined' | null; requestId?: string }>;
   pendingDialogueRequestIds?: string[];
+  pendingAssistanceRequestIds?: string[];
   visibleAnswers: Record<string, { answer: string; relevant: boolean }>;
   askedQuestionIds: string[];
   examinations: ActivePatient['examinationActions']; prescriptions: NonNullable<ActivePatient['prescriptions']>;

@@ -55,6 +55,7 @@ async function recoverEvaluation(attemptId: string, signal: AbortSignal): Promis
   if (view.evaluationResult) return validate(view.evaluationResult);
   if (wasPending) throw new Error('The previous evaluation ended without a saved result. Keep this page and retry manually.');
   if (view.pendingDialogueRequestIds?.length) throw new Error('Patient text is still pending delivery. Resume the encounter to reconcile the reply before evaluating.');
+  if (view.pendingAssistanceRequestIds?.length) throw new Error('Image explanation delivery is pending. Resume the explanation in Results before evaluating.');
   return null;
 }
 

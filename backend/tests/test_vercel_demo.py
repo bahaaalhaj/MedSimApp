@@ -173,6 +173,55 @@ class DemoRedisTests(unittest.TestCase):
         self.assertNotIn('correctDiagnosisId', public)
         self.assertNotIn('localAiCase', public)
 
+    def test_image_assistance_delivery_is_shared_fenced_and_frozen_across_instances(self):
+        from medsim_backend.image_assistance import assistance_adjustment
+        request = self.request()
+        key = self.a.attempt_store.key(self.attempt_id)
+        ttl = self.commands('PTTL', key)
+        with self.a.attempt_store.transaction(request, self.attempt_id) as state:
+            definition = next(item for item in state['investigationCase']['investigations'] if item.get('structuredResult'))
+            test_id = definition['testId']
+        prefix = f'/api/attempts/{self.attempt_id}/investigations'
+        order = self.client_a.post(prefix + '/orders', json={'investigationId': test_id, 'indication': 'Controlled fixture'}).json()
+        path = prefix + '/' + order['orderId']
+        # A controlled reviewed-image fixture, never a release of handoff content.
+        with self.a.attempt_store.transaction(request, self.attempt_id) as state:
+            saved = state['orders'][order['orderId']]
+            report = saved['resultSnapshot']['resultText']
+            saved.update(availableAt=0, image={'clinicalRelease': 'qualified-review-approved'}, imageDeliveryToken='fixture-image-token-123456789')
+        for runtime in (self.a, self.b):
+            self.enterContext(patch.object(runtime.evaluation.investigations.images, 'read', return_value=b'\x89PNG\r\n\x1a\ncontrolled-fixture'))
+        result = self.client_b.get(path).json()
+        self.assertNotIn(report, json.dumps(result))
+        self.assertEqual(self.client_a.get(path + '/image').status_code, 200)
+        self.assertEqual(self.client_b.post(path + '/image-receipt', json={'deliveryToken': result['image']['deliveryToken'], 'state': 'ready'}).status_code, 200)
+        pending = {'requestId': 'image-request-cross-instance', 'confirmed': True}
+        self.assertEqual(self.client_a.post(path + '/explanation', json=pending).status_code, 200)
+        replay = self.client_b.post(path + '/explanation', json={**pending, 'requestId': 'image-request-second-tab'}).json()
+        self.assertEqual(replay['requestId'], pending['requestId'])
+        recovered = self.recovery()
+        self.assertEqual(recovered['pendingAssistanceRequestIds'], [pending['requestId']])
+        self.assertNotIn(report, json.dumps(recovered))
+        evaluation = {'attemptId': self.attempt_id, 'caseId': self.case['caseId'], 'caseVersion': self.case['caseVersion'], 'variantSeed': 'demo-test'}
+        self.assertEqual(self.client_b.post('/api/local-ai/evaluate', json=evaluation).status_code, 409)
+        receipt = {'requestId': pending['requestId']}
+        with ThreadPoolExecutor(2) as pool:
+            responses = list(pool.map(lambda client: client.post(path + '/explanation-receipt', json=receipt), [self.client_a, self.client_b]))
+        self.assertTrue(all(response.status_code in {200, 409} for response in responses))
+        self.assertEqual(self.client_b.post(path + '/explanation-receipt', json=receipt).status_code, 200)
+        with self.b.attempt_store.transaction(request, self.attempt_id) as state:
+            self.assertEqual(len(state['imageAssistance']), 1)
+            self.assertEqual(assistance_adjustment(state, 1)['deduction'], .5)
+            evidence = copy.deepcopy(state['imageAssistance'])
+        frozen = self.client_a.post('/api/local-ai/evaluate', json=evaluation)
+        self.assertEqual(frozen.status_code, 200, frozen.text)
+        self.assertEqual(frozen.json()['image_assistance']['deduction'], .5)
+        self.assertEqual(self.client_b.post('/api/local-ai/evaluate', json=evaluation).json(), frozen.json())
+        self.assertTrue(self.client_b.post(path + '/explanation', json={**pending, 'requestId': 'learning-after-evaluation'}).json()['learningOnly'])
+        self.assertEqual(self.recovery()['imageAssistance'], evidence)
+        self.assertLessEqual(self.commands('PTTL', key), ttl)
+        self.assertEqual(self.provider.calls, 0)
+
     def test_scripted_semantic_success_replays_across_instances_without_scoring_authority(self):
         from patient_memory import derive_memory
         memory = derive_memory(self.case, self.case['patient'])
@@ -430,8 +479,8 @@ console.log('real frontend + real Redis: prepared once, evaluated once, cached r
     def test_investigations_and_actions_alternate_instances_and_survive_review(self):
         prefix = '/api/attempts/' + self.attempt_id
         definitions = self.a.attempts.investigation_cases[self.case['caseId']]['investigations']
-        investigation = next(item for item in definitions if item['availability'] in {'available-if-ordered', 'result-available'})
-        order = self.client_a.post(prefix + '/investigations/orders', json={'investigationId': investigation['testId']})
+        investigation = next(item for item in definitions if item.get('structuredResult') and item['availability'] in {'available-if-ordered', 'result-available', 'conditional'})
+        order = self.client_a.post(prefix + '/investigations/orders', json={'investigationId': investigation['testId'], 'indication': 'Independent indication documented for this controlled fixture'})
         self.assertEqual(order.status_code, 201, order.text)
         order = order.json()
         replay = self.client_b.post(prefix + '/investigations/orders', json={'investigationId': investigation['testId']})

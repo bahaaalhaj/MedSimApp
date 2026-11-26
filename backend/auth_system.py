@@ -12,7 +12,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Callable
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerifyMismatchError
@@ -368,7 +368,7 @@ class AuthApi:
         return user
 
 
-def build_auth_router(auth_api: AuthApi, limiter: Any) -> APIRouter:
+def build_auth_router(auth_api: AuthApi, limiter: Any, *, encounter_authority: Callable[[Request, dict[str, Any]], dict[str, Any]] | None = None) -> APIRouter:
     router = APIRouter(prefix="/api")
 
     @router.get("/auth/session")
@@ -432,7 +432,10 @@ def build_auth_router(auth_api: AuthApi, limiter: Any) -> APIRouter:
     def create_encounter(payload: EncounterRequest, request: Request):
         auth_api.require_csrf(request)
         user = auth_api.require_user(request)
-        return auth_api.service.repository.create_encounter(user["id"], payload.model_dump(by_alias=True))
+        record = payload.model_dump(by_alias=True)
+        if encounter_authority is not None:
+            record = encounter_authority(request, record)
+        return auth_api.service.repository.create_encounter(user["id"], record)
 
     @router.delete("/progress/encounters/{encounter_id}", status_code=204)
     def delete_encounter(encounter_id: str, request: Request):

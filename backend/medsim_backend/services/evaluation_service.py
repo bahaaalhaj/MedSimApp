@@ -20,6 +20,7 @@ from .investigation_service import InvestigationService
 from ..grading_policy import assessment_case
 from ..investigation_contract import POTENTIALLY_HARMFUL
 from ..dialogue_delivery import pending_dialogue
+from ..image_assistance import pending_assistance, assistance_adjustment
 
 
 class EvaluationService:
@@ -97,6 +98,8 @@ class EvaluationService:
                     attempt["completionChecks"] = payload.completionChecks.model_dump()
             if attempt["evaluationResult"] is not None:
                 return copy.deepcopy(attempt["evaluationResult"])
+            if pending_assistance(attempt):
+                raise HTTPException(409, 'Image explanation delivery is pending. Resume the investigation to reconcile it before evaluating.')
             if attempt.get('dialogueDeliveryVersion') == 1 and (attempt.get('patientRequestActive') or pending_dialogue(attempt)):
                 raise HTTPException(409, 'Patient text is still pending delivery. Resume the encounter to reconcile the reply before evaluating.')
             if attempt["evaluationActive"]:
@@ -109,7 +112,7 @@ class EvaluationService:
             if payload.encounterTiming is not None:
                 attempt['encounterTiming'] = payload.encounterTiming.model_dump()
             case, assessment_scope = assessment_case(attempt["localAiCase"], attempt.get("gradingPolicy"))
-            investigation_case = self.investigation_cases[attempt["caseId"]]
+            investigation_case = InvestigationService.case_for_attempt(attempt, self.investigation_cases)
             catalogue = {item["testId"]: item for item in investigation_case["investigations"]}
             server_orders = []
             for order in attempt["orders"].values():
@@ -176,6 +179,13 @@ class EvaluationService:
             provider_failure = exc
             error_category = "evaluation-unavailable"
         result = normalize_evaluation(case, evidence, server_orders, model_result)
+        adjustment = assistance_adjustment(attempt, sum(score['raw'] for score in result['domain_scores'].values()))
+        if adjustment is not None:
+            result['image_assistance'] = adjustment
+            if not result.get('safety_breach'):
+                ratio = adjustment['final_score'] / 85
+                result['global_rating'] = ('excellent' if ratio >= .85 else 'good' if ratio >= .7 else
+                                           'satisfactory' if ratio >= .55 else 'borderline' if ratio >= .4 else 'clear-fail')
         if assessment_scope is not None:
             result['assessment_scope'] = assessment_scope
         result['consultation_management'] = assess_consultation_management(case, investigation_case, management_observation, result)

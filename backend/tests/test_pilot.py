@@ -148,6 +148,8 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(self.two.get(f"/api/attempts/{aid}/investigations").status_code, 404)
         payload = {"caseId": self.case["caseId"], "caseName": "Synthetic", "caseAge": 35, "caseGender": "F",
                    "diagnosisLabel": "Training", "verdict": "good", "evaluation": {}, "patientSnapshot": {}}
+        self.runtime.attempt_store.attempts[aid]['evaluationResult'] = {'global_rating': 'good'}
+        payload['patientSnapshot']['investigationAttemptId'] = aid
         saved = self.one.post("/api/progress/encounters", json=payload)
         self.assertEqual(saved.status_code, 201, saved.text)
         eid = saved.json()["id"]

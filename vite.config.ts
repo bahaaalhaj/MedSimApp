@@ -29,7 +29,7 @@ export default defineConfig({
     port: 5173,
     open: true,
     proxy: PROXY,
-    fs: { deny: ['**/backend/**', '**/docs/development/content-completion/**', '**/src/clinical/content-*.json', '**/docs/development/student-feedback/**', '**/docs/generated/*.server.json', '**/docs/development/patient-memory*', '**/docs/development/patient-correction*', '**/docs/development/history-draft*', '**/docs/development/observed-dialogue*', '**/docs/development/patient-interpretation*', '**/src/clinical/history-drafts.json', '**/.env*'] },
+    fs: { deny: ['**/backend/**', '**/docs/generated/private-images/**', '**/docs/generated/medsim-medical-cases-review.*', '**/clinical-assets/**', '**/docs/development/imaging/**', '**/src/clinical/review-corrections.json', '**/src/clinical/image-assets.json', '**/docs/development/content-completion/**', '**/src/clinical/content-*.json', '**/docs/development/student-feedback/**', '**/docs/generated/*.server.json', '**/docs/development/patient-memory*', '**/docs/development/patient-correction*', '**/docs/development/history-draft*', '**/docs/development/observed-dialogue*', '**/docs/development/patient-interpretation*', '**/src/clinical/history-drafts.json', '**/.env*'] },
   },
   preview: {
     port: 5173,

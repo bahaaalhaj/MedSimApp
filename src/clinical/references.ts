@@ -41,6 +41,8 @@ export const CLINICAL_REFERENCES: ClinicalReference[] = [
   ...contentSources as ClinicalReference[],
 ];
 
+import { correctedReference } from './review-corrections.ts';
+for (let index = 0; index < CLINICAL_REFERENCES.length; index++) CLINICAL_REFERENCES[index] = correctedReference(CLINICAL_REFERENCES[index]);
 export const CLINICAL_REFERENCE_BY_ID = new Map(CLINICAL_REFERENCES.map((r) => [r.referenceId, r]));
 
 function buildCurationReferences(): ClinicalReference[] {

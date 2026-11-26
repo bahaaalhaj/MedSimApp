@@ -124,7 +124,7 @@ test('debrief uses stored 85/100 maxima without mutating history or inventing pr
   assert.equal(JSON.stringify(evaluation), before);
 });
 
-const bundle = buildSync({ stdin: { contents: `export * from './src/components/debrief/LearningSummary.tsx'; export * from './src/components/debrief/SafetyBreachBanner.tsx'; export * from './src/components/examine/ResultsTab.tsx';`, resolveDir: process.cwd(), loader: 'tsx' }, bundle: true, platform: 'node', format: 'cjs', write: false, external: ['react', 'react-dom/server'], jsx: 'automatic' }).outputFiles[0].text;
+const bundle = buildSync({ stdin: { contents: `export * from './src/components/debrief/LearningSummary.tsx'; export * from './src/components/debrief/SafetyBreachBanner.tsx'; export * from './src/components/examine/ResultsTab.tsx';`, resolveDir: process.cwd(), loader: 'tsx' }, bundle: true, platform: 'node', format: 'cjs', write: false, external: ['react', 'react-dom', 'react-dom/server'], jsx: 'automatic' }).outputFiles[0].text;
 const module = { exports: {} as Record<string, ComponentType<Record<string, unknown>>> };
 runInNewContext(bundle, { module, exports: module.exports, require: createRequire(import.meta.url) });
 

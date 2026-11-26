@@ -118,7 +118,7 @@ test('real Store recovers a retained case version instead of silently upgrading 
   const first = loadStore(browser, fetcher);
   first.startNavigation('user:version-test'); first.acceptNextPatient('gi-004'); await flush();
   const p = first.getState().polyclinic.patient!;
-  assert.equal(p.caseVersion, '1.2.0');
+  assert.equal(p.caseVersion, '1.3.0');
   view = { attemptId: p.investigationAttemptId!, caseId: p.case.id, caseVersion: '1.1.0',
     variantSeed: p.variantSeed, clientAttemptId: p.encounterAttemptId, createdAt: p.arrivedAt / 1000, expiresAt: Date.now() / 1000 + 100,
     patientProfile: { displayName: p.case.name, age: p.case.age, chiefComplaint: p.case.chiefComplaint },

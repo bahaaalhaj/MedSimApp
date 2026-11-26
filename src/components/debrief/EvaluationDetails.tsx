@@ -2,6 +2,7 @@ import { ActionChips } from './ActionChips';
 import { CriterionCard, type CriterionCitation } from './CriterionCard';
 import { DomainRing } from './DomainRing';
 import { ConsultationManagement } from './ConsultationManagement';
+import { FrozenResults } from '../examine/ResultsTab';
 import type { CaseEvaluationInput, CriterionResult } from '../../agents/evaluationSchema';
 import type { ActivePatient, LearnerPatientCase } from '../../game/types';
 import { elapsedConsultationMs, formatConsultationTime, frozenConsultationTiming } from '../../game/consultationTiming';
@@ -23,13 +24,14 @@ export function EvaluationDetails({ evaluation, patient, c, resolveCitation }: E
     ?? (frozenConsultationTiming(patient) ? elapsedConsultationMs(patient) : null);
   const elapsedLabel = elapsedMs === null ? 'Duration not recorded' : `${formatConsultationTime(elapsedMs)} min:sec`;
   const postSubmission = evaluation.post_submission;
-  const totalRaw = Object.values(evaluation.domain_scores).reduce((sum, score) => sum + score.raw, 0);
+  const totalRaw = evaluation.image_assistance?.final_score ?? Object.values(evaluation.domain_scores).reduce((sum, score) => sum + score.raw, 0);
   const totalMax = Object.values(evaluation.domain_scores).reduce((sum, score) => sum + score.max, 0);
 
   return (
     <>
       <details className="plush debrief-details"><summary>Domain scores</summary><div>
         <p style={{ fontWeight: 800, marginTop: 0 }}>Raw points: {totalRaw}/{totalMax}{totalMax > 0 && <> · Normalized percentage: {(100 * totalRaw / totalMax).toFixed(1)}%</>}</p>
+        {evaluation.image_assistance && <p>Base score: {evaluation.image_assistance.base_score}/{totalMax}. Distinct investigation explanations: {evaluation.image_assistance.explanation_count}. Assistance deduction: {evaluation.image_assistance.deduction} points (maximum 3). Final score: {evaluation.image_assistance.final_score}/{totalMax}. Domain weights and critical-fail rules are unchanged.</p>}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 14 }}>
           {evaluation.domain_scores.data_gathering.max > 0 && <DomainRing label="Data gathering" score={evaluation.domain_scores.data_gathering} />}
           {evaluation.domain_scores.clinical_management.max > 0 && <DomainRing label="Clinical management" score={evaluation.domain_scores.clinical_management} />}
@@ -58,6 +60,7 @@ export function EvaluationDetails({ evaluation, patient, c, resolveCitation }: E
 
       <details className="plush debrief-details"><summary>Recorded actions and investigations</summary>
         <ActionChips patient={patient} c={c} />
+        {patient.investigationAttemptId && Array.isArray(patient.investigationOrders) && Array.isArray(patient.orderedTestIds) && Array.isArray(patient.completedTestIds) && <details><summary>Review investigation results (free learning)</summary><FrozenResults key={patient.investigationAttemptId} patient={patient} /></details>}
       </details>
 
       {postSubmission && (

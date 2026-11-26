@@ -31,7 +31,7 @@ const EXPECTED_SHEETS = [
   'Case_Investigation_Matrix','Laboratory_Results','Imaging_Results','Investigation_Reference_Matrix',
   'Image_Provenance','Investigation_Issues','Investigation_Audit_Summary',
   'Differential_Diagnoses','Management','Medications','Rubric_Criteria','Learning_Objectives','References',
-  'Case_Reference_Matrix','Review_Records','Legacy_Migration','Issues','Content_Changes','Content_Source_Map','Content_Review_Queue','Export_Summary',
+  'Case_Reference_Matrix','Review_Records','Legacy_Migration','Issues','Content_Changes','Content_Source_Map','Content_Review_Queue','Codex_Handoff','Review_Corrections','Image_Workflow','Image_Assets','Image_Requests','Image_Case_Coverage','Image_Gallery','Export_Summary',
 ] as const;
 const TEAL = '#075E5B';
 const LIGHT_TEAL = '#DCEFED';
@@ -87,6 +87,10 @@ function matrixFor(headers: readonly string[], rows: Row[]): Array<Array<Row[str
 }
 
 function widthFor(header: string): number {
+  if (['value', 'canonical_content', 'original_report', 'clinical_limit'].includes(header)) return 70;
+  if (['review_state', 'disclosure'].includes(header)) return 56;
+  if (header === 'private_original') return 42;
+  if (['source_case_version', 'current_case_version'].includes(header)) return 23;
   if (header.includes('url')) return 42;
   if (header.includes('description') || header.includes('rationale') || header.includes('evidence') || header.includes('notes') || header.includes('history') || header.includes('result') || header.includes('complaint') || header.includes('finding') || header.includes('requirement') || header.includes('limitations') || header.includes('source_files')) return 44;
   if (header.includes('hash')) return 28;
@@ -201,6 +205,7 @@ function reviewClinicalPayload(model: ExportModel) {
     reviewRecords: model.reviewRecords,
     legacyMappings: model.legacyMappings,
     issues: model.issues,
+    imagingReview: Object.fromEntries(Object.entries(model.sheets).filter(([name]) => name.startsWith('Image_') || ['Codex_Handoff','Review_Corrections'].includes(name))),
     contentReview: {
       changes: model.sheets.Content_Changes,
       sourceMap: model.sheets.Content_Source_Map,
@@ -320,7 +325,7 @@ async function createWorkbook(model: ExportModel, artifact: any): Promise<any> {
   return workbook;
 }
 
-async function validateSavedWorkbook(path: string, model: ExportModel, artifact: any): Promise<void> {
+export async function validateSavedWorkbook(path: string, model: ExportModel, artifact: any, renderSheets?: ReadonlySet<string>): Promise<void> {
   const input = await artifact.FileBlob.load(path);
   const workbook = await artifact.SpreadsheetFile.importXlsx(input);
   const sheetNames = workbook.worksheets.items.map((sheet: any) => sheet.name);
@@ -345,6 +350,7 @@ async function validateSavedWorkbook(path: string, model: ExportModel, artifact:
         throw new Error('Export_Summary semantic checksum does not match the canonical review model.');
       }
     }
+    if (renderSheets && !renderSheets.has(sheetName)) continue;
     const preview = await workbook.render({ sheetName, range: sheetName === 'Export_Summary' ? 'A1:H18' : `A1:${columnName(Math.min((SHEET_COLUMNS[sheetName as SheetName]?.length ?? 8) - 1, 7))}${Math.min((model.sheets[sheetName as SheetName]?.length ?? 12) + 1, 13)}`, scale: 1, format: 'png' });
     const previewBytes = new Uint8Array(await preview.arrayBuffer());
     if (previewBytes.length < 500) throw new Error(`${sheetName} preview was unexpectedly small.`);
@@ -357,7 +363,7 @@ async function validateSavedWorkbook(path: string, model: ExportModel, artifact:
   if (errors.ndjson && /"match"/.test(errors.ndjson)) throw new Error(`Formula error detected: ${errors.ndjson.slice(0, 2000)}`);
 }
 
-async function normalizeXlsxContainer(path: string): Promise<void> {
+export async function normalizeXlsxContainer(path: string): Promise<void> {
   const unpacked = unzipSync(await readFile(path));
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();

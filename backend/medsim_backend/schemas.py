@@ -28,6 +28,18 @@ class InvestigationOrderRequest(BaseModel):
     indication: str = ""
 
 
+class ImageDeliveryReceipt(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    deliveryToken: str = Field(min_length=20, max_length=100)
+    state: Literal['ready', 'load-failed', 'decode-failed', 'inaccessible']
+
+
+class ImageExplanationRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    requestId: str = Field(min_length=12, max_length=100)
+    confirmed: Literal[True]
+
+
 class AttemptExaminationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     actionId: str = Field(min_length=1, max_length=120)

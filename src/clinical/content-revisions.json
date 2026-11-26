@@ -256,8 +256,8 @@
   "draftCases": [
     {
       "caseId": "allergy-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -380,7 +380,7 @@
         ],
         "sourceSection": "7.8–7.10; 9.1–9.3",
         "comparison": "Allergen testing should follow the seasonal history; routine blood screening is not a substitute.",
-        "qualifiedReviewAction": "Review the proposed grass-specific IgE and social context; keep total IgE alone outside this selection.",
+        "qualifiedReviewAction": "Review the proposed grass-specific IgE and social context; keep total IgE alone outside this selection. [CL-03] Apply case-specific conditional laboratory selection.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -394,8 +394,8 @@
     },
     {
       "caseId": "allergy-004",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -519,8 +519,8 @@
     },
     {
       "caseId": "allergy-006",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -686,8 +686,8 @@
     },
     {
       "caseId": "card-001",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -811,8 +811,8 @@
     },
     {
       "caseId": "card-002",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -906,8 +906,8 @@
     },
     {
       "caseId": "card-003",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -987,7 +987,7 @@
         ],
         "sourceSection": "1.2.2–1.2.12",
         "comparison": "NT-proBNP and echocardiography are already modeled. The shared BNP catalogue name does not match the authored NT-proBNP analyte.",
-        "qualifiedReviewAction": "Reconcile the case-specific assay label and review renal/thyroid/urine context without inventing missing values.",
+        "qualifiedReviewAction": "Reconcile the case-specific assay label and review renal/thyroid/urine context without inventing missing values. [CL-07] Use the corrected limited report; do not guess the assay threshold. [CL-10] Apply case-specific assay naming; version any master-catalogue migration and preserve old snapshots.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -1001,8 +1001,8 @@
     },
     {
       "caseId": "ctv-002",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1096,8 +1096,8 @@
     },
     {
       "caseId": "ctv-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1191,8 +1191,8 @@
     },
     {
       "caseId": "ctv-009",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1331,8 +1331,8 @@
     },
     {
       "caseId": "derm-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1439,8 +1439,8 @@
     },
     {
       "caseId": "derm-003",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1534,8 +1534,8 @@
     },
     {
       "caseId": "derm-008",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1672,8 +1672,8 @@
     },
     {
       "caseId": "endo-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1767,8 +1767,8 @@
     },
     {
       "caseId": "endo-002",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -1875,8 +1875,8 @@
     },
     {
       "caseId": "endo-004",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2066,7 +2066,7 @@
         ],
         "sourceSection": "1.2.1–1.2.3; 1.9.9–1.9.11",
         "comparison": "Preconception glycaemic assessment is relevant; the 2023 ultrasound wording in the legacy result also needs reconciliation.",
-        "qualifiedReviewAction": "Review OGTT preparation, androgen testing and the old follicle-count report; personal reproductive choices remain separate synthetic facts.",
+        "qualifiedReviewAction": "Review OGTT preparation, androgen testing and the old follicle-count report; personal reproductive choices remain separate synthetic facts. [CL-08] Keep the historical observation but qualify its diagnostic sufficiency.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -2080,8 +2080,8 @@
     },
     {
       "caseId": "ent-003",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2188,8 +2188,8 @@
     },
     {
       "caseId": "ent-004",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2282,7 +2282,7 @@
         ],
         "sourceSection": "Key action statements 1a and 3a",
         "comparison": "Typical positional vertigo is not established by a normal CT; imaging is conditional on atypical features or unresolved assessment.",
-        "qualifiedReviewAction": "UK applicability of the international pathway and the unmodeled positional findings require clinical review; do not reintroduce an Examination tab.",
+        "qualifiedReviewAction": "UK applicability of the international pathway and the unmodeled positional findings require clinical review; do not reintroduce an Examination tab. [CL-01] Apply conditional selection and test that typical BPPV does not imply routine imaging.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -2296,8 +2296,8 @@
     },
     {
       "caseId": "ent-010",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2407,7 +2407,7 @@
         ],
         "sourceSection": "1.1.2; 1.5.1",
         "comparison": "An IAC MRI report does not replace audiological characterisation of sudden hearing loss.",
-        "qualifiedReviewAction": "Review urgent audiometry and ensure it never delays the immediate referral pathway.",
+        "qualifiedReviewAction": "Review urgent audiometry and ensure it never delays the immediate referral pathway. Workbook correction: Recent sudden unexplained hearing loss requires immediate ENT/emergency referral to be seen within 24 hours under NICE NG98 1.1.2. Assess external/middle-ear causes and neurological red flags. Audiometry and any indicated imaging must not delay referral. [CL-04] Make the within-24-hour referral explicit; specialist MRI must not delay it.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -2421,8 +2421,8 @@
     },
     {
       "caseId": "gi-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2546,8 +2546,8 @@
     },
     {
       "caseId": "gi-004",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2675,7 +2675,8 @@
           "limitations": [
             "Authored fictional result, not a value extracted from a guideline.",
             "No universal reference interval is asserted. Method, specimen and clinical context require reviewer confirmation.",
-            "Must not delay safety escalation; no additional grading eligibility."
+            "Must not delay safety escalation; no additional grading eligibility.",
+            "The fictional weak-reactive interpretation requires a defined laboratory assay/cut-off in the reviewed scenario; 14 U/mL is not a universal positive threshold. Link gluten exposure and the conditional EMA/specialist pathway."
           ]
         },
         {
@@ -2714,7 +2715,7 @@
         ],
         "sourceSection": "1.1.1; 1.1.3–1.1.5; 1.2.2",
         "comparison": "Paired total IgA and IgA tTG are a material omission; weak positivity needs the specified confirmation pathway.",
-        "qualifiedReviewAction": "Review gluten exposure, paired serology, local tTG interpretation and conditional EMA together. Do not infer the CBC unit or automatically score these additions.",
+        "qualifiedReviewAction": "Review gluten exposure, paired serology, local tTG interpretation and conditional EMA together. Do not infer the CBC unit or automatically score these additions. [CL-09] Remove the identified unsupported exclusion links; audit the shared automatic-link generator.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -2728,8 +2729,8 @@
     },
     {
       "caseId": "gi-005",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2823,8 +2824,8 @@
     },
     {
       "caseId": "gs-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -2918,8 +2919,8 @@
     },
     {
       "caseId": "gs-004",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3026,8 +3027,8 @@
     },
     {
       "caseId": "gs-007",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3134,8 +3135,8 @@
     },
     {
       "caseId": "heme-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3258,7 +3259,7 @@
         ],
         "sourceSection": "2019 retained diagnostic recommendations; current 2026 therapy scope",
         "comparison": "The bleeding presentation needs review of CBC/morphology and alternative causes; the old source URL could not be fully retrieved.",
-        "qualifiedReviewAction": "Verify the complete diagnostic source and the drafted blood film; obtain adult haematology sign-off before publication. No new therapy is introduced.",
+        "qualifiedReviewAction": "Verify the complete diagnostic source and the drafted blood film; obtain adult haematology sign-off before publication. No new therapy is introduced. Workbook correction: Marked thrombocytopenia with mucosal bleeding requires prompt specialist assessment of bleeding severity, count units, trend, and whether ITP is newly diagnosed. ASH 2019 recommendation 2a conditionally suggests hospital admission for newly diagnosed adults below 20 ×10^9/L even with minor mucocutaneous bleeding. The legacy value 18,000 lacks an explicit unit, which must be reconciled. Do not infer safe routine outpatient care from otherwise stable observations. [CL-14] Apply the qualified summary and urgent triage. Verify count units and diagnosis status before an admission rule. [REF-02] Use the accessible route and exact adult sections. Source access is not clinical approval.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -3272,8 +3273,8 @@
     },
     {
       "caseId": "heme-002",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3411,8 +3412,8 @@
     },
     {
       "caseId": "heme-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3550,8 +3551,8 @@
     },
     {
       "caseId": "id-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3688,8 +3689,8 @@
     },
     {
       "caseId": "id-004",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3796,8 +3797,8 @@
     },
     {
       "caseId": "id-010",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -3904,8 +3905,8 @@
     },
     {
       "caseId": "im-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4044,8 +4045,8 @@
     },
     {
       "caseId": "im-004",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4139,8 +4140,8 @@
     },
     {
       "caseId": "im-005",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4234,8 +4235,8 @@
     },
     {
       "caseId": "neph-001",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4336,7 +4337,8 @@
           "limitations": [
             "Authored fictional result, not a value extracted from a guideline.",
             "No universal reference interval is asserted. Method, specimen and clinical context require reviewer confirmation.",
-            "Must not delay safety escalation; no additional grading eligibility."
+            "Must not delay safety escalation; no additional grading eligibility.",
+            "Under NICE NG203, ACR between 3 and 70 mg/mmol should be confirmed in a subsequent early-morning sample; this single 24 mg/mmol result is not that confirmation."
           ]
         }
       ],
@@ -4360,8 +4362,8 @@
     },
     {
       "caseId": "neph-002",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4468,8 +4470,8 @@
     },
     {
       "caseId": "neph-008",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4549,7 +4551,7 @@
         ],
         "sourceSection": "1.1.1; 1.3 detecting AKI",
         "comparison": "Current creatinine must be compared with an actual baseline; no baseline value is authored in the source.",
-        "qualifiedReviewAction": "Author/review a longitudinal renal-function scenario if needed. Do not manufacture a normal prior creatinine to force an AKI stage.",
+        "qualifiedReviewAction": "Verify the date, units and provenance of the existing 0.9 baseline before staging AKI. Do not author a second baseline or assume chronicity from an undated value. [CL-15] Correct queue. Verify baseline date/units rather than creating another value.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -4563,8 +4565,8 @@
     },
     {
       "caseId": "neuro-001",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4671,8 +4673,8 @@
     },
     {
       "caseId": "neuro-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4766,8 +4768,8 @@
     },
     {
       "caseId": "neuro-005",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4874,8 +4876,8 @@
     },
     {
       "caseId": "nsg-002",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -4969,8 +4971,8 @@
     },
     {
       "caseId": "nsg-004",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5064,8 +5066,8 @@
     },
     {
       "caseId": "nsg-006",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5172,8 +5174,8 @@
     },
     {
       "caseId": "obgyn-002",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5318,7 +5320,7 @@
         ],
         "sourceSection": "1.5.1–1.5.3; diagnostic service context",
         "comparison": "Urine pregnancy testing, pelvic imaging and blood-group context already exist, but modality and urgency require explicit review.",
-        "qualifiedReviewAction": "Review instability and early-pregnancy assessment first. Do not create a reassuring isolated hCG result or delay urgent care for serial tests.",
+        "qualifiedReviewAction": "Review instability and early-pregnancy assessment first. Do not create a reassuring isolated hCG result or delay urgent care for serial tests. Workbook correction: Severe pelvic pain with tachycardia and low blood pressure in a possible early pregnancy requires direct emergency assessment for ectopic pregnancy and haemodynamic compromise. Do not delay transfer for routine outpatient investigation or serial testing. Further diagnosis and treatment belong to the emergency gynaecology pathway. [CL-13] Apply the emergency pathway summary; do not delay escalation for routine tests.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -5332,8 +5334,8 @@
     },
     {
       "caseId": "obgyn-003",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5479,8 +5481,8 @@
     },
     {
       "caseId": "obgyn-006",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5626,8 +5628,8 @@
     },
     {
       "caseId": "onc-001",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5751,8 +5753,8 @@
     },
     {
       "caseId": "onc-007",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5876,8 +5878,8 @@
     },
     {
       "caseId": "onc-008",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -5971,8 +5973,8 @@
     },
     {
       "caseId": "oph-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6126,7 +6128,7 @@
         ],
         "sourceSection": "1.1.1; 1.2.1",
         "comparison": "CBC does not supply glaucoma assessment: pressure, visual fields and optic-nerve/angle context are important omissions.",
-        "qualifiedReviewAction": "Review the two proposed reports together with corneal thickness, angle and optic-nerve findings; do not diagnose from IOP alone.",
+        "qualifiedReviewAction": "Review the two proposed reports together with corneal thickness, angle and optic-nerve findings; do not diagnose from IOP alone. CBC is now conditional in this workbook. Review tonometry, fields, optic nerve, angle and corneal thickness together before activating new diagnostic claims. [CL-02] Apply conditional CBC and remove the identified unsupported links. Keep new eye-test drafts gated.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -6140,8 +6142,8 @@
     },
     {
       "caseId": "oph-002",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6265,8 +6267,8 @@
     },
     {
       "caseId": "oph-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6390,8 +6392,8 @@
     },
     {
       "caseId": "ortho-001",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6485,8 +6487,8 @@
     },
     {
       "caseId": "ortho-004",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6623,8 +6625,8 @@
     },
     {
       "caseId": "ortho-008",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6704,7 +6706,7 @@
         ],
         "sourceSection": "1.2.2",
         "comparison": "Ankle/foot X-ray selection depends on Ottawa criteria; weight-bearing limitation alone is not every criterion.",
-        "qualifiedReviewAction": "Record the actual bony tenderness and four-step assessment under clinical review before changing imaging eligibility.",
+        "qualifiedReviewAction": "Record the actual bony tenderness and four-step assessment under clinical review before changing imaging eligibility. [CL-06] Keep clinical decision rules separate from the radiograph report.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -6718,8 +6720,8 @@
     },
     {
       "caseId": "peds-001",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6813,8 +6815,8 @@
     },
     {
       "caseId": "peds-002",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -6894,7 +6896,7 @@
         ],
         "sourceSection": "1.1.5–1.1.6; scope limitations",
         "comparison": "The source concerns diagnosis and chronic asthma care, not a complete acute-attack management protocol.",
-        "qualifiedReviewAction": "An appropriate current UK acute paediatric asthma pathway is still needed before authoring further acute test values. Existing escalation remains unchanged.",
+        "qualifiedReviewAction": "An appropriate current UK acute paediatric asthma pathway is still needed before authoring further acute test values. Existing escalation remains unchanged. Workbook correction: Current observations include acute-severe asthma features in a child over 5. Arrange immediate hospital assessment and the applicable acute paediatric asthma pathway. Do not delay escalation for routine investigations or grade severity from peak flow alone. Exact prescribing remains outside this workbook review. [CL-05] Preserve values, correct the narrative and escalation. Review project triage mapping; do not label life-threatening solely from these values.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -6908,8 +6910,8 @@
     },
     {
       "caseId": "peds-005",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7003,8 +7005,8 @@
     },
     {
       "caseId": "pmr-001",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7098,8 +7100,8 @@
     },
     {
       "caseId": "pmr-003",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7193,8 +7195,8 @@
     },
     {
       "caseId": "pmr-005",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7288,8 +7290,8 @@
     },
     {
       "caseId": "psych-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7383,8 +7385,8 @@
     },
     {
       "caseId": "psych-002",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7491,8 +7493,8 @@
     },
     {
       "caseId": "psych-010",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7599,8 +7601,8 @@
     },
     {
       "caseId": "pulm-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7701,7 +7703,8 @@
           "limitations": [
             "Authored fictional result, not a value extracted from a guideline.",
             "No universal reference interval is asserted. Method, specimen and clinical context require reviewer confirmation.",
-            "Must not delay safety escalation; no additional grading eligibility."
+            "Must not delay safety escalation; no additional grading eligibility.",
+            "The adult NICE NG245 FeNO diagnostic threshold is 50 ppb in the specified pathway. The fictional 48 ppb does not meet that threshold by itself and does not exclude asthma."
           ]
         }
       ],
@@ -7725,8 +7728,8 @@
     },
     {
       "caseId": "pulm-002",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -7861,7 +7864,8 @@
           "limitations": [
             "Authored fictional result, not a value extracted from a guideline.",
             "No universal reference interval is asserted. Method, specimen and clinical context require reviewer confirmation.",
-            "Must not delay safety escalation; no additional grading eligibility."
+            "Must not delay safety escalation; no additional grading eligibility.",
+            "The pre-existing GOLD 2 label is not established without a justified post-bronchodilator FEV1 percent predicted. Do not invent the predicted value."
           ]
         }
       ],
@@ -7871,7 +7875,7 @@
         ],
         "sourceSection": "1.1.4–1.1.5",
         "comparison": "Post-bronchodilator spirometry is absent despite a chronic obstructive presentation.",
-        "qualifiedReviewAction": "Review technical quality and longitudinal severity; do not apply guessed ABG units or predicted lung volumes.",
+        "qualifiedReviewAction": "Review technical quality and longitudinal severity; do not apply guessed ABG units or predicted lung volumes. The GOLD 2 label cannot be verified from absolute FEV1 or FEV1/FVC alone; obtain a justified percent-predicted value or qualify the airflow grade. [CL-16] Keep numeric draft; obtain a justified percent-predicted value or qualify the grade during clinical review.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -7885,8 +7889,8 @@
     },
     {
       "caseId": "pulm-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -8023,8 +8027,8 @@
     },
     {
       "caseId": "rheum-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -8148,8 +8152,8 @@
     },
     {
       "caseId": "rheum-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -8286,8 +8290,8 @@
     },
     {
       "caseId": "rheum-005",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -8380,7 +8384,7 @@
         ],
         "sourceSection": "1.2 diagnosing spondyloarthritis in specialist care",
         "comparison": "The lumbar MRI ID is being used for a sacroiliac-joint report, a modality/protocol mismatch.",
-        "qualifiedReviewAction": "Review a dedicated sacroiliac/inflammatory-back-pain protocol and catalogue correction without copying a generic normal HLA-B27 result.",
+        "qualifiedReviewAction": "Review a dedicated sacroiliac/inflammatory-back-pain protocol and catalogue correction without copying a generic normal HLA-B27 result. [CL-12] Add the appropriate inflammatory-back-pain protocol/ID with backward compatibility.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },
@@ -8394,8 +8398,8 @@
     },
     {
       "caseId": "uro-001",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -8554,8 +8558,8 @@
     },
     {
       "caseId": "uro-003",
-      "baseCaseVersion": "1.1.0",
-      "proposedCaseVersion": "1.2.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -8662,8 +8666,8 @@
     },
     {
       "caseId": "uro-006",
-      "baseCaseVersion": "1.2.0",
-      "proposedCaseVersion": "1.3.0",
+      "baseCaseVersion": "1.3.0",
+      "proposedCaseVersion": "1.4.0",
       "reviewStatus": "clinical-review",
       "reviewerId": null,
       "reviewerName": null,
@@ -8743,7 +8747,7 @@
         ],
         "sourceSection": "Acute scrotum: diagnostic evaluation and recommendations",
         "comparison": "The primary source is paediatric/adolescent guidance and the case is age 19; UK adult applicability needs explicit review.",
-        "qualifiedReviewAction": "Doppler must not delay surgical assessment or falsely exclude torsion. Reconcile the approximate yesterday/12-hour wording without changing the urgent pathway.",
+        "qualifiedReviewAction": "Doppler must not delay surgical assessment or falsely exclude torsion. Reconcile the approximate yesterday/12-hour wording without changing the urgent pathway. Workbook correction: Suspected testicular torsion is a time-critical surgical emergency. Arrange immediate surgical/urology assessment. Doppler, if used in an appropriate pathway, must not delay definitive assessment or be used alone to exclude torsion. No routine outpatient observation plan applies to this presentation. [CL-11] Apply corrected triage/display wording; reconcile adult age-19 applicability and a dedicated scrotal-Doppler ID without delaying surgery.",
         "reviewStatus": "source-review-not-clinical-approval",
         "scope": "UK-first outpatient educational scenario; no prescription or assessment-policy changes"
       },

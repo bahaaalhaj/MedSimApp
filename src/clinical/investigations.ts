@@ -3,7 +3,7 @@ import { validInvestigationResult } from './investigationResultValidation.ts';
 import type { DifferentialDiagnosis, CaseInvestigation, InvestigationCategory, InvestigationResult } from './types.ts';
 
 const MICROBIOLOGY = new Set(['urine-cx', 'blood-cx', 'stool-cx', 'strep-radt', 'flu-swab', 'covid-swab', 'h-pylori', 'hiv', 'hep-b', 'hep-c', 'rpr']);
-const CARDIAC = new Set(['ecg', 'echo', 'troponin', 'bnp']);
+const CARDIAC = new Set(['ecg', 'echo', 'troponin', 'bnp', 'nt-probnp']);
 const PHYSIOLOGICAL = new Set(['peak-flow', 'spirometry', 'audiometry', 'eeg', 'emg-ncs', 'visual-field']);
 const PATHOLOGY = new Set(['skin-biopsy', 'pap-smear']);
 const BEDSIDE = new Set(['glucose', 'urine-hcg', 'pocus', 'fundoscopy']);
