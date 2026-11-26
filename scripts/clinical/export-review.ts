@@ -397,8 +397,9 @@ export async function normalizeXlsxContainer(path: string): Promise<void> {
 }
 
 export function validateReviewWorkbookStructure(path: string, model: ExportModel): void {
-  const sheets: Array<{ name: string; tables: Array<{ row: number; headers: readonly string[]; rows: number }> }> = Object.entries(model.sheets).map(([name, rows]) => ({
-    name, tables: [{ row: 1, headers: [...SHEET_COLUMNS[name as SheetName]], rows: rows.length }],
+  const sheets: Array<{ name: string; tables: Array<{ row: number; headers: readonly string[]; rows: number; values?: Array<Array<Row[string]>> }> }> = Object.entries(model.sheets).map(([name, rows]) => ({
+    name, tables: [{ row: 1, headers: [...SHEET_COLUMNS[name as SheetName]], rows: rows.length,
+      values: rows.map((row) => SHEET_COLUMNS[name as SheetName].map((header) => cellValue(row[header] ?? null))) }],
   }));
   sheets.push({ name: 'Export_Summary', tables: [
     { row: 4, headers: METADATA_HEADERS, rows: 1 },
@@ -408,7 +409,7 @@ export function validateReviewWorkbookStructure(path: string, model: ExportModel
   // read-only check independent of the optional Codex workbook rendering tool.
   execFileSync('python', [fileURLToPath(new URL('./verify-review-workbook.py', import.meta.url)), path], {
     input: JSON.stringify({ sheetNames: EXPECTED_SHEETS, sheets, semanticChecksum: model.exportMetadata.semantic_checksum }),
-    encoding: 'utf8', maxBuffer: 1024 * 1024, stdio: 'pipe',
+    encoding: 'utf8', maxBuffer: 1024 * 1024, stdio: 'pipe', env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
   });
 }
 

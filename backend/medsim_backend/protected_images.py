@@ -10,6 +10,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / 'docs/generated/image-release-manifest.server.json'
 ASSET_ROOT = ROOT / 'docs/generated/private-images'
+APPROVED_RELEASES = {'qualified-review-approved', 'owner-confirmed-clinical-review-approved'}
 
 
 class ProtectedImages:
@@ -21,13 +22,13 @@ class ProtectedImages:
 
     def resolve(self, case_id: str, version: str, test_id: str, report: str) -> dict[str, Any] | None:
         row = self.mappings.get((case_id, version, test_id))
-        if not row or (row.get('caseId'), row.get('caseVersion'), row.get('investigationId')) != (case_id, version, test_id) or row.get('clinicalRelease') != 'qualified-review-approved' or row.get('reportSha256') != hashlib.sha256(report.encode()).hexdigest():
+        if not row or (row.get('caseId'), row.get('caseVersion'), row.get('investigationId')) != (case_id, version, test_id) or row.get('clinicalRelease') not in APPROVED_RELEASES or row.get('reportSha256') != hashlib.sha256(report.encode()).hexdigest():
             return None
         return row.copy()
 
     def read(self, row: dict[str, Any]) -> bytes:
         current = self.mappings.get((row.get('caseId'), row.get('caseVersion'), row.get('investigationId')))
-        if not current or current.get('clinicalRelease') != 'qualified-review-approved' or any(current.get(field) != row.get(field) for field in ('sha256', 'reportSha256', 'file')):
+        if not current or current.get('clinicalRelease') not in APPROVED_RELEASES or any(current.get(field) != row.get(field) for field in ('sha256', 'reportSha256', 'file', 'clinicalRelease', 'reviewId')):
             raise ValueError('Protected image release is no longer available')
         name = row.get('file', '')
         if not re.fullmatch(r'[a-f0-9]{64}\.png', name):

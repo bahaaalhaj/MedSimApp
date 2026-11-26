@@ -32,11 +32,15 @@ const expectedImages = new Set<string>(released.mappings.map((row: { file: strin
 const actualImages = paths.filter((path) => !path.endsWith('.py') && !/^docs\/generated\/(curation-manifest|investigation-manifest\.server|local-ai-manifest\.server|image-release-manifest\.server)\.json$/.test(path));
 if (actualImages.some((path) => !expectedImages.has(path)) || [...expectedImages].some((path) => !paths.includes(path))) throw new Error('Actual function packaging includes unexpected files or omits a released image');
 for (const path of expectedImages) {
-  const sha = createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex');
+  const data = readFileSync(resolve(root, path));
+  const sha = createHash('sha256').update(data).digest('hex');
   if (path !== `docs/generated/private-images/${sha}.png`) throw new Error('Packaged private image hash mismatch');
+  if (4 * Math.ceil(data.length / 3) > 4_000_000) throw new Error('Packaged image exceeds conservative binary/base64 response-size gate');
 }
+const largestImage = Math.max(0, ...[...expectedImages].map((path) => statSync(resolve(root, path)).size));
 const bytes = paths.reduce((sum, path) => sum + statSync(resolve(root, path)).size, 0);
 // Conservative project gate below Vercel's documented 500 MB Python function limit.
 // Actual Preview builder also measures installed Python dependencies and platform files.
 if (bytes > 200 * 1024 * 1024) throw new Error('Protected function source payload exceeds the project 200 MiB gate; prepare a private alternative before release');
 console.log(`PASS  actual Vercel source packaging: ${paths.length} files, ${bytes} bytes, ${expectedImages.size} released images; no authoring originals/workbook or unrelated runtime files`);
+console.log(`PASS  protected response sizes: largest PNG ${largestImage} bytes; base64 ${4 * Math.ceil(largestImage / 3)} bytes (below 4,000,000-byte project gate)`);

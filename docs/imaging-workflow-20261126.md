@@ -1,5 +1,7 @@
 # Workbook corrections and protected image investigation workflow
 
+This records the initial implementation before the subsequent owner-confirmed review. Current approval, release counts and device checklist are in [the image review release addendum](image-review-release-20261126.md); the zero-release statements below describe the earlier state.
+
 This iteration implements the owner-approved formative assistance policy and the prior workbook corrections on `fix/student-feedback-improvements`. It does not confer clinical approval or authorize a production deployment.
 
 ## Inputs and retained boundaries

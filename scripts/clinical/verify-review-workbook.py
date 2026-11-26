@@ -1,4 +1,4 @@
-"""Read-only OOXML structure/checksum check using Python's standard library.
+"""Read-only OOXML cell/structure/checksum check using Python's standard library.
 
 The expected structure comes from the canonical TypeScript export model on stdin.
 No clinical values are included in failure messages. Rendering remains an
@@ -102,6 +102,16 @@ def verify(path, expected):
                     if not any(actual.get(f'{column_name(column)}{row_index}') is not None
                                for column in range(1, len(headers) + 1)):
                         raise ValueError(f'{name}: missing populated row {row_index}')
+                for offset, values in enumerate(table.get('values', []), start=table['row'] + 1):
+                    for column, expected_value in enumerate(values, start=1):
+                        address = f'{column_name(column)}{offset}'
+                        saved_value = actual.get(address)
+                        # Empty exported strings are blank cells; booleans must
+                        # not compare equal to numeric 0/1 by Python coercion.
+                        if expected_value == '' and isinstance(expected_value, str):
+                            expected_value = None
+                        if saved_value != expected_value or isinstance(saved_value, bool) != isinstance(expected_value, bool):
+                            raise ValueError(f'{name}: canonical cell value mismatch at {address}')
             if name == 'Export_Summary':
                 if actual.get('Z5') != expected['semanticChecksum']:
                     raise ValueError('Export_Summary semantic checksum mismatch')

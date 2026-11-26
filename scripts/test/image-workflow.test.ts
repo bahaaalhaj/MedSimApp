@@ -12,13 +12,55 @@ import { sessionPercentage, type TrainingHistoryEntry } from '../../src/profile/
 test('all 56 handoff images and 77 mappings retain separate release and source provenance', () => {
   assert.equal(images.assets.length, 56);
   assert.equal(images.mappings.length, 77);
-  assert.equal(images.assets.filter((item) => item.owner_release_approval).length, 1);
+  assert.equal(images.assets.filter((item) => item.handoff_owner_release_approval).length, 1);
+  assert.equal(images.assets.every((item) => item.owner_release_approval), true);
   assert.equal(images.assets.every((item) => item.technicalCheck.decode === 'PNG-decoded'), true);
-  assert.deepEqual(buildImageReleasePayload().mappings, []);
+  const released = buildImageReleasePayload().mappings;
+  assert.equal(released.length, 52);
+  assert.equal(new Set(released.map((row) => row.sha256)).size, 47);
+  assert.equal(released.every((row) => row.clinicalRelease === 'owner-confirmed-clinical-review-approved'), true);
   const rows = buildImageMappings();
   assert.equal(rows.filter((row) => row.report_state === 'existing-formative-report' && row.asset_id).length, 52);
   assert.equal(rows.filter((row) => !row.asset_id).length, 16);
   assert.equal(buildImageReviewSheets().Image_Case_Coverage.length, 72);
+});
+
+test('owner confirmation records the supplied reviewer without invented professional credentials or content approval', () => {
+  assert.equal(images.imageReview.reviewerName, 'الدكتور محمد الأحمد');
+  assert.equal(images.imageReview.reviewedAt, '2026-11-26');
+  assert.equal(images.imageReview.reviewerIdentifierType, 'generated-internal-identifier-not-professional-registration');
+  for (const field of ['reviewerSpecialty', 'licenceNumber', 'reviewerCredentials', 'directSignedDocumentation'] as const) assert.equal(images.imageReview[field], null);
+  assert.equal(images.imageReview.independentlyVerified, false);
+  assert.equal(images.assets.every((row) => row.review_status === 'owner-confirmed-clinical-review-approved' && row.clinical_release_decision === 'approved'), true);
+  const rows = buildImageMappings();
+  assert.equal(rows.some((row) => row.report_changed_since_handoff), false);
+  assert.equal(rows.filter((row) => row.asset_id && row.reviewed_report_sha256 === row.current_report_sha256).length, 52);
+  const drafts = rows.filter((row) => row.report_state === 'inactive-draft-report');
+  assert.equal(drafts.length, 9);
+  assert.equal(drafts.every((row) => row.release_state === 'approved-image-inactive-content-pending' && row.inactive_reason?.includes('separate clinical-content approval')), true);
+  assert.equal(images.assets.filter((row) => !row.runtime_eligible).length, 9);
+  assert.equal(images.mappings.filter((row) => 'imageReviewApproval' in row).length, 61);
+  const model = buildExportModel({ generatedAt: 'fixture', gitCommit: 'fixture', workingTreeStatus: 'fixture' });
+  assert.equal(model.sheets.Investigations.filter((row) => row.imaging_present).length, 52);
+  assert.equal(model.sheets.Image_Provenance.filter((row) => row.synthetic).length, 52);
+});
+
+test('release rejects changed reports, versions, images and inconsistent approval evidence', () => {
+  const mapping = images.mappings.find((row) => 'releaseApproval' in row)!;
+  const approval = (mapping as unknown as { releaseApproval: Record<string, string> }).releaseApproval;
+  for (const [field, invalid] of [['caseVersion', 'old'], ['investigationId', 'wrong'], ['reportSha256', 'changed'], ['imageSha256', 'changed'], ['reviewerId', 'unbound-reviewer'], ['evidence', 'unverified-replacement']]) {
+    const before = approval[field];
+    try {
+      approval[field] = invalid;
+      assert.throws(() => buildImageReleasePayload(), /does not match|provenance/);
+    } finally { approval[field] = before; }
+  }
+  const report = mapping.report;
+  try {
+    mapping.report = `${report} Revised clinical interpretation.`;
+    assert.throws(() => buildImageReleasePayload(), /Changed handoff report/);
+  } finally { mapping.report = report; }
+  assert.equal(buildImageReleasePayload().mappings.length, 52);
 });
 
 test('distinct canonical assay/anatomical IDs retain old definitions and aliases', () => {

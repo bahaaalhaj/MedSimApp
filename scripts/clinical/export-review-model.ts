@@ -13,7 +13,7 @@ import type { CaseRubric, PatientCase, RubricCriterion } from '../../src/game/ty
 import type { ClinicalCase } from '../../src/clinical/types.ts';
 import { semanticSha256, stableStringify } from './generation-metadata.ts';
 import { buildContentReviewRows } from './content-review-model.ts';
-import { buildImageReviewSheets } from './image-review-model.ts';
+import { buildImageMappings, buildImageReviewSheets } from './image-review-model.ts';
 import { correctedSeverity, REVIEW_CORRECTIONS } from '../../src/clinical/review-corrections.ts';
 import historyDrafts from '../../src/clinical/history-drafts.json' with { type: 'json' };
 
@@ -59,8 +59,8 @@ export const SHEET_COLUMNS = {
   Codex_Handoff: ['field', 'value'],
   Review_Corrections: ['case_or_reference_id', 'field', 'canonical_content', 'clinical_approval_granted'],
   Image_Workflow: ['field', 'value'],
-  Image_Assets: ['asset_id', 'sha256', 'bytes', 'width', 'height', 'source_scope', 'review_status', 'owner_reported_approval', 'reviewer_name', 'reviewer_credentials', 'clinical_release_decision', 'technical_check', 'clinical_limit'],
-  Image_Requests: ['case_id', 'source_case_version', 'current_case_version', 'investigation_id', 'legacy_investigation_id', 'asset_id', 'image_sha256', 'original_report', 'current_report_sha256', 'report_state', 'reason', 'release_state', 'report_changed_since_handoff'],
+  Image_Assets: ['asset_id', 'sha256', 'bytes', 'width', 'height', 'source_scope', 'review_status', 'owner_reported_approval', 'reviewer_name', 'reviewer_credentials', 'clinical_release_decision', 'technical_check', 'clinical_limit', 'reviewer_id', 'reviewer_identifier_type', 'review_date', 'review_evidence', 'reviewer_specialty', 'licence_number', 'signed_documentation', 'independently_verified', 'runtime_eligible', 'inactive_reason'],
+  Image_Requests: ['case_id', 'source_case_version', 'current_case_version', 'investigation_id', 'legacy_investigation_id', 'asset_id', 'image_sha256', 'original_report', 'current_report_sha256', 'report_state', 'reason', 'release_state', 'report_changed_since_handoff', 'inactive_reason', 'reviewed_report_sha256', 'image_review_id', 'reviewer_id'],
   Image_Case_Coverage: ['case_id', 'patient_name', 'current_mapped_images', 'inactive_draft_images', 'unavailable_records', 'coverage_note'],
   Image_Gallery: ['asset_id', 'private_original', 'sha256', 'disclosure', 'review_state'],
 } as const;
@@ -218,13 +218,14 @@ function legacyManagement(rep: Representation): Row[] {
   });
 }
 
-function investigationRows(rep: Representation): Row[] {
+function investigationRows(rep: Representation, imageMappings: ReturnType<typeof buildImageMappings>): Row[] {
   const explicit = new Map((rep.canonical?.investigations ?? rep.legacy.testResults).map((result) => [result.testId, result]));
   const canonicalImaging = new Map((rep.canonical?.imaging ?? []).map((item) => [item.testId, item]));
   return TESTS.filter((test) => explicit.has(test.id)).map((test) => {
     const result = explicit.get(test.id) as any;
     const canonicalResult = rep.canonical ? result : null;
     const modeledInterpretation = canonicalImaging.get(test.id)?.interpretation;
+    const image = rep.canonical ? imageMappings.find((row) => row.case_id === rep.caseId && row.current_case_version === rep.caseVersion && row.investigation_id === test.id && row.release_state === 'released-exact-current-mapping') : undefined;
     return {
       export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion,
       test_id: test.id, test_name: canonicalResult?.name ?? test.name, test_category: test.category,
@@ -235,8 +236,8 @@ function investigationRows(rep: Representation): Row[] {
       appropriateness_classification: canonicalResult?.classification ?? null,
       result_source: result ? (rep.caseSystem === 'canonical' ? 'canonical-case-specific' : 'legacy-case-specific') : 'UNAVAILABLE / NOT MODELED',
       result_is_case_specific: Boolean(result?.result?.trim()), result_is_default: false, result_is_unavailable: !result?.result?.trim(),
-      imaging_present: false, imaging_id: null, imaging_url: null, imaging_source: null,
-      imaging_license: null, image_is_patient_specific: null,
+      imaging_present: Boolean(image), imaging_id: image?.asset_id ?? null, imaging_url: null, imaging_source: image ? 'protected-synthetic-illustration' : null,
+      imaging_license: null, image_is_patient_specific: image ? false : null,
       interpretation: modeledInterpretation ?? canonicalResult?.postSubmissionExplanation ?? null,
       learning_objective_ids: j([]), rubric_criterion_ids: j(canonicalResult?.rubricCriterionIds ?? []),
       reference_ids: j(canonicalResult?.referenceIds ?? []), source_file: result ? rep.sourceFile : 'src/data/defaultTestResults.ts',
@@ -281,6 +282,7 @@ function medicationRows(rep: Representation): Row[] {
 }
 
 export function buildExportModel(options: ExportBuildOptions): ExportModel {
+  const imageMappings = buildImageMappings();
   const legacy = legacyEntries();
   const specialtyByCase = new Map(legacy.map(({ specialtyId, patientCase }) => [patientCase.id, specialtyId]));
   const legacyById = new Map(legacy.map(({ patientCase }) => [patientCase.id, patientCase]));
@@ -340,7 +342,7 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
       reference_ids: j(criterion.referenceIds), rubric_origin: 'explicit-case-specific', source_file: CANONICAL_SOURCE,
     })) : legacyRubricRows(rep);
     const meds = medicationRows(rep);
-    const investigations = investigationRows(rep);
+    const investigations = investigationRows(rep, imageMappings);
     const management = c ? canonicalManagement(rep) : legacyManagement(rep);
     const refs = c ? [...c.references].sort() : refsFromLegacyRubric(rep.legacy.rubric ?? deriveAutoRubric(rep.legacy));
     const correctId = c?.correctDiagnosis.diagnosisId ?? rep.legacy.correctDiagnosisId;
@@ -423,6 +425,7 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
     sheets.Investigations.push(...investigations);
     if (c) for (const investigation of c.investigations) {
       const common = { export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion, investigation_id: investigation.testId };
+      const image = imageMappings.find((row) => row.case_id === c.caseId && row.current_case_version === c.caseVersion && row.investigation_id === investigation.testId && row.release_state === 'released-exact-current-mapping');
       sheets.Investigation_Catalogue.push({ ...common, name: investigation.name, category: investigation.category, role: investigation.role, availability: investigation.availability, reason: investigation.reason, turnaround_seconds: investigation.turnaroundSec, prerequisite: investigation.prerequisite ?? null, verification_status: investigation.verificationStatus, scoreable: investigation.scoreable });
       sheets.Case_Investigation_Roles.push({ ...common, role: investigation.role, selection_weight: investigation.role === 'essential' ? 2 : investigation.role === 'useful' ? 1 : 0, stewardship_effect: ['optional', 'not-indicated'].includes(investigation.role) ? 'avoid unless justified' : 'neutral', safety_effect: investigation.role === 'potentially-harmful' ? 'critical penalty if ordered' : 'none', rubric_criterion_ids: j(investigation.rubricCriterionIds) });
       sheets.Investigation_Results.push({ ...common, result_kind: investigation.structuredResult?.kind ?? null, structured_result: j(investigation.structuredResult), display_result: investigation.result, abnormal: investigation.abnormal, unit: investigation.units ?? null, reference_range: investigation.referenceRange ?? null, variability_notes: investigation.variabilityNotes ?? null });
@@ -433,10 +436,10 @@ export function buildExportModel(options: ExportBuildOptions): ExportModel {
       if (investigation.verificationStatus === 'unresolved') sheets.Investigation_Review_Queue.push({ ...common, verification_status: investigation.verificationStatus, scoreable: investigation.scoreable, review_reason: 'Legacy wording is ambiguous, generic, or lacks a sufficiently specific verified value/report.', recommended_reviewer: `${c.specialtyId} clinician`, resolution_status: 'open' });
       sheets.Case_Investigation_Matrix.push({ ...common, specialty: c.specialtyId, category: investigation.category, role: investigation.role, indication: investigation.reason, availability: investigation.availability, turnaround_seconds: investigation.turnaroundSec, scoreable: investigation.scoreable });
       const resultRow = { ...common, category: investigation.category, result_type: investigation.structuredResult?.kind ?? null, structured_result: j(investigation.structuredResult), units: investigation.units ?? null, reference_range: investigation.referenceRange ?? null, abnormality: investigation.structuredResult && 'abnormality' in investigation.structuredResult ? investigation.structuredResult.abnormality : investigation.abnormal ? 'abnormal' : 'normal', learner_visible_report: investigation.result };
-      if (investigation.category === 'imaging') sheets.Imaging_Results.push({ ...common, result_type: investigation.structuredResult?.kind ?? null, structured_report: j(investigation.structuredResult), learner_visible_report: investigation.result, limitations: j(investigation.limitations), turnaround_seconds: investigation.turnaroundSec, educational_image_status: 'Educational image not available for this case version.' });
+      if (investigation.category === 'imaging') sheets.Imaging_Results.push({ ...common, result_type: investigation.structuredResult?.kind ?? null, structured_report: j(investigation.structuredResult), learner_visible_report: investigation.result, limitations: j(investigation.limitations), turnaround_seconds: investigation.turnaroundSec, educational_image_status: image ? 'Protected synthetic illustration; image/report correspondence approved via owner confirmation, not independently verified.' : 'Educational image not available for this case version.' });
       else sheets.Laboratory_Results.push(resultRow);
       for (const referenceId of investigation.referenceIds) sheets.Investigation_Reference_Matrix.push({ ...common, reference_id: referenceId, verification_status: investigation.verificationStatus, scoreable: investigation.scoreable, clinical_field_supported: 'Investigation selection and interpretation pathway; exact simulated value remains pending clinician review.' });
-      if (investigation.category === 'imaging') sheets.Image_Provenance.push({ ...common, asset_id: null, source_type: null, attribution: null, license: null, original_url: null, synthetic: false, retention_status: 'No image retained; written case-specific report only.' });
+      if (investigation.category === 'imaging') sheets.Image_Provenance.push({ ...common, asset_id: image?.asset_id ?? null, source_type: image ? 'AI-generated educational illustration' : null, attribution: image ? 'Image/report review: project-owner confirmation of الدكتور محمد الأحمد, 2026-11-26; credentials not supplied; not independently verified.' : null, license: null, original_url: null, synthetic: Boolean(image), retention_status: image ? 'Exact original PNG retained in tracked protected function package; owner-bound delivery only.' : 'No image retained; written case-specific report only.' });
       if (investigation.verificationStatus === 'unresolved') sheets.Investigation_Issues.push({ ...common, severity: 'high', issue_code: 'RESULT_PENDING_CLINICIAN_VERIFICATION', description: 'Exact simulated value/report has not been independently verified.', blocks_scoring: true, status: 'open' });
     }
     if (c) sheets.Investigation_Audit_Summary.push({ export_case_key: rep.exportCaseKey, case_id: rep.caseId, case_version: rep.caseVersion, specialty: c.specialtyId, investigation_count: c.investigations.length, essential_count: c.investigations.filter((i) => i.role === 'essential').length, conditional_count: c.investigations.filter((i) => i.role === 'conditional').length, not_indicated_count: c.investigations.filter((i) => i.role === 'not-indicated').length, harmful_count: c.investigations.filter((i) => i.role === 'potentially-harmful').length, unresolved_count: c.investigations.filter((i) => i.verificationStatus === 'unresolved').length, scoreable_count: c.investigations.filter((i) => i.scoreable).length, audit_status: c.investigations.every((i) => i.verificationStatus === 'source-verified') ? 'verified' : 'clinical review required' });

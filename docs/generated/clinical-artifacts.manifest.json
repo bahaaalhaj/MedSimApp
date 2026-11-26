@@ -4,7 +4,7 @@
     "sourceFile": "src/clinical/cases.ts",
     "generatorCommand": "npm run clinical:generate",
     "canonicalSourceChecksum": "sha256:e47a09ece4120e4d836762afd5046a61a7015b828597ff8666a795d9dc3c0b59",
-    "semanticChecksum": "sha256:a283922833e8d690f46a177a09ee8c99a3b2e37accd3a7507351430c95cbdca3"
+    "semanticChecksum": "sha256:a753bf4fa6aa43897b0d3bfd1247b8d78e66d9b13b6819ab7805d59ba39adc47"
   },
   "schemaVersion": "1.0.0",
   "canonicalSource": "src/clinical/cases.ts",
@@ -34,7 +34,7 @@
     },
     {
       "path": "docs/generated/image-release-manifest.server.json",
-      "semanticChecksum": "sha256:62e44eac00284c08465b5fb323633ed8725a8d4b814c36200e87d204726cb645"
+      "semanticChecksum": "sha256:affdc5cb4ab7513e24bc3b92febba4e2d2bab560af48e0500e9e37356f40dad1"
     },
     {
       "path": "docs/generated/case-reference-matrix.csv",
@@ -46,11 +46,11 @@
     },
     {
       "path": "docs/generated/medsim-medical-cases-review.json",
-      "semanticChecksum": "sha256:65ed2416d0ce1563ef3399f8f82e5761bccae000bac2906a5af072766584c653"
+      "semanticChecksum": "sha256:0ea7c90adaca7c3ec1c3e9928d158e42acaa5e134c250ee26fb91b3a0655a4d6"
     },
     {
       "path": "docs/generated/medsim-medical-cases-review.xlsx",
-      "semanticChecksum": "sha256:560a1dbbeec797761615ef94af1c07eac7cf8c5974cb6b604600393d0c2d17c7"
+      "semanticChecksum": "sha256:92514bacb30adad6d3b7c21199e494bd761189a33c628cb9e820f72cdc43114c"
     }
   ]
 }

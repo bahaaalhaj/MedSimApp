@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '../..');
 const assets = resolve(root, process.argv[2] ?? 'dist', 'assets');
@@ -43,6 +44,15 @@ for (const mapping of imageManifest.mappings) if (mapping.report?.length >= 20) 
 for (const asset of imageManifest.assets) {
   if (productionJavaScript.includes(asset.relative_path) || productionJavaScript.includes(asset.sha256)) throw new Error('Protected image authoring data is bundled in the frontend');
 }
+const protectedHashes = new Set(imageManifest.assets.map((asset: { sha256: string }) => asset.sha256));
+function checkPublicImages(directory: string): void {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) checkPublicImages(path);
+    else if (/\.png$/i.test(entry.name) && protectedHashes.has(createHash('sha256').update(readFileSync(path)).digest('hex'))) throw new Error('Protected original image is present in the public frontend build');
+  }
+}
+checkPublicImages(resolve(root, process.argv[2] ?? 'dist'));
 const exposed = [...hiddenStrings].filter((value) => productionJavaScript.includes(value));
 if (exposed.length > 0) {
   throw new Error(`Production frontend contains ${exposed.length} server-only clinical truth string(s).`);

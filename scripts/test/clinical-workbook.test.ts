@@ -59,3 +59,8 @@ test('portable workbook verification checks table metadata and the saved semanti
   const table = Object.keys(unpacked).find((name) => name.startsWith('xl/tables/') && name.endsWith('.xml'))!;
   assert.throws(() => validateReviewWorkbookStructure(mutated(table, (xml) => xml.replace('name="export_case_key"', 'name="changed"')), model), /table headers mismatch/);
 });
+
+test('portable workbook verification rejects changed or mispaired data with an intact cached checksum', () => {
+  const sheet = 'xl/worksheets/sheet1.xml';
+  assert.throws(() => validateReviewWorkbookStructure(mutated(sheet, (xml) => xml.replace(/(<x:c\b[^>]*\br="B2"[^>]*>[\s\S]*?<x:v>)[\s\S]*?(<\/x:v>)/, '$1wrong-case$2')), model), /canonical cell value mismatch at B2/);
+});
