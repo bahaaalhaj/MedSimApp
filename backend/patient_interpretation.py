@@ -60,6 +60,7 @@ def interpretation_prompt(memory: PatientMemory, context: dict[str, Any] | None)
         'Use previous_fact_ids only to resolve a follow-up, never to create facts. '
         'Do not infer rash onset from tick-removal time, a negative finding from missing data, the patient illness from family history, '
         'medicine names from a diagnosis, or one symptom/location from another. '
+        'Marriage, current partnership and sexual activity are separate facts: never infer one from another, age, or pregnancy. '
         'Avoid broad sources when a more focused source answers the question. Select at most four nonduplicate IDs. '
         'If only part is supported select its IDs and set partial=true. If none is supported use status=unknown. '
         'For an ambiguous referent or meaning use status=clarify. Never answer diagnosis, treatment advice, hidden test results, '

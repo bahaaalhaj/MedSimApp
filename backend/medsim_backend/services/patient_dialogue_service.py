@@ -161,7 +161,10 @@ class PatientDialogueService:
                 # Missing or incomplete lexical retrieval is not authoritative
                 # absence: interpret against ALL patient-safe facts of this case.
                 incomplete = not matched_facts or not retrieval.immediate or (resolved is not None and any(part.reason for part in resolved.parts))
-                known_absence = resolved is not None and all(part.intent == 'patient-measurement' and part.reason == 'patient-knowledge-unavailable' for part in resolved.parts)
+                known_absence = resolved is not None and all(
+                    (part.intent == 'patient-measurement' and part.reason == 'patient-knowledge-unavailable')
+                    or (part.intent in {'marital-status', 'partnership-status'} and part.reason in {None, 'scenario-fact-missing', 'ambiguous-mapping'})
+                    for part in resolved.parts)
                 use_semantic = semantic_enabled() and internal_provenance not in {"protected-refusal", "deterministic-fact"} and incomplete and not known_absence
                 if use_semantic:
                     answer = None

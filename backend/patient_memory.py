@@ -46,7 +46,11 @@ DOMAIN_ALIASES: dict[str, tuple[str, ...]] = {
     "smoking": ("smoke", "smokes", "smoker", "smoking", "cigarette", "cigarettes", "tobacco"),
     "alcohol": ("alcohol", "beer", "wine", "drinking", "alcoholic drinks"),
     "substances": ("substances", "recreational drugs", "substance use"),
-    "occupation": ("occupation", "job", "work", "workplace", "living"),
+    "occupation": ("occupation", "job", "work", "workplace", "do for a living"),
+    "living-circumstances": ("living circumstances", "live alone", "live with", "living with", "who lives with"),
+    "social-support": ("social support", "support at home", "support network", "support"),
+    "marital-status": ("marital status", "married", "single", "divorced", "widowed"),
+    "partnership-status": ("relationship status", "have a partner", "current partner", "in a relationship"),
     "travel": ("travel", "travelled", "traveled", "travelling", "traveling", "camping", "abroad", "trip"),
     "exposure": ("exposure", "contacts", "sick contacts", "infection exposure", "daycare", "pets"),
     "diet": ("diet", "salt", "appetite", "food", "eating"),
@@ -369,6 +373,15 @@ def retrieve(memory: PatientMemory, question: str) -> Retrieval:
         query_domains.discard("aggravating")
     query_terms = terms(question)
     safe = [fact for fact in memory.facts if fact.allowed_for_patient_dialogue and fact.source_question_id]
+    relationship_domains = query_domains & {"marital-status", "partnership-status"}
+    if relationship_domains:
+        # Marriage, partnership and sexual activity are independent facts.
+        # Labels such as "new partner?" do not establish current partnership.
+        matched = tuple(f for f in safe if relationship_domains <= set(f.domains))
+        if query_domains - relationship_domains or re.search(r'\b(?:and|or)\b', question, re.I):
+            return Retrieval(matched, 0.7, False, 'compound-relationship-needs-interpretation')
+        return Retrieval(matched, 1.0 if len(matched) <= 1 else 0.7, len(matched) <= 1,
+                         "authored-relationship" if matched else "unavailable-domain")
     # Exact authored questions remain stable, including very short labels.
     exact = [fact for fact in safe if normalize(fact.question) == normalize(question)]
     if len(exact) == 1:
@@ -538,6 +551,25 @@ def resolve_turn(memory: PatientMemory, question: str, context: dict[str, Any] |
         response = (PARENT_PROTECTED_RESPONSES if is_parent else PROTECTED_RESPONSES)[category]
         return ResolvedTurn((TurnPart(category, response, status="protected", reason=category),))
     text = normalize(question)
+    relationship_intents = {
+        "are you married": "marital-status", "married": "marital-status",
+        "what is your marital status": "marital-status", "marital status": "marital-status",
+        "do you have a partner": "partnership-status", "are you in a relationship": "partnership-status",
+        "what is your relationship status": "partnership-status",
+    }
+    # Split only these fully recognized independent clauses, never answer one
+    # half of an arbitrary compound question as though it answered everything.
+    clauses = re.split(r"\s+and\s+", text)
+    if all(clause in relationship_intents for clause in clauses):
+        parts = []
+        for clause in clauses:
+            intent = relationship_intents[clause]
+            part = _part(memory, clause, intent, is_parent=is_parent)
+            if part.reason == 'not-documented':
+                part = TurnPart(intent, f"That {intent.replace('-', ' ')} detail is not documented in this scenario.",
+                                reason='scenario-fact-missing')
+            parts.append(part)
+        return ResolvedTurn(tuple(parts))
     # Patient knowledge is not the clinician's measurement panel. A complete,
     # unqualified BP question with no authored BP history needs no inference.
     bp_question = re.fullmatch(r"(?:what(?:'s| is)|do you know|can you tell me) (?:your |your child's |his |her )?(?:current )?(?:blood pressure|bp)(?: reading)?(?: today| right now)?",text)
@@ -549,6 +581,13 @@ def resolve_turn(memory: PatientMemory, question: str, context: dict[str, Any] |
     valid_context = context and context.get("caseId") == memory.case_id and context.get("caseVersion") == memory.case_version
     previous = tuple(f for f in memory.facts if valid_context and f.fact_id in context.get("factIds", [])[:4]
                      and f.allowed_for_patient_dialogue)
+    primary_dimension = ('onset' if text == 'when did it start' and not previous
+                         else 'progression' if text == 'is it getting worse' else None)
+    if primary_dimension:
+        focused = tuple(f for f in memory.facts if f.source_question_id and f.allowed_for_patient_dialogue
+                        and primary_dimension in f.domains and not set(f.domains) & {'family', 'medication', 'medical-history'})
+        if len(focused) == 1:
+            return ResolvedTurn((_part(memory, question, primary_dimension, is_parent=is_parent, candidates=focused),))
     followup = {
         "when did that start": "onset", "when did it start": "onset",
         "how often does that happen": "frequency", "what about at night": "night",
