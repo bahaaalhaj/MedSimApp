@@ -13,14 +13,14 @@ const bundle = buildSync({ entryPoints: [resolve(import.meta.dirname, '../../src
 }).outputFiles[0].text;
 const flush = async () => { for (let i = 0; i < 6; i++) await new Promise<void>((done) => setImmediate(done)); };
 
-function surface(hash = '#/gpRoom') {
+function surface(hash = '#/gpRoom', search = '') {
   const listeners = new Set<() => void>();
   const entries: Array<{ hash: string; state: unknown }> = [{ hash, state: null }];
   let index = 0;
   const storage = new Map<string, string>();
   const data = { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value),
     removeItem: (key: string) => storage.delete(key), length: 0, key: () => null };
-  const win = { location: { hash, hostname: 'example.test' }, localStorage: data, sessionStorage: data,
+  const win = { location: { hash, search, pathname: '/', hostname: 'example.test' }, localStorage: data, sessionStorage: data,
     history: { state: null as unknown,
       replaceState(state: unknown, _unused: string, url: string) { entries[index] = { state, hash: url }; sync(); },
       pushState(state: unknown, _unused: string, url: string) { entries.splice(index + 1); entries.push({ state, hash: url }); index++; sync(); },
@@ -30,7 +30,12 @@ function surface(hash = '#/gpRoom') {
     removeEventListener(_type: string, fn: () => void) { listeners.delete(fn); },
     confirm: () => true, dispatchEvent: () => undefined,
   };
-  function sync() { win.location.hash = entries[index].hash; win.history.state = entries[index].state; }
+  function sync() {
+    const url = entries[index].hash;
+    win.location.hash = url.slice(url.indexOf('#'));
+    if (!url.startsWith('#')) win.location.search = url.includes('?') ? url.slice(url.indexOf('?'), url.indexOf('#')) : '';
+    win.history.state = entries[index].state;
+  }
   return { win, entries, storage, data };
 }
 
@@ -251,6 +256,36 @@ test('reopening the root while signed in offers recovery without automatically r
   assert.equal(store.getState().recoverableEncounter, true);
   assert.equal(requests, 0);
   store.stopNavigation();
+});
+
+test('presentation entry waits at welcome with an existing owner and old route, preserving recovery', async () => {
+  for (const owner of ['user:one', 'guest:one']) for (const screen of ['encounter', 'debrief']) {
+    const browser = surface(`#/${screen}?case=id-004`, '?presentation=1');
+    const route = { screen, caseId: 'id-004', attemptId: 'private-existing-reference' };
+    browser.win.history.state = { medsim: route };
+    const checkpoint = JSON.stringify(route);
+    browser.storage.set(`medsim:recovery:${owner}`, checkpoint);
+    browser.storage.set('medsim:onboarded', '1');
+    browser.storage.set('medsim:guest:active', '1');
+    browser.storage.set('medsim:history', 'saved-history');
+    let requests = 0;
+    const store = loadStore(browser, async () => { requests++; throw new Error('must not fetch'); });
+    store.startNavigation(owner);
+    await flush();
+    store.stopNavigation(); store.startNavigation(owner); // React StrictMode effect restart.
+    assert.equal(store.getState().screen, 'splash');
+    assert.equal(store.getState().polyclinic.patient, null);
+    assert.equal(store.getState().recoverableEncounter, true);
+    assert.equal(browser.win.location.search, '');
+    assert.equal(browser.storage.get(`medsim:recovery:${owner}`), checkpoint);
+    assert.equal(browser.storage.get('medsim:guest:active'), '1');
+    assert.equal(browser.storage.get('medsim:history'), 'saved-history');
+    assert.equal(requests, 0);
+    store.beginFromSplash();
+    assert.equal(store.getState().screen, 'gpRoom');
+    assert.equal(requests, 0);
+    store.stopNavigation();
+  }
 });
 
 test('a stale attempt response cannot bind to a replacement patient, and identity exit cannot be cancelled', async () => {

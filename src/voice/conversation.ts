@@ -148,6 +148,9 @@ export class Conversation {
   }
 
   async init() {
+    // Let synchronous effect cleanup (including StrictMode's probe) cancel an
+    // abandoned instance before it records a greeting that recovery won't replay.
+    await Promise.resolve();
     if (this.state.getStatus() !== 'uninitialized' || this.disposed) return;
     if (this.options.restoredMessages?.length) {
       this.state.restoreMessages(this.options.restoredMessages);

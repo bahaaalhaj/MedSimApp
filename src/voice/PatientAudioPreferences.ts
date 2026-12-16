@@ -2,7 +2,7 @@ const VOLUME_KEY = 'medsim:patient-volume';
 const MUTED_KEY = 'medsim:patient-muted';
 
 function readNumber(key: string, fallback: number): number {
-  try { const parsed = Number(localStorage.getItem(key)); return Number.isFinite(parsed) ? parsed : fallback; }
+  try { const saved = localStorage.getItem(key); const parsed = saved === null ? fallback : Number(saved); return Number.isFinite(parsed) ? parsed : fallback; }
   catch { return fallback; }
 }
 

@@ -22,6 +22,9 @@ const demoBundled = buildSync({
 }).outputFiles[0].text;
 
 function fixture(provenance: string, options: { demo?: boolean; ttsFails?: boolean; delayText?: Promise<void>; delayAudio?: Promise<void>; providerFails?: boolean; truncated?: boolean; suspended?: boolean; acknowledge?: boolean; ackFails?: boolean; delayAck?: Promise<void>; restored?: boolean } = {}) {
+  const gestures = new EventTarget();
+  const contextEvents = new EventTarget();
+  const playback = { starts: 0, resumes: 0 };
   const transcript: TranscriptRecord[] = [];
   const calls: Array<{ url: string; body: Record<string, unknown> }> = [];
   let ttsFails = options.ttsFails ?? false;
@@ -33,7 +36,7 @@ function fixture(provenance: string, options: { demo?: boolean; ttsFails?: boole
   runInNewContext(options.demo ? demoBundled : bundled, {
     module, exports: module.exports, crypto, performance, TextDecoder, AbortController,
     DOMException, CustomEvent, console, setTimeout, clearTimeout,
-    window: { dispatchEvent: () => undefined },
+    window: { dispatchEvent: gestures.dispatchEvent.bind(gestures), addEventListener: gestures.addEventListener.bind(gestures), removeEventListener: gestures.removeEventListener.bind(gestures) },
     fetch: async (url: string, init: RequestInit) => {
       const body = JSON.parse(String(init.body)) as Record<string, unknown>;
       calls.push({ url, body });
@@ -59,13 +62,15 @@ function fixture(provenance: string, options: { demo?: boolean; ttsFails?: boole
   const node = () => ({ connect() {}, disconnect() {} });
   const context = {
     state: options.suspended ? 'suspended' : 'running', destination: {},
-    resume: async () => { (context as unknown as { state: string }).state = 'running'; },
+    resume: async () => { playback.resumes++; (context as unknown as { state: string }).state = 'running'; contextEvents.dispatchEvent(new Event('statechange')); },
+    addEventListener: contextEvents.addEventListener.bind(contextEvents),
+    removeEventListener: contextEvents.removeEventListener.bind(contextEvents),
     createGain: () => ({ ...node(), gain: { value: 1 } }),
     createAnalyser: () => ({ ...node(), frequencyBinCount: 128 }),
     decodeAudioData: async () => ({}),
     createBufferSource: () => {
       const source = { ...node(), onended: null as (() => void) | null,
-        start: () => queueMicrotask(() => source.onended?.()), stop() {}, buffer: null };
+        start: () => { playback.starts++; queueMicrotask(() => source.onended?.()); }, stop() {}, buffer: null };
       return source;
     },
   } as unknown as AudioContext;
@@ -79,7 +84,7 @@ function fixture(provenance: string, options: { demo?: boolean; ttsFails?: boole
     ensureAttempt: async () => 'owner-bound-attempt-fixture',
     onTranscript: (entry) => transcript.push(entry), onAuthorizedAnswer: (id) => authorized.push(id),
   });
-  return { conversation, transcript, calls, authorized, restoreAck: () => { ackFails = false; }, restoreTts: () => { ttsFails = false; }, restorePatient: () => { providerFails = false; truncated = false; } };
+  return { conversation, transcript, calls, authorized, playback, gesture: (type = 'click') => gestures.dispatchEvent(new Event(type)), restoreAck: () => { ackFails = false; }, restoreTts: () => { ttsFails = false; }, restorePatient: () => { providerFails = false; truncated = false; } };
 }
 
 test('complete text is committed before acknowledgement, while optional audio waits for it', async () => {
@@ -140,6 +145,18 @@ test('recovered complete text initializes without duplicate evidence or automati
   assert.equal(f.transcript.length, 0);
   assert.equal(f.calls.length, 0);
   f.conversation.dispose();
+});
+
+test('synchronous effect cleanup cannot commit a greeting and suppress speech on the live remount', async () => {
+  const abandoned = fixture('deterministic-authored');
+  const pending = abandoned.conversation.init();
+  abandoned.conversation.dispose(); await pending; await flush();
+  assert.equal(abandoned.transcript.length, 0); assert.equal(abandoned.calls.length, 0);
+  const live = fixture('deterministic-authored');
+  await Promise.all([live.conversation.init(), live.conversation.init()]); await flush();
+  assert.equal(live.transcript.length, 1); assert.equal(live.playback.starts, 1);
+  assert.equal(live.calls.filter((call) => call.url === '/tts/synthesize').length, 1);
+  live.conversation.dispose();
 });
 
 test('provider timeout stays a retryable system error; question and request ID survive without evidence or audio', async () => {
@@ -254,18 +271,18 @@ test('grounded text and transcript remain visible with a clear state while cold 
   conversation.dispose();
 });
 
-test('gesture-blocked audio keeps text and reuses decoded bytes after Enable audio and Replay', async () => {
-  const { conversation, transcript, calls } = fixture('deterministic-authored', { suspended: true });
+test('gesture-blocked audio automatically plays decoded bytes once after an interaction without resynthesis', async () => {
+  const { conversation, transcript, calls, gesture, playback } = fixture('deterministic-authored', { suspended: true });
   assert.equal(await conversation.sendTextMessage('Tell me your symptoms.'), true);
   await flush();
-  assert.match(conversation.getLastAudioError(), /user gesture.*Enable audio/);
+  assert.equal(conversation.getLastAudioError(), '');
+  assert.equal(playback.starts, 0);
   assert.equal(transcript.length, 2);
-  await conversation.enableAudio();
-  await conversation.replayLastResponse();
-  await conversation.replayLastResponse();
+  gesture(); gesture('pointerup'); gesture('keydown');
   await flush();
   const turnId = conversation.getMessages().at(-1)!.audioTurnId!;
   assert.equal(conversation.getAudioTurnState(turnId), 'played');
+  assert.equal(playback.starts, 1);
   assert.equal(calls.filter((call) => call.url === '/tts/synthesize').length, 1);
   assert.equal(transcript.length, 2);
   conversation.setMuted(true);
@@ -273,6 +290,50 @@ test('gesture-blocked audio keeps text and reuses decoded bytes after Enable aud
   assert.equal(conversation.isMuted(), true);
   assert.equal(conversation.getVolume(), 0.2);
   conversation.dispose();
+});
+
+test('blocked greeting synthesizes automatically and Enable audio remains a playback fallback', async () => {
+  const f = fixture('deterministic-authored', { suspended: true });
+  await f.conversation.init(); await flush();
+  assert.equal(f.transcript.length, 1);
+  assert.equal(f.calls.filter((call) => call.url === '/tts/synthesize').length, 1);
+  assert.equal(f.playback.starts, 0);
+  await f.conversation.enableAudio(); await flush();
+  assert.equal(f.playback.starts, 1);
+  f.conversation.dispose();
+});
+
+test('an existing interaction unlocks audio while synthesis is still pending', async () => {
+  let release!: () => void;
+  const f = fixture('deterministic-authored', { suspended: true, delayAudio: new Promise<void>((done) => { release = done; }) });
+  await f.conversation.init(); await flush();
+  f.gesture(); await flush();
+  assert.equal(f.playback.starts, 0); assert.equal(f.playback.resumes, 1);
+  release(); await flush();
+  assert.equal(f.playback.starts, 1);
+  assert.equal(f.calls.filter((call) => call.url === '/tts/synthesize').length, 1);
+  f.conversation.dispose();
+});
+
+test('skip cancels blocked playback; only explicit replay can play the retained clip', async () => {
+  const f = fixture('deterministic-authored', { suspended: true });
+  await f.conversation.init(); await flush();
+  f.conversation.skipCurrentSpeech(); await flush();
+  f.gesture(); await flush();
+  assert.equal(f.playback.starts, 0);
+  await f.conversation.enableAudio();
+  await f.conversation.replayLastResponse(); await flush();
+  assert.equal(f.playback.starts, 1);
+  assert.equal(f.calls.filter((call) => call.url === '/tts/synthesize').length, 1);
+  f.conversation.dispose();
+});
+
+test('leaving an encounter removes blocked playback and gesture listeners', async () => {
+  const f = fixture('deterministic-authored', { suspended: true });
+  await f.conversation.init(); await flush();
+  f.conversation.dispose(); f.gesture(); await flush();
+  assert.equal(f.playback.starts, 0);
+  assert.equal(f.playback.resumes, 0);
 });
 
 test('Vercel demo accepts/acknowledges text and recovery without Web Audio or synthesis', async () => {

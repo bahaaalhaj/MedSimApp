@@ -4,14 +4,13 @@ import { useScreen } from '../game/store';
 
 const MUTED_KEY = 'medsim:music-muted';
 const VOLUME = 0.18;
-const DUCKED_VOLUME = 0.055;
 function readMuted(): boolean { try { return localStorage.getItem(MUTED_KEY) === '1'; } catch { return false; } }
 function writeMuted(value: boolean) { try { localStorage.setItem(MUTED_KEY, value ? '1' : '0'); } catch { /* non-fatal */ } }
 
-class MusicController {
+export class MusicController {
   private audio: HTMLAudioElement | null = null;
   private muted = readMuted();
-  private speaking = false;
+  private readonly foreground = new Set<string>();
   private initialized = false;
   private ensure() {
     if (this.audio) return this.audio;
@@ -24,23 +23,38 @@ class MusicController {
   init() {
     if (this.initialized) return;
     this.initialized = true;
-    const start = () => { void this.play(); };
-    window.addEventListener('pointerdown', start, { passive: true });
-    window.addEventListener('keydown', start);
+    window.addEventListener('click', this.start, true);
+    window.addEventListener('pointerup', this.start, { passive: true, capture: true });
+    window.addEventListener('keydown', this.start, true);
     this.ensure();
+    void this.play();
+  }
+  private start = () => { void this.play(); };
+  dispose() {
+    window.removeEventListener('click', this.start, { capture: true });
+    window.removeEventListener('pointerup', this.start, { capture: true });
+    window.removeEventListener('keydown', this.start, { capture: true });
+    this.initialized = false;
+    this.audio?.pause();
   }
   async play() {
     const audio = this.ensure();
-    if (this.muted) return;
-    this.ramp(this.speaking ? DUCKED_VOLUME : VOLUME);
+    if (this.muted || this.foreground.size) return;
+    audio.volume = VOLUME;
     try { await audio.play(); } catch { /* retry on a later user gesture */ }
   }
-  setMuted(value: boolean) { this.muted = value; writeMuted(value); if (value) this.ramp(0); else void this.play(); }
-  setSpeaking(value: boolean) { this.speaking = value; if (!this.muted) this.ramp(value ? DUCKED_VOLUME : VOLUME); }
-  private ramp(target: number) {
-    const audio = this.ensure(); const start = audio.volume; const started = performance.now();
-    const tick = () => { const ratio = Math.min(1, (performance.now() - started) / 180); audio.volume = start + (target - start) * ratio; if (ratio < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
+  setMuted(value: boolean) {
+    this.muted = value; writeMuted(value);
+    if (value) this.silence(); else void this.play();
+  }
+  setSpeaking(value: boolean, sourceId = 'legacy') {
+    if (value) this.foreground.add(sourceId); else this.foreground.delete(sourceId);
+    if (this.foreground.size) this.silence(); else void this.play();
+  }
+  private silence() {
+    if (!this.audio) return;
+    this.audio.volume = 0;
+    this.audio.pause();
   }
 }
 const music = new MusicController();
@@ -49,10 +63,13 @@ export function BackgroundMusic() {
   const screen = useScreen();
   useEffect(() => {
     if (!capabilities().audio) return;
-    music.init(); void music.play();
-    const onPatientAudio = (event: Event) => music.setSpeaking(Boolean((event as CustomEvent<{ speaking?: boolean }>).detail?.speaking));
+    const onPatientAudio = (event: Event) => {
+      const detail = (event as CustomEvent<{ speaking?: boolean; sourceId?: string; turnId?: string }>).detail;
+      music.setSpeaking(Boolean(detail?.speaking), detail?.sourceId ?? detail?.turnId);
+    };
     window.addEventListener('medsim:patient-audio', onPatientAudio);
-    return () => window.removeEventListener('medsim:patient-audio', onPatientAudio);
+    music.init();
+    return () => { window.removeEventListener('medsim:patient-audio', onPatientAudio); music.dispose(); };
   }, []);
   return screen === 'auth' || screen === 'onboarding' ? <MusicToggle floating /> : null;
 }

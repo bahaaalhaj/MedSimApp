@@ -40,10 +40,18 @@ export function readRoute(hash: string, state: unknown): PilotRoute {
 }
 
 export interface HistorySurface {
-  location: { hash: string };
+  location: { hash: string; search?: string; pathname?: string };
   history: { state: unknown; pushState(data: unknown, unused: string, url: string): void; replaceState(data: unknown, unused: string, url: string): void; go(delta: number): void };
   addEventListener(type: 'popstate', fn: () => void): void;
   removeEventListener(type: 'popstate', fn: () => void): void;
+}
+
+/** One-shot presentation entry. Identity and owner recovery storage are untouched. */
+export function consumePresentationEntry(surface: HistorySurface): void {
+  const query = new URLSearchParams(surface.location.search);
+  if (query.get('presentation') !== '1') return;
+  query.delete('presentation');
+  surface.history.replaceState(null, '', `${surface.location.pathname ?? '/'}${query.size ? `?${query}` : ''}#/splash`);
 }
 
 /** One entry per screen/overlay transition, with no entries for dialogue or evidence updates. */

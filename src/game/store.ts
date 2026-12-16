@@ -16,7 +16,7 @@ import type { Case as MedSimCase } from '../data/cases';
 import { getAssignableCases, getCase, getCaseClinic, getCaseVersion, getPatientCase, getRubricVersion } from '../data/cases';
 import { clearAllConversationStorage, clearAllPatientConversations, ensureAudioContext } from '../voice/conversationStore';
 import { hasEncounterActivity } from './encounterState';
-import { PilotHistory, type PilotRoute } from './pilotNavigation';
+import { consumePresentationEntry, PilotHistory, type PilotRoute } from './pilotNavigation';
 import { normalizeExamineTab } from './examineTabs';
 import { recoverAttempt, restorePatient } from './attemptRecovery';
 import { acknowledgePatientText } from '../voice/localPatient';
@@ -171,6 +171,7 @@ class Store {
     this.recoveryController?.abort();
     if (this.owner && this.owner !== owner) this.resetForIdentityExit();
     this.owner = owner;
+    consumePresentationEntry(window);
     this.history = new PilotHistory(window, (route) => { void this.applyRoute(route); }, this.allowNavigation);
     this.applyingRoute = true;
     try { this.set({ recoverableEncounter: Boolean(owner && sessionStorage.getItem(this.checkpointKey())) }); } catch { /* unavailable storage */ }

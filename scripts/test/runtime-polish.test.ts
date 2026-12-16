@@ -34,12 +34,12 @@ test('deterministic and safe-unknown audio are cacheable while model text is not
   assert.match(synthesis, /X-Patient-TTS-Cache/);
 });
 
-test('background music is a single long-lived controller that ducks for patient speech', () => {
+test('background music is a single long-lived controller that pauses for patient speech', () => {
   const music = read('src/components/BackgroundMusic.tsx');
   assert.match(music, /const music = new MusicController\(\)/);
   assert.match(music, /new Audio\('\/medsim\.mp3'\)/);
   assert.match(music, /medsim:patient-audio/);
-  assert.match(music, /DUCKED_VOLUME/);
+  assert.match(music, /this\.audio\.pause\(\)/);
   assert.doesNotMatch(music, /screen === 'encounter'/);
 });
 

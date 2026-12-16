@@ -1,5 +1,5 @@
 import { capabilities } from './deploymentCapabilities';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { store, useGameState, useScreen, useTweaks } from './game/store';
 import { applyIntensity, applyPalette } from './styles/palettes';
 import { SplashScreen } from './components/SplashScreen';
@@ -20,6 +20,7 @@ import { useVisibleViewport } from './components/encounter/useVisibleViewport';
 
 export default function App() {
   useVisibleViewport();
+  const [presentationEntry] = useState(() => new URLSearchParams(window.location.search).get('presentation') === '1');
   const screen = useScreen();
   const tweaks = useTweaks();
   const auth = useAuth();
@@ -58,7 +59,7 @@ export default function App() {
         <button onClick={() => { store.dismissRecovery(); store.setScreen('history'); }}>Saved history</button>
       </div> : <>
       {hasIdentity && state.navigationNotice && <div role="status">{state.navigationNotice}</div>}
-      {hasIdentity && state.recoverableEncounter && !['encounter', 'endConfirm', 'debrief'].includes(screen) && <button className="btn-plush" onClick={() => store.resumeEncounter()}>Resume previous encounter</button>}
+      {hasIdentity && state.recoverableEncounter && !(presentationEntry && screen === 'splash') && !['encounter', 'endConfirm', 'debrief'].includes(screen) && <button className="btn-plush" onClick={() => store.resumeEncounter()}>Resume previous encounter</button>}
       {visibleScreen === 'splash' && <SplashScreen />}
       {visibleScreen === 'onboarding' && <OnboardingScreen />}
       {visibleScreen === 'auth' && <AuthScreen />}
